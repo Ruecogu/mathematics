@@ -1,0 +1,1078 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\definecolor{ink}{RGB}{22,62,90}
+\definecolor{peak}{RGB}{0,104,100}
+\definecolor{low}{RGB}{144,60,34}
+\ifdefined\pdfstartlink
+\pdfinfo{/Title (Generic uniqueness and prescribed ties of hot spots on compact metric graphs)}
+\newcommand{\link}[2]{\leavevmode\hbox{\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\textcolor{ink}{#2}\pdfendlink}}
+\else
+\newcommand{\link}[2]{#2}
+\fi
+\newcommand{\arxiv}[1]{\link{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\textwidth}{155mm}
+\setlength{\textheight}{235mm}
+\setlength{\oddsidemargin}{2.1mm}
+\setlength{\evensidemargin}{2.1mm}
+\setlength{\topmargin}{-10mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{28pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape Hot spots on compact metric graphs}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\argmax}{arg\,max}
+\DeclareMathOperator{\adj}{adj}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Generic uniqueness and prescribed ties\\[4pt]
+of hot spots on compact metric graphs\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+For any integers $r,s\ge1$ we construct a metric tree whose simple
+first positive Kirchhoff mode has exactly $r$ global maxima and $s$
+global minima. A public abstract by Zixuan He announces a construction
+for each total $r+s$. Here we prescribe the two counts separately.
+One prime per edge certifies that the lengths together with $\pi$ are
+linearly independent over $\Q$. Near each example the lengths preserving
+the specified extremal leaves form a real analytic submanifold of
+codimension $r+s-2$. We also give a proof of Schubr's generic uniqueness
+theorem for finite connected metric graphs. It applies when the graph
+has at least one edge and is not homeomorphic to a circle. Both proofs study secular factors. Our proof tests these
+factors on small sets of edges.
+\end{abstract}
+
+\section{Two questions about global extrema}
+
+Fix a finite connected multigraph $G$ with at least one edge, allowing
+loops. Each $\ell\in(0,\infty)^{E(G)}$ gives a compact metric graph
+$\Gamma$. The standard Laplacian $-\Delta$ acts as $-u''$ on edges.
+Functions are continuous and derivatives pointing from a vertex into its
+incident edges sum to zero. Loops count twice and leaves are Neumann.
+The form is $\sum_e\int_e |u'|^2$ on continuous edgewise $H^1$ functions.
+Compact embedding and connectedness give discrete spectrum
+$0=\mu_1<\mu_2\leq\mu_3\leq\cdots$ counted with multiplicity.
+Following Kennedy and Rohleder \cite[\S2.3]{KR}, define the global hot spots by
+\[
+ M(\Gamma)=\bigcup_{\substack{0\ne u\ \mathrm{real}\\-\Delta u=\mu_2 u}}
+                \argmax_{\Gamma} u .
+\]
+Changing sign includes the minima. When $\mu_2$ is simple, one representative
+therefore suffices, even if its two extreme values have different magnitudes.
+
+In \cite[Definition 2.1 and p.~25]{KR}, Conjecture 8.7 asks for simplicity of
+$\mu_2$ and ``exactly one minimum and one maximum'' generically on each fixed
+noncircular graph. Conjecture 8.8 asks for a graph whose edge lengths are
+``pairwise rationally independent'' with $|M|=3$, adding ``or $|M|=n$
+for any given $n\geq2$''.
+
+\begin{main}\label{thm:A}
+Suppose that $G$ is not homeomorphic to a circle. The lengths for which
+$\mu_2$ is simple and every associated nonzero real eigenfunction has exactly
+one maximum point and one minimum point form a dense $G_\delta$ containing
+an open set of full Lebesgue measure. In particular, $|M|=2$ there.
+\end{main}
+
+\begin{main}\label{thm:B}
+For any integers $r,s\ge1$ one can explicitly construct a finite metric
+tree without vertices of degree two such that the edge lengths together
+with $\pi$ are linearly independent over $\Q$. Its $\mu_2$ is simple and
+a real mode has exactly $r$ global maxima and $s$ global minima, all at
+leaves. Near this example, the lengths preserving those two sets of leaves
+form a real analytic submanifold of codimension $r+s-2$ in the full
+labelled length space. Lengths satisfying the independence condition
+are dense in this local submanifold.
+\end{main}
+
+\newpage
+All locators in \cite{KR}, including Figure 8.1, refer to
+\arxiv{2003.14335v4}. Theorem~\ref{thm:A} leaves the positions of the
+extrema unrestricted. The tree in Theorem~\ref{thm:B} may depend on $r,s$.
+Reversing the sign interchanges the two sets. Taking $(r,s)=(n-1,1)$
+gives every requested total. For $r+s>2$ we obtain $\mu_2=1$.
+Section~\ref{sec:arith} gives a five-edge example with a certificate that can be checked by hand.
+
+The public abstract attributed to Zixuan He \cite{He} addresses Conjecture 8.8.
+For each $n\ge2$ it announces a metric tree with simple $\mu_2$, jointly
+rationally independent edge lengths and $|M|=n$. For $n\ge3$ it describes
+one negative stem and $n-1$ positive branches with equal peaks. The
+DataCite record gives 5 December 2026 as the issue date. Zenodo records
+the removal of the linked version on 18 December 2026. We could not
+obtain the full text to check the proof. The abstract does not specify
+arbitrary pairs $(r,s)$ as in Theorem~\ref{thm:B}. Schubr \cite[Theorem~1.1]{Schubr} states the same generic
+uniqueness result as Theorem~\ref{thm:A}. Both arguments study
+amplitudes and factors of a secular polynomial. We include the
+proof to give a self-contained account of the steps particular to
+this problem. We make no claim of priority for generic uniqueness
+or for the total number of extrema.
+
+In Theorem~\ref{thm:B} we choose the tree to prescribe both counts
+and provide arithmetic witnesses. The companion paper \cite{Fixed}
+instead fixes the combinatorial tree and the two sets of leaf labels,
+and classifies the attainable metrics.
+
+\subsection*{Why the arithmetic qualification matters}
+For two positive lengths, rational independence means that their ratio
+is irrational. For a whole list it excludes \emph{every} nonzero rational
+linear relation. The distinction already matters in \cite[Example 5.4]{KR}.
+That example gives a star with one long arm of length $1$ and $n-1$ equal short
+arms of length $\varepsilon$, a simple $\mu_2$, and $n-1$ maxima opposite
+one minimum. If vertices of degree two are allowed in the length list,
+the pairwise version follows immediately. Split short arm $j$ into lengths
+$t_j,\varepsilon-t_j$, independently for each $j$. Each specified rational
+ratio between two distinct resulting edges cuts out at most a proper affine
+hyperplane in $(0,\varepsilon)^{n-1}$, even for two parts of the same arm.
+Avoid their countable union. Subdivision preserves the operator and the
+extrema, but the equal sums on different short arms still impose rational
+relations when $n\geq3$. Our trees have neither these subdivisions nor
+these relations.
+
+\subsection*{Relation to earlier results}
+Kennedy and Rohleder \cite[Theorem 4.5]{KR} allow extra short pendant
+edges and also control the locations of the extrema. Generic simplicity
+is known \cite[Theorem 3.6]{BL}, \cite[Corollary 6.2]{Alon}.
+We refer to Alon on noncircular graphs after suppressing degree-two
+vertices. Colin de Verdi\`ere \cite[Theorem 1.1]{CdV} identifies the
+squared amplitudes with the normal to the secular hypersurface. For a
+simple $L^2$-normalized mode the eigenvalue derivative in an edge
+length is $-(u'^2+\mu u^2)$ on that edge \cite[Remark 3.14]{BKKM}.
+For factorization see \cite[Chapter 7]{Kur} and \cite[Theorem 5.3]{Alon}.
+Alon's genericity criteria \cite[Theorems 3.5--3.6]{Alon} treat separately
+the case where the entire graph consists of parallel edges between two
+vertices. A density-one statement alone could miss the first frequency.
+
+One must exclude amplitude identities on each relevant factor.
+On a reduced tree choose a leaf-to-leaf path through edge $e$ avoiding
+edge $f\ne e$, turning at the intervening branch vertex. Take lengths
+satisfying generic simplicity \cite{BL} and the path support theorem
+\cite[Theorem 4.1]{CdV}. A semiclassical measure supported on this path
+distinguishes the edges. Indeed, at high frequency integration gives
+mass per unit length equal to squared amplitude times $1/2+o(1)$.
+Thus some simple mode witnesses nonvanishing of the homogeneous trace
+polynomial $a_e^2+b_e^2-a_f^2-b_f^2$ of \eqref{eq:mass}, as in
+\cite[Theorem 3.5]{Alon}. In general a bridge may lie on no leaf-to-leaf
+path, and a loop-supported witness may belong to the wrong factor.
+Sections~\ref{sec:setup}--\ref{sec:generic} give a direct proof without
+assuming a factor classification. Sections~\ref{sec:build}--\ref{sec:local}
+are independent of it.
+
+\section{Amplitudes and the secular polynomial}\label{sec:setup}
+
+\subsection{Reduction and a bound on the first frequency}
+Suppress vertices of degree two by replacing each maximal chain by a
+single edge of the combined length. A chain returning to the same branch
+vertex becomes a loop.
+At each suppressed point the function and its derivative match in a common
+orientation by the standard conditions. The form, operator and metric space
+are preserved. Extrema at suppressed points are still counted. We return to the original
+length parameters at the end of Section~\ref{sec:generic}.
+
+A circle has a double first positive eigenvalue and every point is a hot
+spot. The interval has a simple first positive cosine mode with unique
+extrema at its endpoints. Henceforth let $E\geq2$ be the number of edges
+after reduction, with no vertex of degree two.
+
+Let $T$ be the total length and $L$ the length of any one edge. Use
+$\cos(2\pi x/L)$ on this edge and $1$ elsewhere. This continuous test
+function has mean $(T-L)/T$. Subtracting the mean leaves energy
+$(2\pi/L)^2 L/2$ and squared norm $L/2+L(T-L)/T>L/2$. Thus
+\begin{equation}\label{eq:period}
+                        0<\sqrt{\mu_2}\,L<2\pi .
+\end{equation}
+For a real eigenfunction at any positive frequency $k$ write
+\begin{equation}\label{eq:mass}
+ u_e(x)=a_e\cos kx+b_e\sin kx,\qquad
+ m_e=a_e^2+b_e^2=u_e^2+k^{-2}(u'_e)^2 .
+\end{equation}
+The squared amplitude $m_e$ is independent of orientation. At a vertex
+extremum the outgoing derivatives all have the same weak sign, so each
+vanishes. At an interior extremum the derivative also vanishes. Every
+positive mode changes sign by orthogonality to constants. Two occurrences
+of its positive global maximum on the same closed edge must be at least
+one period apart, and the same holds for the negative global minimum.
+By \eqref{eq:period} this is impossible at the first frequency. A repeated
+global maximum or minimum must therefore give $m_e=m_f>0$ on distinct
+edges. Pairwise distinct squared amplitudes suffice for uniqueness.
+
+\subsection{A normal formula without division by edge sines}
+Use two ports per edge, one at each end. Let $R$ exchange the two ports of
+each edge and let $Z$ be diagonal with entry $z_e$ on both ports of $e$.
+For a vertex of degree $d_v$ set
+\[
+ t_v=2/d_v,\qquad r_v=t_v-1,\qquad H_v=t_v\one\one^{\mathsf T}-I .
+\]
+In particular $r_v\ne0$. Define
+\[
+ H=\bigoplus_v H_v,\qquad U=HRZ,\qquad P(z)=\det(I-U).
+\]
+At $z_e=e^{\ii k\ell_e}$ let $A$ and $B=RZA$ be the vectors of outgoing
+and incoming coefficients. In the coordinate pointing into an edge from
+port $j$ the solution is $A_j e^{\ii kx}+B_j e^{-\ii kx}$. At a vertex,
+equality of all $A_j+B_j$ and vanishing of $\sum_j(A_j-B_j)$ amount to
+$A=HB$. Thus for $k>0$ the complex eigenspace is isomorphic to
+$\ker(I-U)$, including when some $\sin(k\ell_e)$ vanish. Complexification
+preserves the multiplicity of this real problem.
+
+Write $D_e=z_e\partial_{z_e}$ and $D=\sum_eD_e$. On $\T^E$, where
+$\T=\{z\in\C:|z|=1\}$, the matrix $U$ is unitary. If its fixed space has
+dimension at least two, $\adj(I-U)=0$ and $DP=0$. At a simple eigenfrequency
+choose $A$ from a nonzero real mode. Unitary diagonalization gives
+$\adj(I-U)=\gamma AA^*/\|A\|^2$, with $\gamma$ the nonzero product of
+$1-\lambda$ over the remaining eigenvalues of $U$. For the projection
+$\Pi_e$ onto the two ports of $e$ we have $D_eU=U\Pi_e$. Differentiating
+the determinant and using $A^*U=A^*$ gives
+\begin{equation}\label{eq:normal}
+ D_eP=-\gamma\frac{\|\Pi_e A\|^2}{\|A\|^2}
+     =-\gamma\frac{m_e}{\sum_f m_f},\qquad DP=-\gamma .
+\end{equation}
+Indeed each outgoing coefficient on $e$ has modulus $\sqrt{m_e}/2$.
+This is the form of the normal formula of \cite{CdV} used below.
+
+\subsection{Removing the single-loop factors}
+On each loop take the symmetric and antisymmetric unit combinations of
+its two ports. On the antisymmetric line both $H$ and $R$ act by $-1$.
+On the remaining space the vertex block becomes $t_vww^{\mathsf T}-I$,
+where $w_j=1$ for an ordinary port and $w_j=\sqrt2$ for a symmetric loop
+port. We call an edge ordinary if its endpoints differ. The exchange $R$
+fixes each symmetric loop port. Consequently
+\begin{equation}\label{eq:factor}
+                P=\prod_{e\ \mathrm{loop}}(1-z_e)\,Q,\qquad Q(0)=1 ,
+\end{equation}
+where $Q$ is the determinant on the remaining space. It has degree two
+in each ordinary variable and one in each loop variable. Indeed these
+are the column bounds, and the monomial attaining all bounds at once
+has nonzero coefficient since the restricted $HR$ is invertible.
+
+\section{Which identities can hold on an entire factor?}\label{sec:support}
+
+\begin{lemma}\label{lem:support}
+The polynomial $P$ is square-free over $\C$. Every nonconstant irreducible
+factor $p$ of $Q$ involves every variable. Except for the graph consisting
+of two loops at one vertex, the exponent vectors of the monomials of
+each such $p$ span $\R^E$.
+\end{lemma}
+
+\begin{proof}
+Normalize each factor to have constant term $1$. A restriction to a set
+of edges means setting all other variables equal to zero in the polynomial.
+This operation retains the original vertex degrees. It is purely algebraic.
+
+\smallskip\noindent\emph{Propagation from an ordinary edge.}
+For $e=vu$ with variable $x$, expansion along the unselected unit columns
+gives
+\begin{equation}\label{eq:axis}
+                       Q|_e=1-r_vr_u x^2 .
+\end{equation}
+Since degrees in $x$ add under multiplication and the restriction preserves
+the degree of $Q$, it preserves the degree of every factor in $x$.
+Any factor involving $x$ therefore has a nonzero root $\alpha$ on this
+axis and occurs only once, since the two roots in \eqref{eq:axis} are
+distinct.
+
+Let an adjacent edge $f$ have variable $y$. The three possible restrictions
+$Q|_{e,f}$ are as follows, with $w$ distinct from $u,v$ in the first line.
+\begin{equation}\label{eq:two}
+\begin{aligned}
+ f=vw:\quad&
+ (1-r_vr_u x^2)(1-r_vr_w y^2)-t_v^2r_ur_w x^2y^2,\\
+ f=vu:\quad&
+ 1-r_vr_u(x^2+y^2)-2t_vt_u xy+
+ (r_v^2-t_v^2)(r_u^2-t_u^2)x^2y^2,\\
+ f\text{ a loop at }v:\quad&
+ (1-r_vr_u x^2)(1-(2t_v-1)y)-2t_v^2r_u x^2 y .
+\end{aligned}
+\end{equation}
+For the first line, eliminate the far ports to obtain
+$\det(I-H_v^{[2]}\operatorname{diag}(r_u x^2,r_w y^2))$, where the
+superscript selects the two retained ports. For parallel edges use
+$\det(I-H_v^{[2]}XH_u^{[2]}X)$ with $X=\operatorname{diag}(x,y)$.
+For the last line, the two return factors are $r_u x^2,y$ and the
+off-diagonal scattering coefficient is $\sqrt2\,t_v$.
+
+If a factor involving $x$ were independent of $y$, putting $x=\alpha$
+would annihilate the entire restriction as a polynomial in $y$. In the
+three lines the coefficients of $y^2,y,y$, respectively, are nonzero
+after this substitution. Thus dependence propagates to all adjacent
+edges. Deleting loops keeps the ordinary edges connected whenever any
+are present. Iteration reaches all ordinary edges, including bridges,
+and then all loops.
+
+\smallskip\noindent\emph{Factors involving only loops.}
+Suppose there is an ordinary edge. Upon setting all ordinary variables
+to zero we get $\prod_v F_v$ with
+\[
+ B_v=\prod_j(1+y_j),\qquad
+ F_v=B_v-2t_v\sum_j y_j\prod_{i\ne j}(1+y_i),
+\]
+where the $y_j$ are the loop variables at $v$. This follows by a rank-one
+determinant expansion, with empty products equal to $1$. Substitution
+of $y_j=-1$ gives $2t_v\prod_{i\ne j}(1+y_i)$ for $F_v$, hence
+$\gcd(F_v,B_v)=1$. A nonconstant irreducible factor involving only loops
+survives this restriction unchanged and must divide one $F_v$. It can
+therefore involve only loops at that vertex. Retain these loops together
+with one incident ordinary edge $vu$, which exists by connectedness.
+Eliminating the far port gives the same rank-one expansion with an extra
+diagonal entry $1+r_u x^2$, yielding
+\begin{equation}\label{eq:bridge}
+                       (1+r_u x^2)F_v-t_vr_u x^2 B_v .
+\end{equation}
+The putative factor must divide both coefficients in $x^2$, hence also
+$B_v$, a contradiction.
+
+If all edges are loops at one vertex, then $Q=F_v$. In a nontrivial
+factorization of a multiaffine polynomial the variables split into
+disjoint sets. For $i,j$ in different sets the coefficient of $y_i y_j$
+would equal the product of the two linear coefficients. Here
+\[
+                      1-4/E\ne (1-2/E)^2 .
+\]
+Thus $Q$ is irreducible in this case. We have proved that $Q$ is square-free
+and that every factor uses all variables. Since $E\ge2$, none coincides
+with a single-loop factor in \eqref{eq:factor}. This proves the assertion
+about $P$.
+
+\smallskip\noindent\emph{Spanning.}
+For each $p$, restriction to each ordinary axis gives a nonconstant
+polynomial by \eqref{eq:axis}. Thus the span contains every ordinary
+coordinate direction. A loop at $v$ has linear coefficient $1-4/d_v$
+in $Q$, giving its axis by the same degree argument unless $d_v=4$.
+At degree four, if an ordinary edge is incident, the last line of
+\eqref{eq:two} has a nonzero $x^2y$ term. Since $\deg_y Q=1$ and $p$
+involves $y$, all other factors are independent of $y$. Consequently
+the restriction of $p$ contains some $x^j y$. Subtracting the already
+available ordinary direction gives the missing loop direction. The
+only remaining possibility is two loops at one vertex. Then
+$Q=1-z_1z_2$ and the exponent span has dimension one.
+\end{proof}
+
+\begin{remark}[Pure parallel edges]
+For $E\geq3$ parallel edges between two vertices, the even and odd
+spaces for vertex exchange give $Q=p_+p_-$, where
+\[
+ p_\pm=\prod_i(1\pm z_i)\mp\frac{2}{E}
+                    \sum_j z_j\prod_{i\ne j}(1\pm z_i).
+\]
+Indeed the two determinants are $\det(I\mp H_v\operatorname{diag}(z_i))$.
+Both have nonzero linear coefficients $\pm(1-2/E)$ on every axis.
+Treating $Q$ as a single irreducible factor would miss this distinction.
+Two parallel edges by themselves form a circle.
+\end{remark}
+
+\section{From phase space to the first eigenfunction}\label{sec:generic}
+
+The next lemma supplies the avoidance step used in the genericity approach
+of \cite{Alon}. Its quantifier over all $k>0$ is important here.
+
+\begin{lemma}\label{lem:avoid}
+Let $p\in\C[z_1,\ldots,z_E]$ be irreducible and nonconstant with
+$p(0)=1$. Suppose $p\nmid q$ for a polynomial $q$. The positive lengths
+for which some $k>0$ satisfies
+\[
+                         p(e^{\ii k\ell})=q(e^{\ii k\ell})=0
+\]
+form a null $F_\sigma$ set. Exponentials are taken componentwise.
+\end{lemma}
+\begin{proof}
+Make the change $z=(tw_1,\ldots,tw_{E-1},t)$ and write the transformed
+polynomials as $\widetilde p,\widetilde q$. This is an invertible monomial
+change in the Laurent ring. Coprimality survives localization, first
+inverting the variables and then passing to $\C(w)[t,t^{-1}]$. Because
+$\widetilde p(w,0)=1$, there is no common factor $t$ either. The univariate
+B\'ezout identity in $\C(w)[t]$ gives, after clearing denominators,
+\[
+            B(w,t)\widetilde p+C(w,t)\widetilde q=R_0(w)\not\equiv0
+\]
+with polynomial coefficients. The zero set of $R_0$ on $\T^{E-1}$ has
+measure zero by induction and Fubini, using finiteness of the roots of a
+nonzero univariate polynomial.
+
+For each $w$ the polynomial $\widetilde p(w,\cdot)$ has only finitely
+many roots. To control their variation, separate them by multiplicity
+$d$. Near a root of multiplicity $d$, the equation
+$\partial_t^{d-1}\widetilde p=0$ defines a smooth graph over $w$ by the
+implicit function theorem. It covers all nearby roots of that same
+multiplicity. On each stratum take a countable cover by such charts,
+shrinking to boxes on which the maps and local arguments are Lipschitz.
+Thus the common zeros on the phase torus, in angle coordinates, are covered
+by countably many Lipschitz images of null subsets of $\R^{E-1}$.
+
+Lift these angles by all translations in $2\pi\mathbb Z^E$. Adjoin the
+parameter $k\in[1/j,j]$ and map $(\theta,k)$ to $\theta/k$. On bounded
+boxes the map is Lipschitz. Each parameter set times this interval is
+null in $\R^E$, so the union of the resulting length sets is null.
+Finally, restricting both lengths and frequency to $[1/j,j]$ in each
+coordinate gives a closed subset of a compact box. Its projection is
+compact. The union over $j$ is the stated $F_\sigma$ set.
+\end{proof}
+
+\subsection{Simplicity and the amplitude differences}
+For every irreducible factor $p$ of $P$, the Euler derivative $Dp$
+is nonzero, has zero constant term and has degree at most $\deg p$.
+Hence $p\nmid Dp$. By Lemma~\ref{lem:support},
+\[
+                         DP\equiv (Dp)(P/p)\not\equiv0\pmod p .
+\]
+Lemma~\ref{lem:avoid} with $q=DP$ excludes every multiple positive
+eigenfrequency outside a null $F_\sigma$ set, by the adjugate calculation
+above. A single coordinate derivative would be inadequate here. For three
+loops at a common vertex, every such derivative retains two of the loop
+factors, even though $P$ is square-free.
+
+For the moment exclude the figure eight, meaning two loops sharing one
+vertex. For distinct $e,f$ and each irreducible $p\mid Q$,
+\[
+                         p\nmid (D_e-D_f)p .
+\]
+Indeed divisibility would force the derivative to vanish identically
+by the same degree and constant-term argument. Every exponent vector
+$\alpha$ of $p$ would then satisfy $\alpha_e=\alpha_f$, contradicting
+Lemma~\ref{lem:support}. Apply Lemma~\ref{lem:avoid} to all these finitely
+many choices, with $q=(D_e-D_f)p$. The remaining lengths form a dense
+$G_\delta$ of full measure, since closed null sets have empty interior.
+
+At $k=\sqrt{\mu_2}$ no loop factor can vanish by \eqref{eq:period}.
+Exactly one factor $p\mid Q$ vanishes, since two vanishing factors would
+give $DP=0$. For every pair of distinct edges,
+\[
+                   (D_e-D_f)P=(P/p)(D_e-D_f)p\ne0 .
+\]
+Equation~\eqref{eq:normal} separates the squared amplitudes. The argument
+of Section~\ref{sec:setup} now gives uniqueness of both global extrema.
+
+\subsection{The figure eight and a pointwise caution}
+Let the loop lengths be $A,B$. The factorization
+$P=(1-z_1)(1-z_2)(1-z_1z_2)$ gives $k=2\pi/(A+B)$ as the first positive
+frequency. Only the last factor vanishes and its Euler derivative is
+nonzero, so the eigenvalue is simple. On the two loops take respectively
+\[
+                 \cos(k(x-A/2)),\qquad -\cos(k(x-B/2)).
+\]
+The half-phases add to $\pi$, so the endpoint values agree and the sums
+of outgoing derivatives cancel. The midpoints give the unique maximum
+and minimum, including when $A=B$. Both squared amplitudes equal one.
+
+Thus among the reduced noncircular graphs with at least two edges, the
+figure eight is the only topology on which pairwise separation fails
+\emph{generically} for the first mode. At special lengths separation may
+fail even when both extrema are unique on other graphs. For example,
+take a four-arm star with lengths
+\[
+       \arctan(1/2),\quad\arctan(1/2),\quad\pi/4,\quad\pi-\arctan 2 .
+\]
+At frequency $1$ the solution with central value $1$ on an arm of length
+$L_j$ is $\cos(L_j-x)/\cos L_j$. The sum $\sum_j\tan(kL_j)$ has one pole
+in $(0,1]$, is positive before the pole, and increases strictly from
+$-\infty$ to zero after it. Away from the pole the central value determines
+the mode and this sum must vanish. At the pole only the fourth arm could
+support a mode with zero central value, and its derivative cannot balance
+alone. Hence the first positive frequency is simple and equals $1$.
+The leaf values are $\sqrt5/2,\sqrt5/2,\sqrt2,-\sqrt5$. The first two
+amplitudes agree, but monotonicity on each arm gives unique global extrema.
+
+\subsection{Topology of the set of lengths}
+Rescale each edge to $[0,1]$. The form and mass now have weights
+$\ell_e^{-1}$ and $\ell_e$, respectively, on a fixed domain. Under a
+small length change each weight changes by a factor $1+o(1)$ uniformly
+in the edges. The min--max principle gives continuity of the eigenvalues,
+so simplicity of $\mu_2$ is open. Near such a point a nonzero column of
+$\adj(I-U)$ gives a continuous choice of fixed vector. Reconstruct the
+mode and take a real or imaginary part that is nonzero at the base point.
+This gives local uniform continuity of the mode with respect to lengths
+on the fixed graph, as well as continuity of the squared amplitudes.
+Thus simplicity of $\mu_2$ together with separation on the reduced edges
+defines an open set of full measure outside the two cases handled
+explicitly. For the interval and figure eight take the whole length space.
+
+For the precise $G_\delta$ assertion fix any reference metric on this
+compact graph inducing its topology. For each $j\geq1$ require simplicity
+of $\mu_2$ and diameter less than $1/j$ for both sets of extremizers.
+This condition is independent of the representative. It is open, since
+otherwise two maximizers or two minimizers at distance at least $1/j$
+along a convergent sequence would, by compactness and uniform convergence,
+give such a pair at the limiting simple point. Each open set contains
+the dense set already obtained. Their intersection is the desired set.
+
+Finally, the map from the original lengths to the sums along suppressed
+chains is an open linear surjection between the positive cones. Preimages
+of dense open sets are dense open. Completing the sums to linear coordinates
+and applying Fubini on bounded boxes shows that preimages of null sets
+are null. The pointwise extremal property is unchanged by suppression.
+This proves Theorem~\ref{thm:A}.\hfill$\square$
+\space{}% preserve the inter-file space after the proof symbol
+\section{A tree with prescribed extrema}\label{sec:build}
+
+We first work at frequency one and assume $r+s>2$. The interval case
+is treated in Section~\ref{sec:arith}. Each branched side of our tree has
+one direct pendant edge. This edge fixes the common height and supplies
+an extra variable in the arithmetic construction.
+
+\subsection{Branches on the two sides}
+Join two roots, labelled $+$ and $-$, by one central edge. Write
+$m_+=r$ and $m_-=s$. A side with $m=1$ consists just of its root, which
+is a leaf of the final tree. On a side with $m\geq2$, attach $m$ branches
+to the root, one direct pendant edge and $m-1$ forks. Every branched
+root has degree $m+1\ge3$ and every fork vertex has degree three.
+There are $1+\sum_{\sigma:m_\sigma>1}(3m_\sigma-2)$ edges in all.
+
+Work first with positive values on each branched side. Choose an angle
+$B\in(0,\pi/2)$ separately on each such side and put
+$h=\cos B$, $s_B=\sin B$. The root value is to be $h$ and the designated
+tip of every branch is to have value $1$. A direct branch has length
+$B$, solution $\cos(B-x)$ from the root, and root derivative $s_B$.
+On a side without branches use $h=1$ and total branch derivative $G=0$.
+
+A fork consists of a handle of length $a$ from the root to a fork vertex and two pendant
+edges from there of lengths $b,c$. Choose $0<a<\pi/2$ and $0<b<B$
+independently for each fork subject to
+\begin{equation}\label{eq:admit}
+              0<\tan c:=\frac{\cos(a+b)-h}{\sin a\cos b}<\tan b .
+\end{equation}
+Take $0<c<b$. This open condition is feasible for any $B$ and any
+$0<b<B$, by taking $a$ just below $B-b$.
+On the pendants, with coordinates from the fork vertex, take
+\[
+                 \cos(b-x),\qquad \cos b\,\frac{\cos(c-x)}{\cos c}.
+\]
+Their values at the tips are $1$ and $\cos b/\cos c<1$. The sum of the
+outgoing derivatives at the fork vertex is $S=\sin b+\cos b\tan c$.
+Consequently the handle solution, measured from the fork vertex back
+towards the root, must be
+\[
+                         W(t)=\cos b\cos t-S\sin t .
+\]
+It decreases strictly on $[0,\pi/2]$ and $W(a)=h$ by \eqref{eq:admit}.
+In particular
+\begin{equation}\label{eq:short}
+ W(B-b)=h-\cos b\tan c\sin(B-b)<h,\qquad 0<a<B-b .
+\end{equation}
+The root derivative pointing into this handle is
+\begin{equation}\label{eq:g}
+ g=-W'(a)=\cos b\sin a+S\cos a=\frac{\cos b-h\cos a}{\sin a}>0.
+\end{equation}
+Every branch increases strictly along each path away from its root.
+The Kirchhoff condition at the fork holds by construction.
+
+\clearpage
+\subsection{Matching the roots}
+Let $G_\sigma$ be the sum of the branch derivatives on side $\sigma$,
+including the direct edge on a branched side. Define
+\begin{equation}\label{eq:matching}
+ R_\sigma=\sqrt{h_\sigma^2+G_\sigma^2},\qquad
+ \phi_\sigma=\arctan(G_\sigma/h_\sigma),\qquad
+ L=\pi-\phi_+-\phi_->0 .
+\end{equation}
+Scale the positive side by $1/R_+$ and the negative side by $-1/R_-$.
+On the central edge of length $L$, from $+$ to $-$, take
+\[
+                         u(x)=\cos(x+\phi_+) .
+\]
+Its endpoint values are $\cos\phi_+$ and $-\cos\phi_-$. The derivatives
+into this edge are $-\sin\phi_+$ and $\sin\phi_-$, precisely cancelling
+the branch derivatives. With no branches the endpoint is Neumann.
+The central edge decreases strictly and contains a unique transverse zero
+$z=\pi/2-\phi_+$ in its interior. The designated tips, or the root itself
+on a side with $m=1$, give exactly the prescribed extrema. Their magnitudes
+need only agree within each side.
+
+\begin{lemma}\label{lem:cut}
+Suppose a real mode $u$ at frequency $k>0$ on a metric tree has just one
+zero, interior to an edge, and the derivative there is nonzero. Then
+$\mu_2=k^2$ and this eigenvalue is simple.
+\end{lemma}
+\begin{proof}
+Cut at the zero $z$ and impose a Dirichlet condition at each new endpoint.
+On each component the restriction has one strict sign away from $z$,
+so it is a simple ground state. To see this directly, a lowest Rayleigh
+minimizer exists by compactness, and its absolute value is again a
+minimizer. If a nonnegative minimizer vanishes inside an edge, its
+derivative there is zero. At a zero vertex other than the cut, all
+outgoing derivatives are nonnegative and their sum is zero. Initial
+value uniqueness propagates vanishing through the component in either
+case. Thus a nonnegative ground state is positive off the cut. A one-sign
+mode cannot be orthogonal to it. Two independent ground states would
+admit a nonzero linear combination vanishing at an interior point, whose
+absolute value contradicts positivity.
+
+The constraint $w(z)=0$ has codimension one in the original form domain.
+There the Rayleigh quotient is at least $k^2$ by the two ground state
+bounds. Every two-dimensional trial space meets this constraint
+nontrivially, so $\mu_2\geq k^2$. The constructed positive frequency gives
+the reverse inequality.
+
+For any other eigenfunction $w$ at $k^2$, test its weak equation against
+the positive restriction of $u$ extended by zero. Orient the cut edge
+towards the negative component. Integration by parts on $u$ gives
+\[
+             0=\int_{\Gamma_+}(w'u'-k^2wu)=u'(z^-)w(z).
+\]
+Thus $w(z)=0$. Simplicity on each side makes $w$ a scalar multiple of $u$
+there. Derivative matching at $z$ identifies the two scalars.
+\end{proof}
+
+\subsection{The five-edge tree in the original question}
+For $(r,s)=(2,1)$ take one fork and one direct branch on the positive
+side. Figure~\ref{fig:tree} labels the edges as in \cite[Figure 8.1]{KR}.
+The maximum occurs at $v_2,v_3$ and the minimum at $v_-$. In particular
+$b>c$, but \eqref{eq:short} gives
+\[
+                  \ell(e_0)+\ell(e_2)=a+b<B=\ell(e_3).
+\]
+The paragraph following Figure 8.1 of \arxiv{2003.14335v4}, p.~25,
+lists $\ell(e_0)+\ell(e_2)>\ell(e_3)$ as necessary. This example rules
+out that necessity in the cited version while supporting Conjecture 8.8.
+Here $L>\pi/2$ and the other lengths are at most $B$. By
+Section~\ref{sec:arith} we may take $B$ arbitrarily small and still
+certify independence, so $L/B$ can be arbitrarily large.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,every node/.style={font=\small}]
+\draw[ink] (0,0)--(4.15,0)--(7.15,0)--(9.55,1.05);
+\draw[ink] (7.15,0)--(8.40,-1.05);
+\draw[ink] (4.15,0)--(4.15,1.60);
+\fill[low] (0,0) circle(2.6pt) node[below=4pt] {$v_-$};
+\fill[ink] (4.15,0) circle(2pt) node[below=4pt] {$v_0$};
+\fill[ink] (7.15,0) circle(2pt);
+\fill[peak] (4.15,1.60) circle(2.6pt) node[right=4pt] {$v_3$};
+\fill[peak] (9.55,1.05) circle(2.6pt) node[right=4pt] {$v_2$};
+\fill[ink] (8.40,-1.05) circle(2pt) node[right=4pt] {$v_1$};
+\node[above] at (2.0,0) {$e_-\, (L)$};
+\node[above] at (5.65,0) {$e_0\, (a)$};
+\node[left] at (4.15,0.88) {$e_3\, (B)$};
+\node[above left] at (8.42,0.56) {$e_2\, (b)$};
+\node[below left] at (7.75,-0.55) {$e_1\, (c)$};
+\draw[low,fill=white] (2.95,0) circle(2.4pt) node[below=3pt] {$z$};
+\end{tikzpicture}
+\caption{A tie between a direct tip and a fork tip. The open circle marks
+the zero of the mode and is not a vertex. Lengths and the position of $z$ are schematic.}
+\label{fig:tree}
+\end{figure}
+\section{One prime per edge}\label{sec:arith}
+
+\subsection{A finite test for rational independence}
+For each length $\ell_e$ encode a rational number $t_e=v_e/q_e$ in
+lowest terms with $q_e>0$. Use the phase
+\begin{equation}\label{eq:phase}
+       Z(t_e)=\frac{1+\ii t_e}{1-\ii t_e}
+             =\frac{q_e+\ii v_e}{q_e-\ii v_e}=e^{\ii d_e\ell_e}.
+\end{equation}
+For $B,a,b$ use $t_e=\tan(\ell_e/2)$ and $d_e=1$. For $c,L$ use
+$t_e=\tan\ell_e$ and $d_e=2$. Inverse tangents take principal values.
+
+\begin{lemma}\label{lem:prime}
+Suppose that for each edge $e$ there is an odd prime $p_e$ and an
+$\iota_e\in\mathbb F_{p_e}$ with $\iota_e^2=-1$. On substituting
+$\ii=\iota_e$ in \eqref{eq:phase}, suppose all denominators $q_f-\iota_e v_f$
+are nonzero and exactly one numerator vanishes, that of $e$. Then the
+lengths together with $\pi$ are linearly independent over $\Q$.
+\end{lemma}
+\begin{proof}
+Clear a putative relation to $\sum n_e\ell_e+n_0\pi=0$ with integral
+coefficients. Exponentiating after multiplication by $2\ii$ gives
+$\prod_e Z(t_e)^{2n_e/d_e}=1$. Move factors with negative exponents
+to the other side before reducing. The resulting equality can be cleared
+over $\mathbb Z[\ii]$ and reduced by $\ii\mapsto\iota_e$. If $n_e\ne0$,
+one side vanishes while the other is a product of nonzero field elements.
+Hence every $n_e=0$ and then $n_0=0$.
+\end{proof}
+
+For $r=s=1$ take an interval of length $\lambda=2\arctan(1/2)$.
+Its first positive eigenvalue $(\pi/\lambda)^2$ is simple, with extrema at
+the two endpoints. The test uses $d=1$ and $(p,\iota)=(5,3)$.
+At frequency one an interval would have length $\pi$, explaining the
+exception in our normalization.
+
+\subsection{A certificate on the five-edge tree}
+For Figure~\ref{fig:tree}, take the following data. The last five columns
+are the values of \eqref{eq:phase} in the field of the indicated row.
+\[
+\begin{array}{c|r|rr|rrrrr}
+ e&t_e&p_e&\iota_e&B&a&b&c&L\\ \hline
+ B&2/5&29&12&0&6&27&28&15\\
+ a&1/11&61&50&31&0&28&25&16\\
+ b&1/4&17&13&5&5&0&10&16\\
+ c&161/435&97&22&46&94&74&0&78\\
+ L&-115/51&41&9&14&10&22&11&0
+\end{array}
+\]
+For instance, $5+12\cdot2=29$ and $5-12\cdot2=-19$ in the first row.
+The half-angle formulas give $h=21/29$, $\sin B=20/29$ and $\tan b=8/15$.
+By \eqref{eq:admit} and \eqref{eq:g}, $\tan c=161/435<8/15$ and $g=465/493$.
+Hence $-(\sin B+g)/h=-115/51$ and $L=\pi+\arctan t_L$.
+
+\subsection{Preparing the general construction}
+Assume $r+s>2$. The free inputs on each branched side are the half-angle
+tangents of $B$ and of all $a,b$. For $t=\tan(u/2)$, we use
+$(\cos u,\sin u)=(1-t^2,2t)/(1+t^2)$. Rational inputs give rational $\tan c$
+and $g$ by \eqref{eq:admit} and \eqref{eq:g}. Write
+$\rho_\sigma=G_\sigma/h_\sigma$, zero on a side without branches.
+By \eqref{eq:matching},
+\[
+ (\cos L,\sin L)=
+ \frac{(\rho_+\rho_--1,\ \rho_++\rho_-)}
+ {\sqrt{(1+\rho_+^2)(1+\rho_-^2)}} .
+\]
+Thus $t_L=(\rho_++\rho_-)/(\rho_+\rho_--1)$ when $\rho_+\rho_-\ne1$.
+Use $L=\arctan t_L$ for product above one and $L=\pi+\arctan t_L$
+for product below one. Equality gives $L=\pi/2$, incompatible with
+independence together with $\pi$. We exclude equality in the lift.
+
+We prescribe the reductions of the free phases
+$w=Z(t_B)$, $x=Z(t_a)$, $y=Z(t_b)$ on a branched side.
+The essential point is to clear the formulas \emph{before} reduction.
+One row has $w=0$. Define
+\begin{equation}\label{eq:polys}
+\begin{aligned}
+ P&=1+w^2, &T&=1-w^2,\\
+ H&=w(x^2-1)(y^2+1), & K&=2w(x^2y^2+1)-2Pxy,\\
+ D&=y(x^2-1), & N&=2wx(y^2+1)-Py(x^2+1).
+\end{aligned}
+\end{equation}
+Here $P,T$ are shared by all forks on this side. Indeed $2wh=P$ and
+$2w\sin B=\ii T$. Substituting the exponential expressions for sine
+and cosine gives $H=4\ii wxy\sin a\cos b$ and
+$K=4wxy(\cos(a+b)-h)$. Thus $\tan c=\ii K/H$ and
+$2wg=\ii N/D$. Put
+\[
+ U=\prod_jD_j,\qquad V=TU+\sum_jN_j\prod_{k\ne j}D_k .
+\]
+Since $2wG=\ii V/U$, the phases to be controlled are
+\begin{equation}\label{eq:cleared}
+ Z(t_c)=\frac{H-K}{H+K},\qquad
+ F_\sigma=e^{-2\ii\phi_\sigma}=\frac{PU+V}{PU-V},\qquad
+ Z(t_L)=F_+F_- .
+\end{equation}
+Set $F_\sigma=1$ on an unbranched side. These are identities over
+$\Q(\ii)$ for the rational data. The middle fraction can be evaluated
+even in a row with $U=0$, provided $PU-V\ne0$.
+
+\subsection{Prescribing the zeros}
+Assign distinct primes $p>7$ congruent to $1$ modulo $4$ to all edges.
+Each row uses its own $\iota^2=-1$ in $\mathbb F_p$. On every branched
+side start with $w=2$ and set all forks to $(x,y)=(\iota,\iota)$.
+Such a fork has $D=-2\iota$, $N=H=0$, $K=4w+2P$ and $Z(t_c)=-1$,
+both at $w=2$ and at $w=0$. An unchanged branched side has
+$V/U=-3$ and $F_\sigma=1/4$.
+
+For one row change only the side containing the target edge. For $L$
+choose the positive side if branched and the negative side otherwise.
+Use the target fork for $a,b,c$ and the first fork for $B,L$. There is
+always such a fork. Set $w$ and the selected pair as in the table.
+All other forks on this side retain $(\iota,\iota)$.
+\begin{equation}\label{eq:rows}
+\begin{array}{c|c|cc|rr|rr|r}
+ \text{target}&w&x&y&H-K&H+K&N&D& V/U\\ \hline
+ B&0&2&1&4&-4&-5&3&-2/3\\
+ a&2&0&2&-14&-6&-10&-2&2\\
+ b&2&2&0&2&10&8&0&\text{--}\\
+ c&2&4/5&1&0&-72/25&-9/5&-9/25&2\\
+ L&2&7/3&1/2&40/3&80/9&-40/9&20/9&-5
+\end{array}
+\end{equation}
+\newpage
+The entries follow by substitution into \eqref{eq:polys}. For $B$,
+$P=1$ and $F_\sigma=1/5$. For $a,c$, $P=5$ and $F_\sigma=7/3$.
+For $b$ the selected $D$ alone vanishes, so $V=8\prod_{k\ne j}D_k\ne0$
+and $F_\sigma=-1$. For $L$, $P=5$ and $F_\sigma=0$ with
+$(PU-V)/U=10$. Thus all denominators in \eqref{eq:cleared} are units
+and exactly the intended edge phase vanishes. Neither the number of
+unchanged forks nor the presence of a second branched side affects this
+test.
+
+\subsection{Simultaneous realization}
+There are enough primes. If $A$ is the product of any finite list of
+primes, each prime divisor of $(2A)^2+1$ is new and admits an element
+of order four. Conversely, for $p\equiv1\bmod4$ pairing inverses in
+$(p-1)!$ gives $(((p-1)/2)!)^2\equiv-1\bmod p$. Use consecutive eligible
+primes and the smaller positive root. Process $+$ before $-$,
+then $L$ last. Within each branched side take $B$ followed by the
+triples $a_j,b_j,c_j$ in order.
+
+Every prescribed free phase $z$ differs from $-1$. Its half-angle tangent
+must satisfy
+\[
+              t\equiv\frac{z-1}{\iota(z+1)}\pmod p,\qquad
+              1-\iota t=\frac{2}{z+1}\ne0\quad\text{in }\mathbb F_p .
+\]
+Let $M$ be the product of the primes. For each coordinate choose a rational
+starting value $t_0$ with denominator coprime to $M$. Use the Chinese
+remainder theorem to choose $0\le R<M$ congruent in every row to the
+prescribed tangent minus $t_0$. For a positive integer $d$ take
+\begin{equation}\label{eq:lift}
+                   t=t_0+\frac{R}{dM+1}.
+\end{equation}
+The increment belongs to $[0,1/d)$ and reduces to $R$ in every row.
+
+For a uniform choice use $d=1000$ and starting values
+$(t_B,t_a,t_b)=(1/2,1/5,1/4)$ on each side and fork. The half-angle
+formulas give $0.59<h\le0.60$ and
+\[
+ \begin{array}{cc}
+ 0.92<\cos a<0.93,&0.38<\sin a<0.39,\\
+ 0.88<\cos b<0.89,&0.47<\sin b<0.48 .
+ \end{array}
+\]
+Thus $0<\cos(a+b)-h<0.06$ and $\sin a\cos b>0.334$, so
+$0<\tan c<0.18<\tan b$. Also $\rho_\sigma\ge\tan B>1$ on each
+branched side. Thus in this box $L<\pi/2$ precisely when both sides
+are branched. This last shortcut is specific to the box.
+
+To pass from \eqref{eq:cleared} to the reduced fractions in
+Lemma~\ref{lem:prime}, write a phase as $A/C=(q+\ii m)/(q-\ii m)$,
+where $A,C$ can be reduced in the given row and $C$ remains nonzero.
+Cross multiplication shows that $q-\iota m=0$ would force
+$q+\iota m=0$. This is impossible for coprime $m,q$ at an odd prime.
+Hence the values agree even if $q$ alone is divisible by $p$. The lemma
+now proves full independence together with $\pi$.
+
+More generally, in any open box of admissible free half-angle tangents
+with $\rho_+\rho_-\ne1$, choose rational starting values inside, skip
+primes dividing their denominators, and take $d$ large enough that adding
+less than $1/d$ stays in the box. This proves density in these parameters.
+It also justifies the arbitrarily large length ratio in the five-edge
+example, since \eqref{eq:admit} is feasible for arbitrarily small $B$.
+
+Even an admissible box meeting $\rho_+\rho_-=1$ contains a smaller
+box avoiding equality. At equality both sides are branched. Holding
+$B,b$ fixed and varying a single handle length gives
+\[
+ \partial_a g=\frac{h-\cos a\cos b}{\sin^2 a}<0
+\]
+by \eqref{eq:admit}. Thus the product cannot be constant there.
+This establishes density on the whole open domain of admissible
+parameters, with no certificate claimed at equality.
+
+\clearpage
+\subsection{Two branched sides with an obtuse central phase}\label{sec:small}
+The sign of the central tangent cannot in general be inferred from
+the number of branches. Take $r=s=2$. On \emph{each} side start with
+\[
+ (t_B,t_a,t_b)=(1/5,1/6,1/32),\quad
+ \tan c=\frac{127}{53196},\quad
+ \rho=\frac{41021}{49200}.
+\]
+Indeed $h=12/13$, $\sin B=5/13$, $(\cos a,\sin a)=(35,12)/37$ and
+$(\cos b,\sin b)=(1023,64)/1025$. Thus $0<\tan c<64/1023=\tan b$,
+and $t_L=-4036466400/737917559$. The symmetric data solve the geometric
+problem but repeat lengths. We now separate the lengths without changing
+the branch of $L$.
+
+Increase each free tangent independently by less than $10^{-6}$.
+Each affected angle changes by at most $2\cdot10^{-6}$, since its
+derivative with respect to its half-angle tangent is at most two.
+The initial value of $\cos(a+b)-h$ is $381/493025$ and the change
+in this quantity is at most $6\cdot10^{-6}$. In particular it remains
+between $0.0007$ and $0.0008$. The same bounds on the individual
+angle changes give
+\[
+\begin{array}{ccc}
+ 0.923<h<0.924,&0.945<\cos a<0.947,&0.998<\cos b<0.999,\\
+ 0.384<\sin B<0.385,&0.324<\sin a<0.325,&0.062<\sin b<0.063 .
+\end{array}
+\]
+Consequently $0<\tan c<0.003<\tan b$ and
+\[
+ 0.8<\rho=\frac{\sin B}{h}+\frac{\cos b-h\cos a}{h\sin a}<0.9
+\]
+on each side. The entire box stays on the side $L>\pi/2$.
+
+Apply \eqref{eq:lift} with $d=10^6$. In the edge order
+$B_+,a_+,b_+,c_+,B_-,a_-,b_-,c_-,L$ the primes and roots are
+\[
+ \begin{array}{c|rrrrrrrrr}
+ p&13&17&29&37&41&53&61&73&89\\
+ \iota&5&4&12&6&9&23&11&27&34
+ \end{array}
+\]
+and $M=204218190496853$. The six least nonnegative residues $R$ are
+\[
+ \begin{array}{c|rrr}
+ &t_B&t_a&t_b\\ \hline
+ +&79941531805106&164544479274704&105598220037572\\
+ -&74577451754532&197101066112382&858679972023
+ \end{array}
+\]
+Equations~\eqref{eq:admit} and \eqref{eq:matching} now determine the
+remaining three lengths. Lemma~\ref{lem:prime} applies to all nine edges.
+
+\paragraph{Offline verification.}
+Run \texttt{python -B -I -S verify.py} beside \texttt{cases.json}.
+The verifier uses only the standard library. It checks the root
+conditions by transferring the tip data, tests the central boundary
+condition and checks every prime and residue directly. It runs
+independently of the generator \texttt{certificate.py}.
+\clearpage
+\section{The local geometry of the ties}\label{sec:local}
+
+We now allow all physical edge lengths to vary independently near a
+constructed tree. The frequency must move with them. In the interval
+case the two endpoints remain the unique extrema, giving codimension
+zero. For the other cases let $L_0$ be the physical length of the central
+edge and $k$ the variable frequency. On each fork write
+$(a,b,c)=k(A_0,B_0,C_0)$ for the phases of the handle and two pendants.
+On a direct branch of physical length $D_0$ put $\delta=kD_0$.
+
+\subsection{A local frequency equation}
+With the designated tip value set to one, let $H$ be the root value and
+$J$ the outgoing root derivative \emph{divided by $k$}. For a fork put
+\[
+ T=\tan b+\tan c,\qquad \beta=a+\arctan T,\qquad
+ \begin{aligned}
+ H&=\cos b(\cos a-T\sin a),\\
+ J&=\cos b(\sin a+T\cos a).
+ \end{aligned}
+\]
+For a direct branch put $H=\cos\delta$, $J=\sin\delta$, $\beta=\delta$.
+At the constructed point $H=h_\sigma>0$ on each branch. Since the fork
+phases $a,\arctan T$ are both in $(0,\pi/2)$ and $H>0$, their sum is
+less than $\pi/2$. Shrink the neighborhood to keep $0<c<b<\pi/2$ and
+$0<\beta<\pi/2$. Then $J/H=\tan\beta$. For signed root value $U$ the
+designated tip value is $U/H$ and the physical outgoing derivative
+is $kU\tan\beta$. In particular, with unit tip the derivative is $kJ$.
+
+Sum over branches on each side, taking an empty sum to be zero. Define
+\[
+ \Phi_\sigma=\arctan\Big(\sum_{j\text{ on }\sigma}\tan\beta_j\Big),
+ \qquad F(k)=kL_0+\Phi_++\Phi_--\pi .
+\]
+At the constructed lengths $F(1)=0$. At fixed physical lengths
+\[
+ \partial_k\beta=A_0+
+       \frac{B_0\sec^2 b+C_0\sec^2 c}{1+T^2}>0
+\]
+for a fork, and $\partial_k\beta=D_0>0$ for a direct branch. Hence
+$\partial_k F\geq L_0>0$. The implicit function theorem gives a unique
+nearby analytic frequency as a function of all lengths. The central mode
+$\cos(kx+\Phi_+)$ has endpoint values $\cos\Phi_+$ and $-\cos\Phi_-$.
+Its two derivatives into the central edge are $-k\sin\Phi_+$ and
+$k\sin\Phi_-$, cancelling the branch derivatives. The mode has exactly
+one zero, still transverse and interior to that edge. By
+Lemma~\ref{lem:cut} this frequency continues to give the simple first
+positive eigenvalue.
+
+\subsection{Independent coordinates for splitting the ties}
+A local analytic coordinate system for the entire length space is
+\[
+             \big(k,\ (a_j,b_j,H_j)_{j\ \mathrm{fork}},
+                         \ (H_j)_{j\ \mathrm{direct}}\big).
+\]
+Indeed, recover the missing phase $c$ on each fork from
+$\partial_c H=-\cos b\sin a\sec^2 c<0$, and recover each direct phase
+from $\delta=\arccos H$. The central length is
+$(\pi-\Phi_+-\Phi_-)/k$ and all other lengths are their corresponding
+phases divided by $k$. The local uniqueness of the frequency makes this
+a two-sided inverse.
+
+\newpage
+On a branched side the designated tip magnitudes are
+$\cos\Phi_\sigma/H_j$. The short pendant tip is strictly below the
+designated tip of its own fork in magnitude. Every branch still increases
+in magnitude along each path outwards, and the central edge is strictly
+decreasing in signed value. Thus the specified extrema persist exactly
+when the $H_j$ on each branched side coincide within that side. A side
+with a single root leaf contributes no equation. These are independent
+linear conditions in the displayed coordinates, numbering
+\[
+                         (r-1)+(s-1)=r+s-2 .
+\]
+The codimension is the same within the fixed-frequency slice. Decreasing
+one $H_j$ slightly while keeping the other coordinates fixed selects
+that tip alone on its side. The codimension calculation concerns these
+local families and makes no regularity assertion about arbitrary trees.
+
+\subsection{Density subject to the ties}
+On this submanifold the common $H$ on a branched side is the direct
+branch value $\cos\delta$. Thus the free phase coordinates on that side
+are precisely $\delta$ and the pairs $(a_j,b_j)$, as in
+Section~\ref{sec:build} with $B=\delta$. Their half-angle tangents are
+local coordinates as well. All strict inequalities in \eqref{eq:admit} persist.
+The construction of Section~\ref{sec:arith} therefore gives a dense set
+of phase lists which, together with $\pi$, are rationally independent.
+Independently approximate the frequency coordinate by positive rationals
+$k$. Dividing such a phase list by $k$ preserves independence together
+with $\pi$, proving density in the full local tie manifold. In the
+interval case only the countable set $\pi\Q$ must be avoided.
+
+The manifold assertion concerns the ties alone. The arithmetic condition
+is imposed on a dense subset, and it need not persist under a perturbation.
+This completes the proof of Theorem~\ref{thm:B}.\hfill$\square$
+\space{}% preserve the inter-file space after the proof symbol
+\begin{thebibliography}{9}
+\small
+\bibitem{Alon}
+L. Alon, \emph{Generic Laplacian eigenfunctions on metric graphs},
+J. Anal. Math. \textbf{152} (2024), 729--775.
+\link{https://doi.org/10.1007/s11854-023-0308-x}{doi:10.1007/s11854-023-0308-x}.
+Theorem numbers here refer to \arxiv{2203.16111v3}.
+
+\bibitem{BKKM}
+G. Berkolaiko, J. B. Kennedy, P. Kurasov and D. Mugnolo,
+\emph{Surgery principles for the spectral analysis of quantum graphs},
+Trans. Amer. Math. Soc. \textbf{372} (2019), 5153--5197.
+\link{https://doi.org/10.1090/tran/7864}{doi:10.1090/tran/7864}.
+\arxiv{1807.08183v2}.
+
+\bibitem{BL}
+G. Berkolaiko and W. Liu,
+\emph{Simplicity of eigenvalues and non-vanishing of eigenfunctions of a
+quantum graph}, J. Math. Anal. Appl. \textbf{445} (2017), 803--818.
+\arxiv{1601.06225v2}.
+
+\bibitem{CdV}
+Y. Colin de Verdi\`ere,
+\emph{Semi-classical measures on quantum graphs and the Gauss map of
+the determinant manifold}, Ann. Henri Poincar\'e \textbf{16} (2015), 347--364.
+\link{https://doi.org/10.1007/s00023-014-0326-4}{doi:10.1007/s00023-014-0326-4}.
+\arxiv{1311.5449v2}.
+
+\bibitem{KR}
+J. B. Kennedy and J. Rohleder, \emph{On the hot spots of quantum graphs},
+Commun. Pure Appl. Anal. \textbf{20} (2021), 3029--3063.
+\link{https://doi.org/10.3934/cpaa.2021095}{doi:10.3934/cpaa.2021095}.
+\arxiv{2003.14335v4}, especially pp.~5, 7, 11, 18 and
+\link{https://arxiv.org/pdf/2003.14335v4\string#page=25}{25}.
+
+\bibitem{Kur}
+P. Kurasov, \emph{Spectral Geometry of Graphs}, Birkh\"auser, 2024,
+Chapter 7, pp.~151--177.\par\noindent
+\link{https://doi.org/10.1007/978-3-662-67872-5_7}{doi:10.1007/978-3-662-67872-5\_7}.
+
+\bibitem{Schubr}
+S. Schubr, \emph{Generic uniqueness of hot and cold spots on metric graphs}.
+Luminary Research Archive LO-2026-0782, edition 1 (27 December 2026).
+\link{https://research.luminaryoddities.org/LO-2026-0782/v/1}{doi:10.5281/zenodo.25703515}.
+
+\bibitem{Fixed}
+\emph{Prescribed hot spots on a fixed tree}. Companion manuscript.
+
+\bibitem{He}
+Z. He, \emph{Global extremal sets of quantum graph eigenspaces}. Accessed 28 December 2026.\newline
+\link{https://api.datacite.org/dois/10.5281/zenodo.24871191}{DataCite abstract, 10.5281/zenodo.24871191}
+(5 December 2026).\newline
+\link{https://zenodo.org/records/24871192}{Zenodo removal record, 10.5281/zenodo.24871192}
+(18 December 2026).
+\end{thebibliography}
+\end{document}

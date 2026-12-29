@@ -1,0 +1,50 @@
+# License scope
+
+The authors license the paper text, its TeX sources and the corresponding PDFs under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Cite the authors and work, provide the license link, and indicate any changes.
+
+The authors license the accompanying computational material under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). This includes verification source, scripts, frozen inputs, integer certificates, reproducibility documentation and reference outputs. Preserve applicable notices, include the license and mark modified files when redistributing changes.
+
+The file list below gives the scope for this distribution. The license texts retain their own terms. External publications, third-party software and dependencies retain their respective terms.
+
+## CC-BY-4.0
+
+- becker.pdf
+- becker.tex
+
+## Apache-2.0
+
+- .gitattributes
+- AUDIT.md
+- LICENSE
+- PROVENANCE.md
+- README.md
+- SHA256SUMS
+- audit.py
+- check.py
+- checks.py
+- compare.py
+- compile.py
+- low/rank.json
+- low/stress.py
+- low/trial.json
+- low/verify.py
+- low/wide.py
+- mid/integer.rs
+- mid/run.py
+- mid/table.py
+- reference/checks.log
+- reference/middle-replay.log
+- reference/rank.log
+- reference/spot.log
+- reference/stress.log
+- reference/summary.json
+- reference/tables.log
+- reference/tail.log
+- reference/trial.log
+- reference/wide.log
+- replay.py
+- sources.json
+- tables_check.py
+- tail/proof160.py
+- tail/tables_exact.py
+- tail/verify.py

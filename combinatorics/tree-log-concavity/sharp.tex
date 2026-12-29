@@ -1,0 +1,1033 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{RGB}{19,53,75}
+\definecolor{accent}{RGB}{0,102,100}
+\pdfinfo{/Title (Sharp asymptotics for runs of log-concavity failures in trees)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}%
+ {\color{accent}#2}\pdfendlink}
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{239mm}
+\setlength{\oddsidemargin}{-0.4mm}
+\setlength{\evensidemargin}{-0.4mm}
+\setlength{\topmargin}{-11mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{26pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\linespread{1.03}
+\makeatletter
+\def\ps@plainhead{\def\@oddhead{\small\sffamily\color{ink}TREE INDEPENDENCE POLYNOMIALS\hfill
+  \footnotesize SHARP ASYMPTOTICS}\let\@evenhead\@oddhead
+  \def\@oddfoot{\small\sffamily\color{ink}\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{plainhead}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\LARGE\bfseries\color{ink}Sharp asymptotics for runs of\\[3pt]
+log-concavity failures in trees\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\bigskip
+\noindent\textbf{Abstract.}
+Write $i_k$ for the number of independent sets of size $k$ in a tree.
+Among trees on $n$ vertices, the longest interval of consecutive indices
+satisfying $i_k^2<i_{k-1}i_{k+1}$ has length asymptotic to
+$(\log 2)n/(6\log\log n)$. The upper bound holds for forests.
+We also give the leading term under a diameter constraint on the scale
+of $\log n$ and above. Even asymptotically equal diameter
+bounds can give different extremal constants. Every asymptotically
+optimal tree consists, up to $o(n)$ vertices, of pendant paths of two edges.
+The sharp constant survives any diverging maximum-degree bound.
+The proof combines an entropy bound with a count of downward paths
+that transmit dependence. For the construction, a path selects a random
+prefix of large branches. Smaller branches at dyadic scales smooth its
+size distribution through two lattice differences.
+
+\section{Results}
+
+For a finite simple graph $G$ let
+\[
+ I_G(z)=\sum_{k=0}^{\alpha(G)}i_k(G)z^k,\qquad
+ i_k(G)=\#\{A\subseteq V(G): |A|=k,\ A\text{ independent}\}.
+\]
+A \emph{run} is an interval of integers in $\{1,\ldots,\alpha(G)-1\}$
+at each of which
+\begin{equation}\label{sign}
+ i_{k-1}(G)i_{k+1}(G)>i_k(G)^2 .
+\end{equation}
+Both endpoints are free. Length counts indices, and equality breaks a run.
+Let $H(G)$ be the greatest such length, or zero if no run exists.
+Write $H(n)$ for the maximum over trees on exactly $n$ vertices.
+Throughout, $L=\log n$, $\ell=\log L$, and logarithms are natural unless
+a base is indicated.
+
+\begin{theorem}\label{main}
+As $n$ tends to infinity through the integers,
+\[
+ \lim_{n\to\infty}\frac{\ell H(n)}{n}=\frac{\log2}{6}.
+\]
+The upper bound holds for forests. Trees of diameter
+$\lceil 2\log_2 n\rceil$ attain the same asymptotic.
+\end{theorem}
+
+An \emph{arm} at a vertex consists of two new vertices attached as a
+path of length two. In the resulting tree the new vertices have degrees
+two and one. When counting disjoint arms, only the new vertices are
+counted, so arms may share their attachment point.
+
+\begin{theorem}\label{rigidity}
+If a sequence of trees attains the limit in Theorem~\ref{main},
+all but $o(n)$ vertices lie in disjoint arms. The maximum degree
+must tend to infinity. Conversely, for any given integer sequence
+$\Delta(n)\to\infty$, the limit in Theorem~\ref{main} is unchanged
+under the bound $\Delta(G)\le\Delta(n)$.
+\end{theorem}
+
+\subsection{Diameter and location}
+For an integer $d$ write $H_{=d}(n)$ and $H_{\le d}(n)$ for the maxima
+at diameter exactly $d$ and at most $d$, respectively. Distances count
+edges. Define
+\begin{equation}\label{profile}
+ D_j=(L-\lfloor d/2\rfloor\log j)_+,\qquad
+ p_n(d)=\max\left\{3,\ \max_{j\in\mathbb Z,\ j\ge2}
+ (j+2)\frac{\log(1+D_j)}{\ell}\right\}.
+\end{equation}
+Only boundedly many terms are positive when $d\ge cL$ for fixed $c>0$.
+
+\begin{theorem}\label{diam}
+For every fixed $c>0$, uniformly for integers $cL\le d\le n-1$,
+\begin{align}
+ \frac{\ell H_{=d}(n)}n
+    &=\frac{\log2}{2p_n(d)}\,\frac{n-d-1}{n}+o(1),\label{exact}\\
+ \frac{\ell H_{\le d}(n)}n
+    &=\frac{\log2}{2p_n(d)}+o(1).\label{cap}
+\end{align}
+Both estimates also hold with any given bound $\Delta(n)\to\infty$
+on the maximum degree. If $d=o(L)$, then $H_{\le d}(n)=o(n/\ell)$
+whenever the class is nonempty.
+\end{theorem}
+
+For example, when $d=\lfloor2(L-L^\gamma)/\log2\rfloor$ with fixed
+$0<\gamma<1$, the denominator parameter tends to $\max(3,4\gamma)$.
+Thus $\gamma=2/3$ gives the full constant and $\gamma=7/8$ gives
+$(\log2)/7$, although the two diameters have ratio tending to one.
+In general the unrestricted leading term is attained at prescribed
+diameter precisely when $d=o(n)$ and
+$\limsup\log(1+D_2)/\ell\le3/4$. Indeed the latter condition makes
+all $D_j$ with $j\ge3$ vanish eventually. For a diameter cap only
+the latter condition is needed. When $n-d=o(n)$, \eqref{exact}
+is an additive estimate on scale $n/\ell$ and gives no relative error
+control.
+
+\begin{corollary}\label{location}
+In an $n$-vertex forest, for any run $[u,v]$ of length asymptotic to $(\log2)n/(6\ell)$,
+\[
+ \alpha/n\to1/2,\qquad
+ \alpha-u\sim v-u+1,\qquad
+ n/L^{3+o(1)}\le\alpha-v=o(n/\ell).
+\]
+In particular the lower bound on the distance to the end means
+$\limsup\log(n/(\alpha-v))/\ell\le3$.
+\end{corollary}
+
+\subsection{Context and guide to the proof}
+
+The endpoint restriction matters. Koebis~\cite[Theorem 1]{koebis}
+determines the minimum order of a tree with failures at the last $k$
+interior indices, even with prescribed multiplicative margins.
+For strict failures alone it is $\Theta(k\log(k+2))$, already
+attainable in subcubic trees. Corollary~\ref{location} explains why a
+run attaining Theorem~\ref{main} has to end earlier.
+
+A different question concerns the diameter. A public research
+draft~\cite[Open questions, item 2]{ep} asks how the maximum run length
+grows with the diameter. It obtains runs of order $\log\log n$ in a
+specific diameter-four family. Its comparison table attributes to Yu
+a diameter-eight family with runs of order $n^{1/3}$.
+We cite that comparison as reported there.
+Theorem~\ref{diam} addresses the logarithmic and larger diameter range.
+It does not settle the diameter-four question.
+
+Galvin's original questions~\cite[Questions 3.1 and 3.2]{galvin}
+concern the location of a failure and the possibility of more than one.
+Bautista-Ramos~\cite[Theorem 1]{br} constructs arbitrarily many failures.
+Bautista-Ramos, Guill\'en-Galv\'an and G\'omez-Salgado~\cite{bgg}
+exhibit consecutive failures and suggest unbounded lengths.
+Yu's archive~\cite{yu} and the TrureTuring project~\cite{tt} report
+constructions for arbitrary lengths. The extremum studied here allows the entire interval to move with $n$.
+
+\heading{Why the constant factors}
+A tilt by $x^k$ preserves every sign. A long run forces a large variance
+at a tilt with its mean close to the left endpoint. For dependence to
+reach many descendants, vertices with very high conditional occupation
+probabilities must be able to branch. In the unrestricted case this
+requires $\log x\ge(3-o(1))\ell$. A matching bounds the entropy available
+near maximum size by $n(\log2)/2+o(n)$. The ratio gives the upper bound.
+
+For the lower bound we choose $\log x=P\ell$ with $P$ just above the
+required threshold. Each change of one unit in the size of a large
+branch costs about $2P\ell/\log2$ vertices. We use almost the whole
+available size range by prescribing a distribution on a fine finite
+grid and smoothing it on the lattice. The number of copies of a
+smoothing branch grows quadratically with its scale index as its size
+decreases geometrically. This gives one Fourier bound up to frequency
+$\pi$.
+
+For the unrestricted limit in Theorem~\ref{main}, take $j=1$ in the path
+count below and omit the prescribed-path estimate. Use
+$d=\lceil3L\rceil$, $b=2$, $M=0$ and $a=s>1$ with $3a<P$.
+The slightly smaller diameter $\lceil2\log_2 n\rceil$ uses the full
+construction with the small reserve in \eqref{height}.
+The degree restriction is treated separately in the last section.
+
+\section{The activity required by a long run}\label{upper}
+
+Fix $\eta>0$ and consider a run $[u,v]$ of length $m\ge\eta n/\ell$
+in a forest. At activity $x=e^t$ give an independent set $A$ probability
+$x^{|A|}/I_G(x)$, and write $X=|A|$. Fix $0<\delta<1/8$
+and choose $t$ so that $\E X=u+\delta m$. This is possible since the
+mean varies continuously from zero to $\alpha$.
+For $P_k=\Prob(X=k)$ we have
+\begin{equation}\label{var}
+ \Var X\gtrsim_\delta m^2,\qquad x\le L^{C_\eta}.
+\end{equation}
+Indeed put $h=\lfloor\delta m/4\rfloor$. For each integer within
+$h$ of the mean, log-convexity on the run implies
+$2P_k\le P_{k-2h}+P_{k+2h}$. Summing shows that a positive fraction
+of the mass is at distance at least $h$. For $t>0$ the entropy bound
+\[
+ t(\alpha-\E X)\le \log I_G(e^t)-t\E X\le n\log2
+\]
+gives the second assertion, since $\alpha-u\ge m$.
+
+\subsection{Conditional means}
+Root each component. In the descendant subtree at $w$, let $R_w$ be the
+ratio of the weights with and without $w$, and $p_w=R_w/(1+R_w)$.
+A free subtree has its usual tilted law. If the parent is present, the
+subtree root is forced absent. Otherwise the subtree is free. With $z$
+ranging over children,
+\begin{equation}\label{odds}
+ R_w=x\prod_z(1+R_z)^{-1},\qquad
+ \sum_z p_z\le \sum_z\log(1+R_z)=t-\log R_w.
+\end{equation}
+Let $d_w$ be the difference in the mean subtree size between root
+present and root absent, in that order. The conditional mean recursion
+and associated variance decomposition are closely related to
+\cite[Section 3, equations (3)--(4)]{levit}. We give the bounds needed
+here at arbitrary activity.
+
+\begin{lemma}\label{response}
+Put $J_w=p_w|d_w|$ and $J=\max_w J_w$. Then
+\[
+ \Var X\le nJ,\qquad
+ J_w\le\sum_{\gamma}\prod_{z\in\gamma}p_z,
+\]
+where the sum runs over downward paths starting at $w$, including the
+single vertex, and the product includes both endpoints.
+\end{lemma}
+\begin{proof}
+Conditioning gives $d_w=1-\sum_z p_zd_z$. Iteration of the triangle
+inequality proves the path bound. Put $B_w=p_w(1-p_w)d_w^2$.
+For free and forced-absent variances $V_w,V_w^0$, respectively,
+\[
+ V_w^0=\sum_z V_z,\qquad
+ V_w=B_w+(1-p_w)\sum_z V_z+p_w\sum_z V_z^0 .
+\]
+Thus both are at most the sum of $B$ over the subtree, by induction.
+Finally $B_w=J_w(|d_w|-J_w)\le J(1+\sum_z J_z-J_w)$.
+Summing cancels the terms at every nonroot vertex.
+\end{proof}
+
+\subsection{How much branching is possible?}
+Consider paths with product at least $L^{-4}$. Other paths contribute
+at most $nL^{-4}$ per starting point since each descendant is the
+endpoint of just one path. Every vertex on a retained path has
+$p_z\ge L^{-4}$. As $p_z\le x/(1+x)$, a retained path contains at most
+$4(1+x)\ell$ vertices. By \eqref{odds} each has at most
+$L^4\log(x/R_z)\le (C_\eta+4)L^4\ell$ possible next children.
+
+Fix an integer $j\ge1$ and $0<\gamma<1$. Suppose
+$t\le(j+2)\gamma\ell$. Call a vertex high if $R_w>L^\gamma$.
+A high vertex has at most $j$ high children by \eqref{odds}.
+There are at most $4(1+L^\gamma)\ell$ vertices that are not high on a
+retained path, by the same product bound. If the height is at most $h_0$,
+the number of retained paths per starting vertex is at most
+\begin{equation}\label{encode}
+ j^{h_0}\exp\{O_\eta(L^\gamma\ell^2)\}.
+\end{equation}
+To encode a path give its length, the positions that are not high,
+and the child indices for all edges incident to these positions.
+Each entry has polynomially many choices in $L$. All remaining edges
+choose among at most $j$ high children.
+
+With $j=1$ this is $n^{o(1)}$, contradicting \eqref{var} by
+Lemma~\ref{response}. Hence $t/\ell\ge3-o(1)$.
+If a tree has diameter $o(L)$, choose $j$ sufficiently large in terms
+of $C_\eta$, and $\gamma=1/2$. The same contradiction rules out such
+a run. For a tree of diameter at most $d\ge cL$, root at a middle
+vertex of a longest path. Then $h_0\le\lceil d/2\rceil$, since a
+longer branch would extend a longest path. For a fixed $j\ge2$ take
+a subsequence with $\log(1+D_j)/\ell\to\beta>0$. For every
+$0<\gamma<\beta$, \eqref{encode} would be at most
+$\exp(L-D_j+O_j(1)+O_\eta(L^\gamma\ell^2))=o(nL^{-4})$,
+again impossible. Taking subsequences for the bounded set of relevant
+$j$ proves
+\begin{equation}\label{tilt}
+ t/\ell\ge p_n(d)-o(1).
+\end{equation}
+
+\section{Entropy, stability and the cost of a diameter}
+
+For a forest $F$ on $f$ vertices define
+$Z_F(s)=e^{-s\alpha(F)}I_F(e^s)$, and put $s_0=\sqrt\ell$.
+There is a matching of size $f-\alpha(F)$. Indeed a minimum vertex
+cover may be chosen to contain a leaf's neighbour and omit the leaf.
+Deleting the two vertices lowers the minimum cover size by one.
+Induction gives the matching, since complements of covers are independent.
+Each matched pair and each unmatched vertex forms a cell, from which
+at most one vertex can be taken. This gives
+\begin{align}
+ \log Z_F(s_0)
+ &\le (f-\alpha(F))\log(2+e^{-s_0})
+      +(2\alpha(F)-f)\log(1+e^{-s_0})\notag\\
+ &\le (f-\alpha(F))\log2+o(n)\le f(\log2)/2+o(n),\label{cells}
+\end{align}
+uniformly for $f\le n$. Matching representations also occur in the
+study of the last inequality for perfectly matched trees \cite{fan}.
+
+Apply the tangent inequality for the convex function $\log Z_G$ at $t$,
+using $Z_G(t)\ge1$. We obtain
+\begin{equation}\label{entropy}
+ (t-s_0)(\alpha-u-\delta m)\le\log Z_G(s_0)\le(n-\alpha)\log2+o(n).
+\end{equation}
+Since $\alpha-u\ge m$, letting $\delta\downarrow0$ after taking
+limits proves the upper bounds of Theorem~\ref{main} and
+\eqref{cap}. Sequences with $m=o(n/\ell)$ require no argument.
+
+\heading{Consequences of equality}
+Suppose $m\sim(\log2)n/(6\ell)$. Then \eqref{entropy} forces
+$\alpha/n\to1/2$, $\alpha-u\sim m$, and
+$\log Z_G(s_0)=n(\log2)/2+o(n)$.
+Contract the cells in a tree. If $k$ edges of the contracted tree
+have pairwise disjoint endpoints, each forbids one simultaneous
+choice in two cells. Under the product weights in \eqref{cells} that
+choice has probability at least $1/9$. Thus the bound for $Z_G$ gains
+a factor $(8/9)^k$, and $k=o(n)$. Remove the cells incident to a
+maximal such matching and all singleton cells. Only $o(n)$ vertices
+have been removed, and the induced graph on the rest is a disjoint
+union of edges. Contract these edges. Their new vertices are pairwise
+nonadjacent, so if $U$ is the set
+of contracted pairs and $r$ is the number of removed vertices, then
+$\sum_{w\in U}(\deg(w)-1)\le r-1$ by counting edges after the removed
+vertices are restored. Hence all but $o(n)$ of
+the pairs are arms. Bounded maximum degree is impossible because all
+these arms attach to the removed set.
+
+More quantitatively, if $\Delta(G)\le\Delta$ for fixed $\Delta$, the
+contracted tree of cells has maximum degree at most $2\Delta$.
+A greedy matching has at least $(\alpha-1)/(4\Delta)$ edges.
+The same argument gives
+\[
+ \limsup\frac{\ell H(G)}n
+ \le\frac{\log2}{6}-\frac{\log(9/8)}{24\Delta}.
+\]
+
+The arm condition alone is insufficient, even at diameter
+$\lceil3L\rceil$. Attach two paths with lengths summing to that diameter
+and differing by at most one to a single center. Fill the remaining
+places with arms and at most one direct leaf, all at the center.
+If $m\gtrsim n/\ell$, the tilt of Section~\ref{upper} has
+$L^{3-o(1)}\le x\le L^{O(1)}$. The center has occupation probability
+at most $x(1+x/(1+x))^{-\Theta(n)}$. Given its state, the arms are
+independent, each contributing at most one, and the two paths
+contribute at most $O(L)$ in total. Hence $\Var X=O(n+L^2)$,
+contradicting \eqref{var}.
+
+\begin{proof}[Proof of Corollary~\ref{location}]
+It remains to bound the distance of the right endpoint from the top.
+Set $c_i=i_{\alpha-i}$ and $r=\alpha-v-1=o(m)$.
+By the extension count in \cite[Section 2]{koebis} and
+\cite[proof of Proposition 8.2]{fang},
+\[
+ \frac{c_{r+1}}{c_r}\ge\frac{\alpha-r}{2(r+1)}.
+\]
+Indeed an independent set of size $\alpha-r-1$ has at most $2(r+1)$
+available vertices, as they induce a bipartite graph of independence
+number at most $r+1$. Double count extensions. The ratios increase
+over the reversed run, so
+\[
+ m\log\frac{\alpha-r}{2(r+1)}\le\log c_{r+m+1}
+ \le s_0(r+m+1)+\log Z_G(s_0)\le n(\log2)/2+o(n).
+\]
+This proves the stated exponent.
+\end{proof}
+
+\subsection{Removing the contribution of a long path}
+For \eqref{exact}, take a diameter path of length $d$. We show that
+essentially the entire variation required by the run comes from
+the $R=n-d-1$ vertices off the path.
+
+First, at the tilt used above,
+\begin{equation}\label{right}
+ \Prob(X\ge u+(1-\delta)m)\gtrsim_{\delta,\eta}1 .
+\end{equation}
+Indeed $\alpha-u=O_\eta(m)$ by \eqref{entropy}, so the mean implies
+a positive lower bound for $\Prob(X\ge u+\delta m/2)$. If the right
+tail already has half this bound we are done. Otherwise some integer
+$k$ between the two thresholds has $P_k\ge c_1/m$.
+Choose $i\in[u,u+\delta m/4]$ with $P_i\le C_1/m$.
+For $k<z\le v$, log-convexity gives
+$P_z\ge P_k(P_k/P_i)^{(z-k)/(k-i)}\ge c_2/m$.
+Summing over the final $\delta m-O(1)$ positions proves \eqref{right}.
+
+Group the off-path branches by their attachment point. Mark a path
+vertex when the group contains at least $n^{1/4}$ vertices. There
+are $r\le n^{3/4}$ marks. Let $F$ be the forest of branches at marks,
+excluding the marks themselves. Write $X=Y+Z$ where $Y$ counts
+vertices selected in $F$ and at the marks.
+
+We have $\Var Z=o(m^2)$. After summing over branches the path has
+positive vertex activities at most $x$. Along the path the change
+in occupation probability across an edge is multiplied in absolute
+value by the next free suffix occupation probability, at most $x/(1+x)$.
+Thus two path indicators at distance $j$ have covariance of magnitude
+at most $(x/(1+x))^j$. Given the path states, the unmarked groups,
+including their own path vertices, contribute independently.
+Their ranges have lengths bounded by their orders $r_i\le1+n^{1/4}$,
+and $\sum r_i\le n$. Their conditional means are affine in the
+respective indicators with slopes bounded by $r_i$. Total variance
+and a geometric sum now give
+$\Var Z\le Cn(1+n^{1/4})(1+x)=o(m^2)$ by \eqref{var}.
+
+By \eqref{right} some configuration has $X\ge u+(1-\delta)m$ and
+$Z\le\E Z+\delta m$. Since $Y\le\alpha(F)+r$, this yields
+\[
+ (1-3\delta)m\le\alpha(F)+r-\E Y .
+\]
+Fix the entire configuration counted by $Z$. Sum
+$e^{-s(\alpha(F)+r-Y)}$ over compatible remaining configurations to
+obtain $Q(s)$. All marks can be absent, leaving $F$ free. Thus
+$Q(t)\ge e^{-tr}$ and $Q(s_0)\le2^r Z_F(s_0)$.
+Apply the tangent inequality for $\log Q$ and average over the fixed
+configuration at activity $e^t$. By \eqref{cells},
+\[
+ (t-s_0)(1-3\delta)m
+ \le \log Z_F(s_0)+r(t+\log2)\le R(\log2)/2+o(n).
+\]
+Together with \eqref{tilt} this proves the upper bound in \eqref{exact}.
+
+\section{Branches with two conditional sizes}\label{construction}
+
+We now prove the matching lower bounds. We first allow arbitrary
+degrees. Section~\ref{degree} gives the changes for a degree bound.
+It suffices to treat \eqref{exact} when $R=n-d-1\gtrsim n$.
+Indeed the bound is additive and the maximum is nonnegative.
+
+\subsection{Choice of height and activity}
+
+Pass to a sequence with $d/L\to c\in(0,\infty]$. Take the smallest
+integer $b\ge2$ with $c\ge2/\log b$. Pass to a further subsequence
+with $\log(1+D_b)/\ell\to\beta\in[0,1]$. Then
+\[
+ p_n(d)\longrightarrow p=\max\{b+1,(b+2)\beta\}.
+\]
+For $2\le j<b$, $D_j$ is of order $L$, while for $j>b$ it vanishes
+eventually. For $b=2$ the baseline value $3$ gives the first term.
+Fix $P>p$ and set $t=P\ell$, $x=L^P$. Choose constants
+\begin{equation}\label{slack}
+ a>1,\qquad \beta<s\le a,\qquad (b+1)a<P,\qquad (b+2)s<P .
+\end{equation}
+These strict inequalities are feasible even at $\beta=1$.
+Put
+\begin{equation}\label{height}
+ h=\min\{\lfloor d/2\rfloor-\lceil\ell^2\rceil,\ \lceil L/\log b\rceil\},
+ \qquad M=\left\lceil\frac{(L-h\log b)_+}{\log(1+1/b)}\right\rceil .
+\end{equation}
+Then $h\sim L/\log b$ and $M=o(L)$ since $c\ge2/\log b$. Moreover
+$M+1=O(1+D_b+\ell^2)=o(L^s)$.
+Use $b+1$ children per vertex for the first $M$ levels of edges of
+a rooted tree and $b$ thereafter. At depth $h$ there are at least $n$
+positions. The extra levels of higher branching use the smaller
+exponent $s$. This is how a deficit in height in \eqref{profile}
+changes the constant.
+
+For $1\le w\le n$ use the last $h_w$ levels of this pattern, where
+$h_w\ge1$ is minimal with room for $w$ bottom vertices.
+Retain the first $w$ positions from the left and their ancestors,
+including the root. Call the resulting rooted tree the skeleton.
+It has $O(w)$ vertices, since at distance $i$ up from the bottom
+there are at most $\lceil w/2^i\rceil$ vertices and
+$h_w\le1+\log_2 w$. In particular $w=1$ gives one edge.
+Use the original levels $h-h_w,\ldots,h$ when assigning exponents.
+At levels through $M$ prescribe log odds $s\ell+O(1)$ and below
+these levels prescribe $a\ell+O(1)$. At the transition a vertex may
+have $b$ children of exponent $a$ and its own exponent $s$.
+The sum is at most $(b+1)a$. Consequently \eqref{slack} leaves a
+fixed positive multiple of $\ell$ in the budget $t$ at every level.
+The starting level for a short skeleton may shift, but its bottom
+always has exponent $a$.
+
+\subsection{Adjusting odds with arms}
+
+A vertex carrying $k$ arms and no other children has log odds
+\[
+ t-k c_x,\qquad c_x=\log(1+x/(1+x))\to\log2.
+\]
+Indeed the child nearest the vertex in an arm has odds $x/(1+x)$.
+Whatever the state of the vertex, each arm contributes one to the
+size except with probability at most $1/x$.
+
+Suppose the existing children of a vertex contribute
+$C=\sum_z\log(1+R_z)$ and its desired log odds are $z_0$.
+Write $B=t-C-z_0$. If $B$ and $t-B$ are both bounded below by a fixed
+positive multiple of $\ell$, add one auxiliary child carrying $k$
+arms, with $k$ the nearest integer to $(t-B)/c_x$. Its log odds are
+$B+O(1)$, so \eqref{odds} gives the desired value to within $O(1)$.
+The vertex and its auxiliary child together contribute one except
+with probability $O(e^{-B})$, conditional on either state of the
+vertex. All adjustments proceed upwards, using the actual child
+odds. Thus rounding errors are corrected at each level.
+
+We shall occasionally need log odds $z_0=O(1)$ to accuracy $o(1)$.
+Here $B\gtrsim\ell$ and $B\le t+O(1)$. First adjust the auxiliary
+contribution to $B-\log\ell+O(1)$ as above. For the remaining amount
+$y=\log\ell+O(1)$ attach a path on $2j$ new vertices with $j+1$ the
+nearest integer to $e^y$. If $F_i$ is the independence polynomial
+of a path on $i$ vertices, the contribution is
+\[
+ \log\frac{F_{2j}(x)}{F_{2j-1}(x)}
+   =\log(j+1)+O(j^2/x)=y+o(1).
+\]
+In fact $[z^k]F_i(z)=\binom{i+1-k}k$ by spacing the chosen positions.
+The leading coefficients are $j+1$ and $1$, and every successive
+ratio downwards of weighted terms is $O(j^2/x)$. This adjustment
+costs $O(\ell)$ vertices and will only be used a fixed number of times.
+
+\subsection{Two uses of a skeleton}
+
+For a fixed root state $i=0,1$, assign alternating states down the
+skeleton. Count one per arm and one per vertex paired with an
+auxiliary child, counting the pair only once. The remaining unpaired
+vertices contribute their alternating states. Denote the resulting
+ideal total by $y_i$ and the actual size by $Y$.
+For each specified skeleton vertex the chance of disagreeing with
+alternation is at most
+\begin{equation}\label{leak}
+ C\big((M+1)L^{-s}+hL^{-a}\big)=o(1).
+\end{equation}
+Indeed, conditional on the root state, the first discrepancy on its
+ancestral path requires a free child to be absent. This argument uses
+the prescribed odds only at nonroot vertices. It does not require
+simultaneous agreement throughout a large branch.
+
+\begin{lemma}[Smoothing branches]\label{smoothbranch}
+For every $1\le w\le n$ there is a branch of order $O(w\ell)$,
+height at most $h+3$, and free root occupation probability bounded
+away from zero and one, such that
+\[
+ |y_1-y_0|=w,\qquad \E(|Y-y_i|\mid i)=o(w)
+\]
+uniformly in $w$.
+\end{lemma}
+\begin{proof}
+Use $w$ bottom vertices. Give each arms directly to obtain log odds
+$a\ell+O(1)$. Pair every other skeleton vertex with an auxiliary
+child, using target log odds zero at the root with bounded error.
+All such vertices have at least one child of positive exponent, so
+both budget bounds for the auxiliary adjustment hold.
+The only unpaired vertices are the $w$ equally deep bottom vertices.
+This proves the gap. The expected error is at most the sum of the
+individual errors in \eqref{leak}, the probabilities of empty pairs,
+and $O(w\ell/x)$ for empty arms. Each pair has error at most
+$O(L^{-\kappa})$ for some fixed $\kappa>0$. This proves the estimate
+even for $w=1$.
+\end{proof}
+
+\begin{lemma}[Efficient branches]\label{efficient}
+There is an integer $m_0\to\infty$ for which, with $w$ bottom vertices
+and $W=m_0w$, a branch can be made with
+\begin{align}
+ |y_1-y_0|&=W,\qquad \E(|Y-y_i|\mid i)=o(W),\label{gap}\\
+ |V|&=\left(\frac{2P}{\log2}+o(1)\right)W\ell.\label{cost}
+\end{align}
+Its height is at most $h+3$ and its free root is occupied with
+probability $1-o(1)$.
+\end{lemma}
+\begin{proof}
+Take $m_0=\lfloor c_0\sqrt\ell\rfloor$ with $c_0>0$ small enough that
+$a+2c_0<P$. Give every bottom vertex $m_0$ new terminal children.
+At each terminal attach arms directly to obtain log odds
+$\sqrt\ell+O(1)$. Their total log contribution at a bottom vertex is
+at most $2c_0\ell$. Pair \emph{every} skeleton vertex with an auxiliary
+child, now retaining the positive target at the root.
+There is room at the bottom by the choice of $c_0$ and above it by
+\eqref{slack}. Only the terminals contribute to the difference, and
+their common depth is $h_w+1$. In addition to \eqref{leak} a terminal
+can miss with probability $O(e^{-\sqrt\ell})$. Pair and arm errors
+are estimated as in Lemma~\ref{smoothbranch}, giving \eqref{gap}.
+
+Each terminal uses $(t-\sqrt\ell)/c_x+O(1)$ arms, hence
+$(2P/\log2+o(1))\ell$ vertices including itself. The entire skeleton
+and its auxiliary children and arms use only $O(w\ell)=o(W\ell)$
+vertices. This proves \eqref{cost}.
+\end{proof}
+
+The distinction between the bottom and the long paths above it is
+essential to the cost. A terminal need only transmit a state across
+one edge. Its log odds may grow much more slowly than $\ell$.
+
+\section{Prescribing a distribution of sizes}\label{table}
+
+Fix a scale $S\asymp n/\ell$. We first realize any fixed finite
+probability table. The precision of approximation needed will be
+specified after the smoothing estimates.
+
+\begin{lemma}\label{prefix}
+Let $J$ be a fixed positive integer and $\pi_0,\ldots,\pi_J$ strictly
+positive probabilities summing to one. There is a rooted tree of
+height at most $h+O_J(\ell)$ and order
+$(2P/\log2+o(1))S\ell$ whose free size, after a deterministic shift
+and division by $S$, converges in distribution to the law assigning
+mass $\pi_j$ to $j/J$.
+\end{lemma}
+\begin{proof}
+Take $J$ identical efficient branches of Lemma~\ref{efficient} with
+$w=\lfloor S/(Jm_0)\rfloor$. Use a path
+\[
+ O_1,E_1,O_2,E_2,\ldots,O_J,E_J
+\]
+rooted at $O_1$ and attach a branch root as a child of each $E_i$.
+Figure~\ref{fig:prefix} illustrates the choice of states.
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,91)
+\color{ink}
+\put(0,89){\makebox(400,0){\hrulefill}}
+\put(0,1){\makebox(400,0){\hrulefill}}
+\multiput(25,56)(50,0){7}{\line(1,0){45}}
+\multiput(72.5,53.5)(100,0){4}{\line(0,-1){19}}
+\multiput(22.5,56)(100,0){2}{\circle*{5}}
+\multiput(72.5,56)(100,0){2}{\circle{5}}
+\multiput(222.5,56)(100,0){2}{\circle{5}}
+\multiput(272.5,56)(100,0){2}{\circle*{5}}
+\put(22.5,72){\makebox(0,0){$O_1$}}
+\put(72.5,72){\makebox(0,0){$E_1$}}
+\put(122.5,72){\makebox(0,0){$O_2$}}
+\put(172.5,72){\makebox(0,0){$E_2$}}
+\put(222.5,72){\makebox(0,0){$O_3$}}
+\put(272.5,72){\makebox(0,0){$E_3$}}
+\put(322.5,72){\makebox(0,0){$O_4$}}
+\put(372.5,72){\makebox(0,0){$E_4$}}
+\color{accent}
+\multiput(72.5,32)(100,0){2}{\circle*{5}}
+\multiput(272.5,32)(100,0){2}{\circle{5}}
+\multiput(72.5,32)(100,0){4}{\line(1,-1){14}}
+\multiput(72.5,32)(100,0){4}{\line(-1,-1){14}}
+\multiput(58.5,18)(100,0){4}{\line(1,0){28}}
+\end{picture}
+\caption{A prefix of length two for $J=4$. Filled vertices are occupied.
+Each triangle represents one large branch. Once $O_3$ is absent, $E_3$
+is likely to be present, forcing $O_4$ and the third branch root to be
+absent. Auxiliary children and arms are omitted.}
+\label{fig:prefix}
+\end{figure}
+Give $E_i$ log odds $a\ell+O(1)$ using an auxiliary child. The
+branch root contributes at most $a\ell+O(1)$ and the next $O$ vertex
+contributes $O(1)$ when present as a child. There is room since $2a<P$.
+At $O_i$ use the more precise adjustment to give free occupation
+probability $q_i+o(1)$ with
+\[
+ q_i=\frac{\pi_i+\cdots+\pi_J}{\pi_{i-1}+\cdots+\pi_J}.
+\]
+These specifications are implemented from the far end of the path.
+
+While $O_i$ is present, $E_i$ is forced absent and the next $O$ is
+free. Once $O_i$ is absent, $E_i$ is present with probability $1-o(1)$,
+forcing the next $O$ to be absent. With probability $1-o(1)$ this
+continues to the end. Thus the number of initial occupied $O$ vertices
+has limiting masses $\pi_j$, by multiplying the continuation
+probabilities. Their branches have roots present with probability
+$1-o(1)$, and the remaining roots are forced absent on the prescribed
+pattern. Conditional on the states of the branch roots their interiors
+have the laws used in \eqref{gap}. Each change therefore adds or
+subtracts $S/J+o(S)$ in probability, with the same sign for all the
+branches. If the sign is negative, reverse the probability table before
+making the adjustments. Subtract the smaller ideal endpoint total.
+The path and its adjustments cost $O_J(\ell)=o(S)$ vertices.
+Equation~\eqref{cost} gives the stated order.
+\end{proof}
+
+\section{One smoothing estimate for the whole frequency range}
+
+We record a local consequence of Fourier inversion. For integer-valued
+$X$ let $P_k=\Prob(X=k)$ and $\Phi(\theta)=\E e^{i\theta X}$.
+
+\begin{lemma}\label{transfer}
+Suppose $(X-\mu)/S$ converges in law to a continuous density $f$ with
+$\int_{\mathbb R}(1+u^2)|\widehat f(u)|\,du<\infty$, where $S\to\infty$,
+$\mu$ is real, and $\widehat f$ denotes the characteristic function.
+Suppose also
+\begin{equation}\label{tail}
+ \lim_{A\to\infty}\limsup_n
+ \int_{A<|u|\le\pi S}(1+u^2)|\Phi(u/S)|\,du=0 .
+\end{equation}
+Then, uniformly for $z=(k-\mu)/S$ in any compact interval on which
+$f>0$,
+\[
+ S^2\log\frac{P_{k-1}P_{k+1}}{P_k^2}=(\log f)''(z)+o(1).
+\]
+The conclusion persists if the law of $X$ is changed by $o(S^{-3})$
+in total variation.
+\end{lemma}
+\begin{proof}
+Set $u=S\theta$ in lattice inversion. For the forward and central
+second differences the scaled multipliers are $S(e^{-iu/S}-1)$
+and $2S^2(\cos(u/S)-1)$. They converge to $-iu$ and $-u^2$ and
+are bounded by $|u|$ and $u^2$. On bounded frequency intervals use
+dominated convergence, then use \eqref{tail}. The phase
+$e^{-iuz}$ has modulus one, so uniformly in $k$,
+\[
+ SP_k=f(z)+o(1),\quad S^2\nabla P_k=f'(z)+o(1),\quad
+ S^3\Delta^2P_k=f''(z)+o(1),
+\]
+where $\nabla P_k=P_{k+1}-P_k$ and
+$\Delta^2P_k=P_{k+1}-2P_k+P_{k-1}$. Since $f''$ is bounded, the
+first difference at $k-1$ has the same approximation. Use
+$P_{k-1}P_{k+1}-P_k^2=P_k\Delta^2P_k-\nabla P_k\nabla P_{k-1}$,
+divide by $P_k^2$ and expand the logarithm. A change in total variation
+as stated preserves all three difference estimates.
+\end{proof}
+
+\subsection{Repeated small branches}
+Fix $0<\rho<1$. Let $2^q$ be the largest power of two at most $\rho S$.
+For $j=0,\ldots,q$ take $(j+1)^2$ independent free smoothing branches
+of width $w_j=2^{q-j}$ as in Lemma~\ref{smoothbranch}.
+Call this collection a list. Center each size at the smaller of its
+two ideal sizes. Write $U$ for their centered sum. The list has
+$O(L^3)$ branches and uses at most $C\rho S\ell$ vertices, since
+\begin{equation}\label{smallcost}
+ \sum_{j=0}^q(j+1)^2w_j\le 12\rho S .
+\end{equation}
+The constant $C$ is independent of $\rho$.
+
+\begin{lemma}\label{decay}
+The laws of $U/S$ are tight and every subsequential limit is supported
+in $[0,12\rho]$. For every fixed $r>0$ there is a constant $C_{\rho,r}$
+such that for all large $n$,
+\[
+ |\E e^{iuU/S}|\le C_{\rho,r}(1+|u|)^{-r}
+ \qquad (|u|\le\pi S).
+\]
+\end{lemma}
+\begin{proof}
+The sum of the ideal centered sizes lies between zero and
+$12\rho S$. Its expected absolute difference from $U$ is $o(S)$ by
+the uniform error bound in Lemma~\ref{smoothbranch}.
+For a free branch of width $w$ let $\phi_w$ be its characteristic
+function. We claim that for a fixed $\xi>0$ and all large $n$,
+\begin{equation}\label{damping}
+ |\phi_w(\theta)|\le1-\xi
+ \quad\text{whenever}\quad 1/2\le w|\theta|\le\pi .
+\end{equation}
+Take two independent copies. With probability bounded below their
+root states differ. On that event their size difference is within
+$o(w)$ in mean absolute error of the corresponding signed ideal gap
+$\pm w$. Hence the conditional expectation of the cosine of the
+difference times $\theta$ is at most $\cos(1/2)+o(1)$.
+The unconditional expectation is $|\phi_w(\theta)|^2$, proving the claim.
+
+Put $\theta=u/S$. For $|u|\ge 2/\rho$ we have $2^q|\theta|\ge1$.
+Choose the first $j$ with $w_j|\theta|\le1$ if it exists, and $j=q$
+otherwise. Then \eqref{damping} applies, including at $|\theta|=\pi$
+because $w_q=1$. Also $2^j\ge\rho |u|/(2\pi)$.
+The product of the factors at this scale alone is bounded by
+$(1-\xi)^{(j+1)^2}$. This implies the asserted decay at any fixed power.
+\end{proof}
+
+\subsection{Choosing the grid before taking a limit}
+Fix $0<\eps<1/8$, and take two independent lists with $24\rho<\eps/2$.
+The limiting law of their combined centered sizes divided by $S$ need
+not be unique. Every subsequential limit has a density $g$ supported
+in $[0,24\rho]$. Moreover
+\begin{equation}\label{uniform}
+ \max_{0\le j\le3}\|g^{(j)}\|_\infty\le C_\rho .
+\end{equation}
+Indeed the Fourier bound in Lemma~\ref{decay} passes to every limit
+at each fixed frequency. Integrating it with $r=6$ proves the assertion
+by inversion. This uniformity lets us choose one table independent of
+the limiting law.
+
+Let $B\ge0$ be fixed. On $[0,1]$ take the probability density
+$h_*(y)$ proportional to $\exp((B+1)(y-1/2)^2)$, extended by zero
+outside. On $[\eps,1-\eps]$ the convolution $g*h_*$ is bounded below
+by the positive minimum of $h_*$ on $[0,1]$, and
+\begin{equation}\label{curv}
+ (\log(g*h_*))''\ge 2(B+1).
+\end{equation}
+Indeed all translated arguments stay in the interior. With weights
+proportional to $g(y)h_*(z-y)$ the second log derivative is the mean
+of $(\log h_*)''(z-y)$ plus the variance of $(\log h_*)'(z-y)$.
+
+Round the law $h_*$ to the nearest points $j/J$ in $[0,1]$,
+obtaining a positive probability table $\pi$.
+For $i=0,1,2$ the difference between $g^{(i)}*\pi$ and
+$g^{(i)}*h_*$ is at most $C_\rho/(2J)$ by \eqref{uniform}.
+Thus a single sufficiently large fixed $J$ gives
+\begin{equation}\label{tablecurv}
+ f=g*\pi>0,\qquad (\log f)''>B+1
+ \quad\text{on }[\eps,1-\eps]
+\end{equation}
+for every possible $g$. The lower bound on $f$ is uniform there.
+The smoothing lists do not depend on this choice of $J$.
+
+\section{Assembly and the order of limits}\label{assembly}
+
+Fix the sequence and constants from Section~\ref{construction}.
+Set
+\begin{equation}\label{size}
+ S=(1-\eps)\frac{R\log2}{2P\ell}.
+\end{equation}
+Choose $\rho$ small enough for the support requirement and so that
+the two lists use at most $\eps R/4$ vertices by \eqref{smallcost}.
+Choose $J$ as above. The tree of Lemma~\ref{prefix} uses
+$(1-\eps+o(1))R$ vertices.
+
+At a single new center attach paths of lengths $\lfloor d/2\rfloor$
+and $\lceil d/2\rceil$. Join the center to the root of the tree of
+Lemma~\ref{prefix} and to each branch root of both lists. Fill the
+remaining places with direct leaves at the center. There are at least
+$\eps R/2$ such leaves for large $n$. All attached trees reach distance
+at most $\lfloor d/2\rfloor$ by the reserve $\lceil\ell^2\rceil$ in
+\eqref{height}. Thus the order is exactly $n$ and the diameter exactly $d$.
+
+The center is present with probability at most
+$x/(1+x)^{\eps R/2}=o(S^{-3})$. Condition first on its absence.
+The branches, the two paths, and the direct leaves are independent.
+The paths have total variance $O(n(1+x))$ by the geometric covariance
+bound of Section~3. Together with the leaves this gives $o(S^2)$.
+Center these variables at their means and the remaining contributions
+as in Lemmas~\ref{prefix} and \ref{decay}. Denote the total centering
+by $\mu$.
+
+Along every subsequence there is a further subsequence on which the
+two centered lists together, scaled by $S$, converge to some $g$
+as above. Along it $(X-\mu)/S$ has limiting density $f=g*\pi$.
+Its characteristic function has the decay in Lemma~\ref{decay}, and
+\eqref{tail} holds by the same bound since all other factors have
+modulus at most one. Apply Lemma~\ref{transfer}, including the total
+variation assertion to restore the center. By \eqref{tablecurv}
+all positions with $(k-\mu)/S\in[\eps,1-\eps]$ satisfy
+\begin{equation}\label{margin}
+ \log\frac{i_{k-1}i_{k+1}}{i_k^2} > B(\ell/n)^2
+\end{equation}
+eventually, since $S\le n/\ell$. The tilt cancels in this ratio.
+The probability estimates guarantee that these positions and their
+neighbours lie in the support. We have at least
+$(1-2\eps)S-O(1)$ consecutive failures.
+
+For clarity, a sequence of exceptions with the fixed parameters would
+itself admit the convergent subsequence just used. Hence the conclusion
+holds for all sufficiently large members of the original sequence in
+Section~\ref{construction}. First take the limit in $n$, then let
+$\eps\downarrow0$ and $P\downarrow p$. A failure of uniformity in
+\eqref{exact} would give a sequence with $R\gtrsim n$ and, after
+extraction, convergent $d/L$ in the extended interval and convergent
+$\log(1+D_b)/\ell$. This is exactly the setting just treated.
+For the cap use exact diameter $\min(d,\lceil2\log_2 n\rceil)$,
+which has the same $p_n$ and is $o(n)$. This completes
+Theorem~\ref{main} and the unrestricted-degree statements of
+Theorem~\ref{diam}. In fact every leading term remains unchanged
+under the stronger requirement \eqref{margin} for any fixed $B$.
+
+\section{An arbitrarily slowly growing degree bound}\label{degree}
+
+We modify the construction for any prescribed integer sequence
+$\Delta(n)\to\infty$. Two changes are needed. We distribute the arms
+of each vertex among several vertices and replace the central star
+by a tree of small height. We explain both changes because preserving
+the limiting law alone would not guarantee the lattice inequalities.
+
+\subsection{Distributing arms}
+Put $D=\min(\Delta(n)-2,\lfloor\sqrt\ell\rfloor)$ for large $n$.
+At a vertex intended to carry $k$ arms use the following recursive
+arrangement. If $k\le D$, attach them directly. Otherwise attach $D$
+arms and a two-edge path with new vertices $u,w$ in that order.
+Place the arrangement for $k-D$ at $w$. Its total subtraction from
+the log odds of the original vertex is
+\[
+ G(k)=
+ \begin{cases}
+ kc_x,&0\le k\le D,\\
+ Dc_x+F(G(k-D)),&k>D,
+ \end{cases}
+ \qquad F(z)=\log\left(1+\frac{e^z}{1+e^{z-t}}\right).
+\]
+Indeed $R_w=e^{t-z}$ for $z=G(k-D)$. Count $u,w$ together as one
+in the ideal size. They are both absent with probability at most
+$e^{z-t}$, conditional on any state above them, since $w$ is free
+when $u$ is absent.
+
+For a desired subtraction $y\in[0,t-\sqrt\ell]$, choose the first
+$k$ with $G(k)\ge y$. The function $G$ is strictly increasing with
+increments at most two, since $0<F'(z)\le1$ and the increment at
+$D+1$ is $F(c_x)$. Until the first crossing, increasing $k$ by $D$
+adds at least $Dc_x-e^{-\sqrt\ell}$, since
+\[
+ z-e^{z-t}\le F(z)\le z+\log2 .
+\]
+Thus the crossing exists, $k=O(\ell)$, $G(k)=y+O(1)$ and
+$G(k)=kc_x+O(k/D)$. The extra vertex count is
+$2k+2\lfloor(k-1)/D\rfloor$ for $k>0$, and the extra depth is
+$O(\ell)$. Every suffix used in a new pair has subtraction below
+$y$, so the expected number of empty new pairs is
+$O(\ell e^{-\sqrt\ell})=o(1)$ per arrangement.
+
+Use this rule for every direct arm adjustment, always recomputing
+the actual child odds. The terminal target in Lemma~\ref{efficient}
+uses exactly $y=t-\sqrt\ell$. The other targets are within the
+allowed interval by the fixed slack. In the more precise path
+adjustment use the actual remaining subtraction after rounding.
+Replace $m_0$ by $\min(m_0,D)$, which still tends to infinity.
+The cost in \eqref{cost} is unchanged to first order, since the
+number of added pairs is $O(k/D)$ per terminal and the number of
+skeleton vertices is $o(W)$. All conditional size errors remain
+$o(w)$ or $o(W)$, respectively, including for smoothing width one.
+The new pairs are off the skeleton, so \eqref{leak} is unaffected.
+The number of children at a vertex carrying many arms is at most
+$D+1$. Each bottom skeleton vertex has at most $m_0$ terminal
+children, one auxiliary child and one parent, so its degree is at
+most $m_0+2\le D+2$ after the replacement. All remaining degrees
+are bounded in terms of $b$ alone.
+
+\subsection{A tree of attachment points}
+Retain the two paths at the center. Create a binary tree with one
+leaf for each pair of corresponding branches in the two lists and
+one more for Lemma~\ref{prefix}. Split the leaves as evenly as
+possible at each step, so its height is $O(\ell)$ since it has
+$O(L^3)$ vertices. Attach its root to the center. For each pair,
+use its assigned leaf and one new adjacent vertex as attachment
+points, one per branch. Attach the tree of Lemma~\ref{prefix} at
+its own assigned leaf. Add four direct leaves to every vertex of
+the binary tree, every new attachment point and the center. Call
+these vertices receiving four leaves the support vertices.
+
+There remain $N'\ge\eps R/2$ places for large $n$. Fill them by
+attaching one further tree to the center. Use $\lfloor N'/3\rfloor$
+vertices in breadth-first order in a complete $(b+2)$-ary tree,
+add two leaves to each, and put the remaining at most two leaves
+at its root. Its height is at most $L/\log(b+2)+O(1)$, which fits
+since $c\ge2/\log b$. The other branches and their attachment
+points fit by the $\ell^2$ reserve. The diameter is exactly $d$
+and the maximum degree is at most $\max(D+2,b+10)$, hence at most
+$\Delta(n)$ eventually. When $R=o(n)$ only nonemptiness of the
+class is needed. A single breadth-first $(b+2)$-ary tree on $R$
+vertices attached at the middle of the path suffices if $R>0$.
+
+Every support vertex has occupation probability at most $x/(1+x)^4$
+by rooting the tree there. Thus all are absent with probability
+$1-O(L^3 x^{-3})=1-o(1)$. Given this event all attached branches
+are independent and free. The filling tree has variance $O(n)$.
+Indeed after summing out its leaves all skeleton activities are at
+most $1/x$. Along the path between two skeleton vertices at distance
+$j$, summing out side branches can only decrease the activities.
+Their covariance in absolute value is therefore at most $x^{-j}$
+by the path argument of Section~3. At most $(b+3)^j$ vertices are
+at that distance from a fixed one. The conditional expected counts
+including leaves have bounded slopes, and the conditional variances
+sum to $O(n)$. Thus centering the filling tree, paths and direct leaves
+at their conditional means gives subsequential limits of the required form $g*\pi$.
+
+A probability of $1-o(1)$ alone does not control second differences.
+For the Fourier tail we condition instead on \emph{each feasible
+pattern} of support states. In each pair at least one branch is free
+because its two attachment points are adjacent. Conditioned on the
+pattern, the branch sizes are independent. The product of their
+characteristic function moduli is bounded by the product for one
+whole free list, taking one free copy per pair. All other factors
+have modulus at most one. This gives the bound of
+Lemma~\ref{decay} uniformly over the patterns, hence also after
+averaging. Lemma~\ref{transfer} now applies to the unconditional law.
+This proves Theorem~\ref{rigidity} and the remaining assertions of
+Theorem~\ref{diam}, also with \eqref{margin}.
+
+\heading{Scope}
+The estimates leave open the optimal constant for each fixed maximum
+degree, a relative asymptotic when a prescribed path leaves $o(n)$
+vertices, and the sharp location of the right endpoint in
+Corollary~\ref{location}. The proof is asymptotic and provides no
+practical threshold for $n$.
+
+\heading{Disclosure}
+This manuscript and its proposed proof were generated using AI.
+Public research drafts and reproducibility records are cited for context.
+No priority claim is made.
+
+\newpage
+\begin{thebibliography}{10}
+\small
+\bibitem{br}
+C. Bautista-Ramos,
+\emph{Multiple breaks of log-concavity in the independence polynomials of trees},
+\ax{2511.00334} (2025).
+
+\bibitem{bgg}
+C. Bautista-Ramos, C. Guill\'en-Galv\'an and P. G\'omez-Salgado,
+Linear recurrences for non-log-concave independence polynomials of trees,
+\emph{Graphs and Combinatorics} \textbf{42} (2026), article 59. Preprint \ax{2603.14204v1}.
+\href{https://doi.org/10.1007/s00373-026-03054-4}{doi:10.1007/s00373-026-03054-4}.
+
+\bibitem{ep}
+Anonymous, \emph{Log-concavity transitions in sums of polynomial powers},
+Evidence Press, \href{https://github.com/ipitchford/tree-log-concavity-diameter-four/blob/v0.1.0-candidate/manuscript.tex}{candidate manuscript v0.1.0}, 15 November 2026.
+
+\bibitem{fan}
+H. Fan, \emph{The last log-concavity inequality for independence sequences
+of trees with perfect matchings}, \ax{2612.23787} (2026).
+
+\bibitem{fang}
+E. X. Fang, J. Lu, E. Nevo, Y. Yao and H. Zheng,
+\emph{Unimodality of independence polynomials for sufficiently large forests},
+\ax{2609.20961} (2026).
+
+\bibitem{galvin}
+D. Galvin, \emph{Trees with non log-concave independent set sequences},
+\ax{2502.10654v1} (2025).
+
+\bibitem{koebis}
+L. Koebis, \emph{Universal tails of independence polynomials of subcubic trees},
+\href{https://hexagonmath.org/2612.03085v1}{Hexagon 2612.03085v1},
+16 December 2026.
+
+\bibitem{levit}
+V. E. Levit, \emph{Barrier log-concavity of large forests},
+\ax{2610.22098} (2026).
+
+\bibitem{tt}
+TrureTuring, \emph{Arbitrarily long blocks of log-concavity violations in trees},
+\href{https://www.trureturing.org/research/bautista-ramos-guillen-galvan-gomez-salgado-2026-consecutive-violations/}{online research note} (2026).
+
+\bibitem{yu}
+X. Yu, \emph{Arbitrarily long consecutive failures of log-concavity
+in tree independence polynomials}, reproducibility archive,
+\href{https://zenodo.org/records/21740615}{Zenodo 21740615} (2026).
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,xcolor}
+\setlength{\textwidth}{155mm}
+\setlength{\textheight}{236mm}
+\setlength{\oddsidemargin}{2.1mm}
+\setlength{\evensidemargin}{2.1mm}
+\setlength{\topmargin}{-8mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{16pt}
+\setlength{\footskip}{26pt}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\definecolor{ink}{RGB}{20,66,91}
+\pdfinfo{/Title (A dimension threshold for stochastic reversal of random simplex volumes)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(#1)>>}\textcolor{ink}{#2}\pdfendlink}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\def\ps@running{\def\@oddhead{\small\color{ink}\textsc{Stochastic order for random simplex volumes}\hfil\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{running}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\code}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A dimension threshold for stochastic reversal\\[4pt]
+of random simplex volumes\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+Choose \(d+1\) independent uniform points in a convex body in \(\R^d\) and take the volume of their simplex. We prove that a proper inclusion can reverse the usual stochastic order of these volumes exactly when \(d\ge4\). In those dimensions a single pair gives strict inequalities at every interior threshold, even with smooth boundaries of positive curvature. In dimension three we show that the initial density decreases strictly under every proper enlargement. The proof compares two planar triangle integrals and integrates over parallel cuts. In dimensions at least five the construction uses a half-ball. In dimension four the half-ball gives the opposite ordering of initial densities. A circular cone restores the required inequality. A projection identity and finite rational inequalities certify the comparison between the two ends of the support.
+\end{abstract}
+
+\section{The comparison under inclusion}
+A convex body is a compact convex subset of \(\R^d\) with nonempty interior. For such a body \(D\), let \(X_0,\ldots,X_d\) be independent with density \(\mathbf1_D/|D|\) relative to Lebesgue measure. We use the determinant scale
+\[
+ T_D=|\det(X_1-X_0,\ldots,X_d-X_0)|
+     =d!\,\vol_d(\conv\{X_0,\ldots,X_d\}).
+\]
+Write \(M_D\) for the maximum over all configurations in \(D\), and \(Z_{D,o}\) for the same determinant when \(X_0=o\) is fixed. We compare ordinary volumes, with the same factor \(d!\) for both bodies.
+
+Write \(F_W(t)=\PP(W\le t)\) for a random variable \(W\) and \(\sigma(W)=F'_W(0+)\) for its initial slope when \(W\) is nonnegative and the derivative exists. We say a proper inclusion \(K\subsetneq L\) reverses the usual stochastic order if \(\PP(T_K>t)\ge\PP(T_L>t)\) for every real \(t\).
+
+\begin{theorem}[Dimension threshold]\label{main}
+A proper inclusion reversing the usual stochastic order exists in \(\R^d\) if and only if \(d\ge4\).
+\begin{enumerate}
+\item For \(1\le d\le3\), every proper inclusion \(K\subsetneq L\) satisfies \(\PP(T_K>t)<\PP(T_L>t)\) for all sufficiently small \(t>0\). In dimension three,
+\begin{equation}\label{power}
+ 0<\sigma(T_L)\le \sigma(T_K)
+ \left(\frac{|K|}{|L|}\right)^{4-3\pi^2/8}<\sigma(T_K).
+\end{equation}
+\item For each \(d\ge4\) there is a family of properly nested convex bodies indexed by \([0,1]\) such that any two members \(K\subsetneq L\) have \(M_K=M_L=M\) and satisfy
+\begin{equation}\label{tail}
+ \PP(T_K>t)>\PP(T_L>t)\qquad(0<t<M).
+\end{equation}
+One can require \(C^\infty\) boundaries with positive principal curvatures.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Explicit examples.}
+Let \(B^d\) be the closed unit ball, write \(x=(y,z)\in\R^{d-1}\times\R\) and denote the last unit vector by \(e_d\). For \(0<\epsilon<1\) and \(0\le s\le1\) set
+\[
+ C_d=\begin{cases}
+ \{(y,z):z\ge0,\ \|y\|+z\le1\},&d=4,\\
+ B^d\cap\{z\ge0\},&d\ge5.
+ \end{cases}
+\quad
+ D_{\epsilon,s}=\conv(C_d\cup\{-\epsilon e_d\})
+                 \cap\{z\ge-\epsilon+s\epsilon^2\}.
+\]
+For each fixed \(d\ge4\) there is an \(\epsilon_d>0\) such that, for each fixed \(0<\epsilon<\epsilon_d\), one can take all the pairs
+\(K=D_{\epsilon,s_2}\subsetneq L=D_{\epsilon,s_1}\)
+with \(0\le s_1<s_2\le1\). A separate smoothing construction gives the last assertion of the theorem. No comparison between different values of \(\epsilon\) is required.
+
+The strict comparison holds at every interior threshold for a single pair. At zero and at or above \(M\) the tails agree. Equality of maxima is forced by inclusion and reverse stochastic order, since the maximum is the essential supremum. In particular one cannot impose \(K\subset\operatorname{int}L\), which would allow a maximal simplex to be enlarged. In the four-dimensional construction \(M=16/(3\sqrt3)\) for small \(\epsilon\). Our argument gives no numerical value for \(\epsilon_d\).
+
+\paragraph{Relation to earlier work.}
+Meckes \cite[Problem~4]{M} asked about monotonicity of the mean and a weaker comparison up to a factor \(a^d\) for an absolute constant \(a\). Rademacher \cite[Theorems~1 and~2]{Rad} proved mean monotonicity in the plane and gave counterexamples in every dimension at least four. In fact his Theorem~2 already states that in each \(d\ge4\) a single nested pair reverses the inequalities for \emph{all positive integer moments}. His half-ball and cone construction and the comparison with a fixed boundary vertex \cite[Lemma~12]{Rad} are direct antecedents of this work. Reichenwallner and Reitzner \cite[p.~2, part (ii)]{RR} studied the critical integer orders. Kunis, Reichenwallner and Reitzner \cite[Theorem~1]{KRR} gave a three-dimensional mean counterexample using a tetrahedral container. Their use of polynomial approximation with even moments \cite[Proposition~1]{KRR} also anticipates a tool in our four-dimensional proof. Ferudun \cite{Fer} treated the three-dimensional half-ball and cone construction for the mean in a preprint.
+
+Our question asks for strict inequalities on every nontrivial upper interval of the common support. Even strict comparison of all positive real moments does not imply this order. Let \(X\) take \(1/4,1\) with probabilities \(1/4,3/4\), and \(Y\) take \(1/2,1\) with probabilities \(3/4,1/4\). For \(p>0\), putting \(v=2^{-p}\) gives \(\E X^p-\E Y^p=(1-v)(2-v)/4>0\), yet \(\PP(X>3/8)<\PP(Y>3/8)\). Both maxima equal 1. Multiplying each variable by an independent uniform factor on \([9/10,1]\) and then mixing each law equally with the uniform law on \([0,1]\) preserves these strict comparisons and gives continuous laws supported on all of \([0,1]\). Even the finite negative moments of these laws have the direction required by reverse stochastic order, since \(1<v<2\) for \(-1<p<0\).
+
+The higher-dimensional argument combines known ball moments and a rearrangement comparison with a concavity step. The four-dimensional proof uses a classical projection factor. We give the details to isolate the comparisons needed for strict order and the passage from a fixed vertex to two different sampling domains. 
+
+\paragraph{Strategy.}
+In dimensions two and three a hyperplane change of variables links the lower tail to integrals of section volumes. In dimension three we use the same change of variables twice, once with the last point present and once without it. A comparison of two planar integrals then gives a strict gap between the initial slopes for free sampling and sampling with one vertex fixed at the boundary. A decomposition by the highest point on each section turns this gap into \eqref{power}. In particular, any three-dimensional mean counterexample must have crossing tails.
+
+For the construction we need the opposite gap and a comparison throughout the support. The slope ratio \(\sigma(T_C)/\sigma(Z_{C,o})\) at the base center \(o\) exceeds \(1.003\) for the four-dimensional half-ball and equals \(1994/2079\) for the four-dimensional cone. Section~\ref{local} gives the common lower-tail formulas. Section~\ref{obstruction} settles the low dimensions. Sections~\ref{transfersec}--\ref{ball} reduce the construction to a boundary comparison and treat \(d\ge5\). Sections~\ref{cone}--\ref{certificate} establish the four-dimensional inequalities. Only dimension four uses a computer-assisted proof.
+
+\section{Initial densities and moving sampling bodies}\label{local}
+For a unit vector \(u\) put \(A_D(u,h)=\vol_{d-1}(D\cap\{u\cdot x=h\})\). In integrals over unoriented hyperplanes we use one hemisphere of normals, with ordinary surface measure \(\dd u\), and a signed offset.
+
+Gates \cite{Gates} related an initial density to a fourth moment of section volume. The two formulas below follow from the affine and linear versions of the Blaschke--Petkantschin change of variables. We include the Jacobian argument and will need convergence with both the sampling bodies and the threshold varying.
+
+\begin{lemma}\label{slope}
+Let \(d\ge2\), \(o\in C\). Both slopes are finite and positive, with
+\begin{align}
+ \sigma(T_C)&=\frac{2}{|C|^{d+1}}\int\!\!\int_{\R} A_C(u,h)^{d+1}\,\dd h\,\dd u,\label{freeSlope}\\
+ \sigma(Z_{C,o})&=\frac{2}{|C|^d}\int A_C(u,u\cdot o)^d\,\dd u.\label{ancSlope}
+\end{align}
+Suppose each point is independently uniform in its own convex body converging in Hausdorff distance to \(C\). Alternatively, allow the first point to have any independent law supported in a shrinking neighbourhood of \(o\). For the resulting determinant \(T_n\) and every sequence \(t_n>0\) tending to zero, \(F_{T_n}(t_n)/t_n\) tends to the corresponding slope above.
+\end{lemma}
+\begin{proof}
+Let \(P\) be the affine hyperplane of the first \(d\) points and \(\Delta\) the parallelotope volume of the \(d-1\) edge vectors from the first point. With last sampling body \(D\) and unit normal \(u\) of \(P\), the conditional probability divided by \(t\) is
+\begin{equation}\label{thin}
+ \frac{1}{|D|\Delta}\int_{-1}^1 \vol_{d-1}\big(D\cap(P+vt u/\Delta)\big)\,\dd v.
+\end{equation}
+This is bounded by a constant times \(\Delta^{-1}\), uniformly for bodies close to \(C\). For any \(1<r<2\), \(\E\Delta^{-r}\) is bounded uniformly as well. Indeed Gram--Schmidt writes \(\Delta\) as a product of distances to successive affine spans. Each span has codimension at least two. The integral of the inverse \(r\)-th power of the distance over a fixed ball is uniformly bounded over such spans, by integration in the normal directions. Use the bounded densities of points two through \(d\), conditioning in reverse order. The first point needs no density bound.
+
+For the convergence assertion, couple each uniform sample by successive independent proposals in a common large ball. Almost surely the first accepted index eventually agrees with that for \(C\), since every fixed interior point is eventually included and every fixed exterior point eventually excluded. Interior inclusion follows, for example, by approximating the vertices of a small simplex surrounding the point. The limiting base is nondegenerate and its plane crosses the interior almost surely. Choose converging orthonormal coordinates on the planes. Except on the relative boundary of the limiting section, membership converges, as an interior point of this section is interior to \(C\). Bounded convergence for sections and uniform integrability in \eqref{thin} give the stated convergence and positivity.
+
+For a fixed body, integrate the limit of \eqref{thin} over the base. The Jacobian from plane and in-plane coordinates to the \(d\) points is \(\Delta\). In orthonormal tangent coordinates for \(u\), the normal displacement of a point of in-plane coordinates \(\xi_i\) is \(\dd h-\xi_i\cdot\dd u\). The tangential coordinate block is the identity, so the normal block has rows \((1,-\xi_i)\). For the anchored case translate \(o\) to zero and omit its row and the offset column. The Jacobian cancels \(\Delta^{-1}\), giving \eqref{freeSlope} and \eqref{ancSlope}.
+\end{proof}
+
+\section{The obstruction in dimensions at most three}\label{obstruction}
+
+For an interval \(C\), \(\sigma(T_C)=2/|C|\) by the law of the distance between two uniform points. In the plane, write \(l\) for a chord length. Integrate over two points using the line change of variables in Lemma~\ref{slope}. The integral of their distance over the square of a chord is \(l^3/3\). Thus \(|C|^2=\int l^3\,\dd h\,\dd u/3\) and \eqref{freeSlope} gives \(\sigma(T_C)=6/|C|\). Both formulas rule out a reversal.
+
+\subsection{Planar inequalities for the three-dimensional problem}
+Use \([x,y,z]\) for twice the area of a planar triangle. For a planar convex body \(S\) of area \(A\), we need
+\begin{align}
+ \int_{S^3}[x,y,z]\,\dd x\,\dd y\,\dd z&\le A^4/6,\label{triangle}\\
+ \int_{S^2}[o,y,z]\,\dd y\,\dd z&\ge \frac{16}{9\pi^2}A^3
+ \quad (o\in\partial S).\label{anchored}
+\end{align}
+The crucial numerical fact is \(16/(9\pi^2)>1/6\). We include proofs to specify the constants.
+
+\paragraph{Three free points.}
+We give a polygon proof of the classical planar random triangle bound. For a convex polygon with at least four vertices, all extreme, choose consecutive vertices \(a,b,c\). Slide \(b\) parallel to \(ac\), keeping the remaining vertices fixed. The admissible positions form a closed interval, since the supporting edge constraints are affine in the displacement. The original position is interior. The interval is bounded since the remaining polygon has interior and the area stays constant. At either endpoint a vertex becomes redundant by collinearity. Leave the polygon with \(b\) removed fixed and shear the ear \(abc\) affinely, fixing \(ac\). This transports uniform measure with unit Jacobian. For any three samples each displacement is linear in the slide parameter in one common direction. Their signed determinant is affine in the parameter, so the expected absolute determinant is convex. At one endpoint it is at least its original value. Iterating reduces the upper bound to a triangle. Inscribed polygon approximation gives the result for every convex body by bounded convergence.
+
+By affine invariance of the normalized integral it remains to evaluate it on \(0\le x\le1,\ 0\le y\le1-x\). Order the three horizontal coordinates increasingly, put \(a=1-x_1,\ b=1-x_3,\ x_2=x_1+u(x_3-x_1)\) and \(c=(1-u)a+ub\). The determinant is \((a-b)|y_2-(1-u)y_1-uy_3|\). The interpolation point lies in \([0,c]\), has mean \(c/2\) and variance \(((1-u)^2a^2+u^2b^2)/12\) under independent uniform endpoint heights. Integrating in the middle height gives \(c^2/4\) plus that variance after averaging. Thus the integral in \eqref{triangle} is
+\[
+ 6\int_0^1\int_0^a (a-b)^2 ab
+ \left(\frac{a^2+b^2}{9}+\frac{ab}{12}\right)\dd b\,\dd a
+ =\frac1{96}=\frac{(1/2)^4}{6}.
+\]
+
+\paragraph{One boundary point.}
+Translate and rotate so that \(o=0\) and \(S\) lies in the upper half-plane. Write a point as \((su,u)\) with \(0<u<\rho(s)\), up to null sets. Convexity and \(0\in S\) give an interval starting at zero on every occupied ray. Set \(\rho=0\) on missing rays. Its area element is \(u\,\dd u\,\dd s\). Put \(g=\rho^3,\ m=\int_{\R}g\), and \(H(s)=m^{-1}\int_{-\infty}^s g\). Here \(\rho(s)=O((1+|s|)^{-1})\) by boundedness. We have \(2A=\int g^{2/3}\), and the integral in \eqref{anchored} is
+\[
+ \frac{1}{9}\int_{\R^2}|s-t|g(s)g(t)\,\dd s\,\dd t
+ =\frac{2m^2}{9}\int_{\R} H(1-H)\,\dd s
+\]
+by decomposing the distance into separating cuts. H\"older's inequality gives
+\[
+ 2A=m^{2/3}\int (H')^{2/3}
+ \le m^{2/3}
+ \left(\int_{0<H<1}\frac{H'}{\sqrt{H(1-H)}}\right)^{2/3}
+ \left(\int H(1-H)\right)^{1/3}.
+\]
+Since \(H'=0\) almost everywhere on the levels 0 and 1, only \(0<H<1\) contributes. The first integral in parentheses is \(\pi\) by substitution, first away from the endpoints and then by monotone convergence. Cubing proves \eqref{anchored}.
+
+\subsection{A gap between the two initial slopes}
+For \(C\subset\R^3\) and \(o\in\partial C\), put
+\[
+ I(C)=\int\!\!\int_{\R} A_C(u,h)^4\,\dd h\,\dd u,\qquad
+ J(C,o)=\int A_C(u,u\cdot o)^3\,\dd u .
+\]
+Repeat the changes of variables in Lemma~\ref{slope} for the base points alone. Without the final point there is no reciprocal factor to cancel the Jacobian. Each section now contributes the integral of the doubled triangle area. In a positive-area section through \(o\), the point \(o\) lies on the relative boundary except possibly when the section plane coincides with a fixed supporting plane at \(o\). Hence \eqref{triangle} and \eqref{anchored} give respectively
+\[
+ |C|^3\le I(C)/6,\qquad |C|^2\ge \frac{16}{9\pi^2} J(C,o).
+\]
+By \eqref{freeSlope} and \eqref{ancSlope} these are precisely
+\begin{equation}\label{gap}
+ |C|\sigma(Z_{C,o})\le 9\pi^2/8<12\le |C|\sigma(T_C).
+\end{equation}
+The boundary hypothesis matters. In the unit ball the central sections have area \(\pi\), giving \(|C|\sigma(Z_{C,0})=9\pi^2/4\). In the half-ball the base center gives the same determinant law by independent sign changes, with half the sampling volume. It attains the first bound in \eqref{gap}.
+
+\subsection{Integrating the gap along cuts}
+Fix a convex body \(D\), a unit vector \(e\), and write \(C_s=D\cap\{x:e\cdot x\le s\}\), \(w(s)=|C_s|\). For \(a<b\) with \(w(a)>0\) we claim
+\begin{equation}\label{cut}
+ I(C_b)-I(C_a)=4\int_{C_b\setminus C_a} J(C_{e\cdot x},x)\,\dd x .
+\end{equation}
+Indeed, for a fixed plane, the fourth power of section area measures ordered quadruples on that section. The difference selects those whose largest height \(e\cdot x\) lies in \((a,b]\). Except for planes normal to \(e\), a null family of directions, ties have measure zero. Choose the highest point \(x\) in four ways. Each remaining point then ranges over the section of \(C_{e\cdot x}\) in the same plane. For fixed \(u\), integration in \(x\) on the plane followed by integration in \(h\) is ordinary volume integration, with \(h=u\cdot x\). Integrating in \(u\) proves \eqref{cut}. The highest point is always on the boundary of its truncated body.
+
+Consequently \(I(C_s)\) is absolutely continuous on \([a,b]\). Slicing in direction \(e\) and using the two bounds above gives almost everywhere
+\[
+ \frac{\dd}{\dd s} I(C_s)
+ \le \frac{9\pi^2}{4}w(s)^2w'(s),\qquad
+ \frac{\dd}{\dd s}\log I(C_s)
+ \le\frac{3\pi^2}{8}\frac{w'(s)}{w(s)} .
+\]
+Integration and \(\sigma(T_{C_s})=2I(C_s)/w(s)^4\) give \eqref{power} for a proper cut. The corresponding non-strict ratio bounds multiply for successive cuts. For \(K\subsetneq L\), intersect \(L\) with the supporting half-spaces of \(K\) successively in a countable dense set of directions. The resulting bodies decrease to \(K\) by continuity of the support function. Their volumes and their section integrals \(I\) converge by continuity from above and bounded convergence. This proves \eqref{power}. Since \(4-3\pi^2/8>0\), the two initial slopes differ strictly, which proves the first part of Theorem~\ref{main}.
+
+\section{Transferring a boundary comparison to a nested pair}\label{transfersec}
+We next give a sufficient condition for the opposite ordering. It involves both a comparison at each fixed threshold and a strict inequality between slopes.
+
+\begin{proposition}\label{transfer}
+Let \(d\ge2\). Suppose \(o\in\partial C\), \(Z=Z_{C,o}\), \(m_0=\max Z<M_C\), and
+\begin{equation}\label{targets}
+ F_{T_C}(t)<F_Z(t)\quad(0<t\le m_0),\qquad
+ \sigma(T_C)<\sigma(Z).
+\end{equation}
+Let \(K_n\subsetneq L_n\) be convex bodies converging to \(C\) in Hausdorff distance. Suppose also that \(\sup_{x\in L_n\setminus K_n}\|x-o\|\to0\).
+Then eventually the maxima coincide and \eqref{tail} holds for every interior threshold.
+\end{proposition}
+\begin{proof}
+Let \(J_n\) have the determinant law in \(L_n\) conditional on at least one sample in \(L_n\setminus K_n\). With \(\lambda_n=1-(|K_n|/|L_n|)^{d+1}>0\),
+\[
+ F_{T_{L_n}}=(1-\lambda_n)F_{T_{K_n}}+\lambda_n F_{J_n}.
+\]
+Condition further on the first such index. Its point approaches \(o\), while earlier and later points remain independent and uniform in \(K_n\) and \(L_n\), respectively. Thus \(J_n\) converges in law to \(Z\), and Lemma~\ref{slope} applies after reordering in each of the finitely many groups. Their weights may vary.
+
+Fix \(m_0<c<M_C\). By compactness and continuity eventually \(J_n\le c<M_{K_n}\). The mixture then gives equality of maxima and strict comparison from \(c\) up to that maximum. Any sequence of violations in \((0,c]\) has a subsequence of thresholds converging to some \(t\in[0,c]\). If \(t>0\), weak convergence contradicts the strict limiting comparison, which extends to \(c\) by the support bounds. The limiting laws are atomless by conditioning on the base. If \(t=0\), divide by the threshold and apply Lemma~\ref{slope} and the slope inequality.
+\end{proof}
+
+\section{The half-ball and its dimensional restriction}\label{ball}
+Let \(H=B^d\cap\{z\ge0\}\), \(Z=Z_{H,0}\), \(W=T_{B^d}\). Independently changing the signs of the \(d\) sampled vectors preserves their absolute determinant, so \(Z\) also has the anchored law in the whole ball.
+
+\begin{lemma}\label{product}
+There is a factorization in distribution
+\[
+ W\law ZU,\qquad
+ U^2=\frac{(d+1)^{d+1}}{d^d}\prod_{i=1}^d B_i,\qquad
+ B_i\sim\Beta\left(\frac d2+\frac{i}{d+1},\frac12+\frac{i}{d(d+1)}\right)
+\]
+with positive \(U\) and mutually independent \(Z,B_1,\ldots,B_d\).
+\end{lemma}
+\begin{proof}
+The moment ratio follows from the ball formulas of Grote, Kabluchko and Th\"ale \cite[Theorems~2.2(b) and~2.3(b)]{GKT} with \(n=r=d,\ \nu=2\). Here is a direct derivation. For a standard Gaussian \((d+1)\times d\) matrix \(G\) and a fixed column \(c\), orthogonal invariance gives
+\[
+ \E\det[G,c]^{2k}=\E\det(G_{d\times d})^{2k}\left(\sum_i c_i^2\right)^k .
+\]
+Here \(G_{d\times d}\) is a square standard Gaussian matrix. In the coefficient of \(\prod c_i^{2j_i}\), \(\sum j_i=k\), row \(i\) of \(G\) has degree \(2(k-j_i)\). Replacing a Gaussian row of degree \(2r\) by a uniform ball point multiplies the expectation by \(1/(2^r(a)_r)\), by the ratio of radial moments. Here \(a=1+d/2\) and \((a)_r\) is the rising factorial. Odd row degrees vanish. Set all \(c_i=1\) and divide by the moment for \(d\) ball rows of degree \(2k\). Using \((a)_k/((a)_{k-j}j!)=\binom{a+k-1}j\), we obtain, for \(A=1+d(d+1)/2\),
+\[
+ \frac{\E W^{2k}}{\E Z^{2k}}=
+ \frac{k!}{(a)_k}[v^k](1+v)^{(d+1)(a+k-1)}
+ =\frac{\Gamma(A+(d+1)k)\Gamma(a)}{\Gamma(A+dk)\Gamma(a+k)}.
+\]
+Split the rising factorials starting at \(A\) into residue classes modulo \(d+1\) and \(d\), respectively. The last numerator factor cancels \((a)_k\), giving
+\[
+ \left(\frac{(d+1)^{d+1}}{d^d}\right)^k
+ \prod_{i=1}^d\frac{(d/2+i/(d+1))_k}{((d+1)/2+i/d)_k}.
+\]
+The denominator parameter exceeds the numerator parameter by \(1/2+i/(d(d+1))\). Thus the product with its prefactor is \(\E U^{2k}\) by the beta integral. In particular \(\E U^2=d+1\), as also follows by expansion along the constant column and symmetry. The squares are bounded, so their moments determine their laws.
+\end{proof}
+
+By the beta integral and gamma multiplication formula,
+\[
+ R_d=\E U^{-1}=
+ \frac{\Gamma((d^2+1)/2)\Gamma((d+2)/2)}
+      {\Gamma((d^2+2)/2)\Gamma((d+1)/2)}
+ \le\frac{\sqrt{d+1}}d .
+\]
+The bound follows by applying log-convexity of \(\Gamma\) at the two midpoints. This computation uses only the inverse moment of \(U\). Both determinant inverse moments diverge.
+
+The distributional comparison with \(W/2\) used below is a special case of Paouris and Pivovarov \cite[Theorem~5.1, (5.1)]{PP}. The symmetric decreasing rearrangement of the uniform density on \(H\) is uniform on a ball of half the unit ball's volume. Here a single centering step suffices. Conditional on horizontal coordinates, the heights in \(H\) are independent uniforms on vertical segments. Centering each segment turns the affine determinant into a sum of independent symmetric uniforms, removing a constant shift. Almost surely at least one coefficient is nonzero. Such a sum has a symmetric unimodal density, since a symmetric decreasing density is a mixture of centered interval densities and the convolution of two such densities is symmetric decreasing. The centered sum therefore has at least as much mass in any centered interval. The new body is the ball compressed vertically by \(1/2\), with the uniform law preserved by this fiber translation.
+
+The function \(F_Z\) is concave on \([0,\infty)\). Indeed, condition on the first \(d-1\) whole-ball vectors. The remaining absolute projection has decreasing density proportional to \((1-x^2)^{(d-1)/2}\) on \([0,1]\), and multiplying by the base volume preserves concavity of the distribution function. Moreover \(F_Z\) increases strictly on \([0,1]\) since the base can approach an orthonormal frame. Thus
+\[
+ F_{T_H}(t)\le \PP(W/2\le t)=\E F_Z(2t/U)\le F_Z(2R_dt).
+\]
+For \(d\ge5\), \(2R_d<1\). This proves both inequalities in \eqref{targets} by Lemma~\ref{slope}, and at \(t=1\) also proves \(M_H>1=\max Z\).
+
+\subsection{Why the same local construction fails in dimension four}
+Here \(R_4=2145/4096\). Choose the hemisphere of normals with \(u_4\ge0\). The failure of the preceding bound alone would not preclude the comparison. In fact the lower tail has the opposite sign.
+
+Use \eqref{freeSlope} for the half-ball and whole ball. Under the probability measure proportional to the whole-ball integrand, put \(u_4=\sin\alpha\), \(|h|=\sin\beta\) with both angles in \([0,\pi/2]\). Their densities are independent and proportional to \(\cos^2\alpha,\cos^{16}\beta\). In the section of radius \(\sqrt{1-h^2}\), vertical displacements have scale \(\sqrt{1-u_4^2}\), and the center has height \(h u_4\). Put \(z=\min(1,\tan\alpha\tan\beta)\). The two signs of \(h\) give retained fractions \((1\pm f(z))/2\), where \(f(z)=(3z-z^3)/2\) by integrating the disk areas in a three-ball. By Lemma~\ref{product}, \(\sigma(W)=R_4\sigma(Z)\), using \(F_Z(t)\le t\sigma(Z)\) for dominated convergence. Hence
+\[
+ \frac{\sigma(T_H)}{\sigma(Z)}
+ =R_4\left(1+\E\big[10 f(z)^2+5 f(z)^4\big]\right)>1.003 .
+\]
+For completeness the last inequality is a rational lower sum. Substitute \(x=\tan(\alpha/2)\) and likewise for \(\beta\). On each of 4096 equal subintervals of \([0,1]\) take the decreasing weights \(2(1-x^2)^k/(1+x^2)^{k+1}\), \(k=2,16\), at the right endpoints and \(2x/(1-x^2)\) at the left endpoints. Round these numbers down to multiples of \(10^{-10}\). Apply the resulting product sum to the increasing polynomial expression \(10f(z)^2+5f(z)^4\), after clipping at 1. Divide by upper bounds on the two normalizing integrals \(I_k=\int_0^{\pi/2}\cos^k u\,\dd u\) from \(I_0<355/226\), \(I_k=(k-1)I_{k-2}/k\). The supplement evaluates this sum using prefix sums for each monomial. For the sequences of bodies in Proposition~\ref{transfer} with \(C=H\) and \(o=0\), the slopes of \(T_{K_n}\) and \(J_n\) tend to the two slopes just compared. Indeed the mixture gives existence of the slope of \(J_n\) for each fixed \(n\). Choose \(0<t_n<1/n\) so both difference quotients approximate their respective slopes within \(1/n\), and apply Lemma~\ref{slope} to the finitely many groups. The same mixture therefore gives \(\sigma(T_{K_n})>\sigma(T_{L_n})\) eventually. This rules out reversal for these local additions to the four-dimensional half-ball.
+
+
+\section{The four-dimensional cone}\label{cone}
+Let \(C=C_4\), \(Z=Z_{C,0}\) and \(V=|C|=\pi/3\). The maxima for \(Z,T_C\) are \(1,16/(3\sqrt3)\), respectively. By separate affinity one may maximize the absolute determinant using only the apex and points in the base. For \(Z\) the apex is necessary for a nonzero value, and Hadamard bounds the determinant of the three base vectors by 1, attained by an orthonormal triple. For \(T_C\) use the apex and four base points. Centering the three coordinate columns of the augmented base matrix leaves their total squared norm at most 4. The column of ones has norm 2, so Hadamard's inequality and the arithmetic-geometric mean bound the determinant by \(2(4/3)^{3/2}\), attained by a regular tetrahedron.
+
+\subsection{Exact slopes}
+Write an unoriented plane as \(e\cdot y+sz=p\), \(e\) in one hemisphere of \(S^2\), \(s\in\R\). The surface element of the unit normal is \((1+s^2)^{-2}\dd s\,\dd e\), and \(\dd h=\dd p/\sqrt{1+s^2}\). Section volume is \(\pi\sqrt{1+s^2}\,B(s,p)\) with
+\[
+ B(s,p)=\int_0^1\big((1-z)^2-(p-sz)^2\big)_+\,\dd z .
+\]
+All powers of \(1+s^2\) cancel in Lemma~\ref{slope}. Put \(J=\iint B(s,p)^5\,\dd p\,\dd s\) and \(J_0=\int B(s,0)^4\,\dd s\). Then
+\begin{equation}\label{slopes}
+ \sigma(T_C)=4\pi\,3^5 J,\qquad \sigma(Z)=4\pi\,3^4 J_0.
+\end{equation}
+The map \((s,p)\mapsto(-s,-p)\) preserves \(B\), so it suffices to double the contribution from \(s>p\). There is none if \(p\le-1\). For \(-1<p<1\), put \(x=1+p,\ v=x/(1+s)\). Integration over \(0<z<v\) gives \(B=xv(3-x-v)/3\). For \(1<p<s\) integrate in \(1-z\) from \((s-p)/(s+1)\) to \((s-p)/(s-1)\) to obtain \(4(s-p)^3/(3(s^2-1)^2)\). Consequently
+\begin{align*}
+ J_0&=\frac2{81}\int_0^1 v^2(2-v)^4\,\dd v=\frac{22}{945},\\
+ J&=\frac2{243}\int_0^2\int_0^1 x^6 v^3(3-x-v)^5\,\dd v\,\dd x
+ +\frac18\left(\frac43\right)^5\int_1^\infty\frac{(s-1)^6}{(s+1)^{10}}\,\dd s
+ =\frac{3988}{535815}.
+\end{align*}
+The last integral becomes a polynomial integral on putting \(v=(s-1)/(s+1)\). This proves the slope ratio \(3J/J_0=1994/2079\).
+
+\subsection{A common projection factor}
+The beta product for the volume reduction under isotropic projection is classical \cite{N}. For factorization under common rotations see also G\"otze, Gusakova and Zaporozhets \cite[Theorem~1.1]{GGZ}. We use an elementary codimension-two case. We will need to compare tails throughout \(0<t\le1\). In dimension four the decomposition below replaces a threshold indicator by a continuously differentiable kernel after conditioning on the scale.
+
+\begin{lemma}\label{projection}
+Let \(d\ge2\). Sample \(d+1\) independent uniform points in a convex body in \(\R^d\) whose nonempty horizontal sections are balls centered on the vertical axis. Alternatively fix one vertex on the axis in the body and sample the other \(d\) points independently and uniformly. In either case the absolute affine determinant has the law of \(XP\), where \(P\sim\Beta(1,d-1)\) is independent of \(X\ge0\). The essential supremum of \(X\) equals that of the determinant.
+\end{lemma}
+\begin{proof}
+Put \(k=d-1\). Given the heights, the horizontal rows are independent and uniform in \(k\)-balls. In the anchored case translate the fixed point to zero and delete its row. Write \(n=d+1\) or \(d\) for the number of random points. Let \(H\) consist of the constant and height columns in the free case, and just the relative height column in the anchored case. Almost surely \(H\) has rank \(n-k\). Take orthonormal columns \(Q\) spanning its orthogonal complement, and put \(b=\sqrt{\det(H^\top H)}\).
+
+Lift each horizontal row independently to a uniform sphere point in \(\R^{k+2}\) of the prescribed radius. Its first \(k\) coordinates have the desired ball law, since the squared fraction of length in these coordinates is \(\Beta(k/2,1)\) by the normalized Gaussian representation. Call the lifted matrix \(Y\), put \(R=Q^\top Y\), and set \(X=b\sqrt{\det(RR^\top)}\). Orthogonal block reduction gives the original determinant as \(b\) times the absolute determinant of the first \(k\) columns of \(R\). This determinant is almost surely nonzero by absolute continuity of the free points, so \(R\) has full row rank.
+
+Right multiplication of \(Y\) by an independent uniform orthogonal matrix preserves both its law and \(X\). After orthonormalizing the rows of \(R\), the remaining factor is the projected volume of a random orthonormal \(k\)-frame onto a fixed \(k\)-plane. Select frame vectors successively. At step \(j\), the target subspace orthogonal to the preceding projections has dimension \(k-j+1\) and lies in the orthogonal complement of the preceding original vectors, of dimension \(k-j+3\). The squared new height has conditional law \(\Beta((k-j+1)/2,1)\). These conditional laws are fixed, so the heights are independent. Their product has \(p\)-th moment \(\prod_{i=1}^k i/(p+i)\), which identifies \(\Beta(1,k)\) on the unit interval. This conditional law does not depend on \(Y\) or the heights of the sample. Finally \(P\) can be arbitrarily close to 1.
+\end{proof}
+
+Write \(X_f,X_a\) for the free and anchored scales in dimension four. Define
+\[
+ h_t(x)=(1-t/x)_+^3,\qquad S_i(t)=\E h_t(X_i),\qquad i=f,a.
+\]
+Then \(S_f,S_a\) are the tails of \(T_C,Z\). By monotone convergence as \(t\downarrow0\),
+\begin{equation}\label{inverse}
+ 3\E X_f^{-1}=\sigma(T_C),\qquad 3\E X_a^{-1}=\sigma(Z).
+\end{equation}
+These are finite although the original determinants have infinite inverse moments.
+
+\section{Rational moments of the scales}\label{moments}
+Let \(a_k=\E X_a^{2k}\), \(f_k=\E X_f^{2k}\). We derive formulas for the small tables used in Section~\ref{certificate}. Put
+\[
+ L_k=\binom{2k+3}{3}\frac{(2k+1)!(2k)!}{2^{4k}k!}.
+\]
+Here \(r_i=1-z_i\) has density \(4r_i^3\) on \([0,1]\), and is the radius of the horizontal ball. First replace horizontal rows by independent standard Gaussian triples scaled by \(\sqrt{w_i}\), keeping the height matrix \(H\) fixed. On projection by \(Q^\top\) the three columns are independent, with common covariance \(Q^\top\operatorname{diag}(w_i)Q\). The conditional \(2k\)-th determinant moment is the standard three-by-three Gaussian determinant moment multiplied by
+\[
+ \left(\sum_{|I|=3}\det(H_{I^c})^2\prod_{i\in I} w_i\right)^k.
+\]
+Indeed this follows from Cauchy--Binet and complementary minors of the orthogonal matrix obtained from \(H,Q\). Here \(H_{I^c}\) retains the rows outside \(I\). The Gaussian factor is \((2k+1)!(2k)!/(2^k k!)\), by multiplying the \(k\)-th moments of independent chi-squares with \(3,2,1\) degrees of freedom.
+
+Each \(w_i^j\) marks row degree \(2j\). As in Lemma~\ref{product}, replace it by \(r_i^{2j}/(2^j(5/2)_j)\). The total of the \(j\)'s is \(3k\). Extracting \(2^{-3k}\) and dividing by \(\E P^{2k}=1/\binom{2k+3}{3}\) gives the common factor \(L_k\).
+
+\paragraph{Anchored moments.}
+After factoring out \((\prod w_i)^k\), the polynomial left is \((\sum (1-r_i)^2/w_i)^k\). A row chosen \(j\) times contributes, including the multinomial denominator,
+\[
+ b_j=\frac{4\,\mathrm B(2j+1,2k-2j+4)}{j!(5/2)_{k-j}}
+ =\frac{24}{(2k+4)!}\frac{(2j)!}{j!}\,4^{k-j}(k-j+1)! .
+\]
+Thus \(a_k=L_k k![v^k](\sum_{j=0}^k b_j v^j)^4\).
+
+\paragraph{Free moments.}
+Extract the same product and put \(u_i=w_i^{-1}\). The remaining factor is
+\[
+ \left(\sum_{i<j}(r_i-r_j)^2 u_i u_j\right)^k
+ =\left(\Big(\sum u_i r_i^2\Big)\Big(\sum u_i\Big)-\Big(\sum u_i r_i\Big)^2\right)^k .
+\]
+The left side has degree at most \(k\) in each \(u_i\), so higher terms on the right cancel before radial integration. For the three sums, count the choices of a row by \(a,b,c\) in the order corresponding to \(u_i r_i^2,u_i r_i,u_i\). For \(j=a+b+c\), the radial exponent including the density is \(2(k-j)+2a+b+3\). Define
+\[
+ P_k(A,B,C)=\sum_{a+b+c=j\le k}
+ \frac{4 A^aB^bC^c}{(2k+4-b-2c)a!b!c!(5/2)_{k-j}} .
+\]
+Expanding the two products and integrating row by row gives
+\[
+ f_k=L_k\sum_{i=0}^k(-1)^{k-i}\binom ki(i!)^2(2k-2i)!
+ [A^iB^{2k-2i}C^i]P_k^5 .
+\]
+As checks, \(a_1=128/3375,\ f_1=256/3375\). For a uniform cone point \(x\), direct determinant expansion gives \(a_1=10\cdot24\det\E(xx^\top)\) and \(f_1=10\cdot120\det\operatorname{Cov}(x)\). The horizontal second moments are \(2/15\), the vertical second moment \(1/15\), and the vertical variance \(2/75\).
+
+\section{Certifying the comparison on an interval}\label{certificate}
+We prove \(S_f(t)>S_a(t)\) for \(0<t\le1\). The key to using a small number of moments is to divide the distribution functions by the threshold. This also treats the endpoint \(t=0\) without estimating a higher inverse moment.
+
+\subsection{A convex kernel and its tangents}
+For \(x>0\) put
+\[
+ q_t(x)=\frac{1-h_t(x)}{t}=
+ \begin{cases}
+ 3/x-3t/x^2+t^2/x^3,&0<t\le x,\\
+ 1/t,&t\ge x,
+ \end{cases}
+ \qquad q_0(x)=3/x .
+\]
+It is convex in \(t\) because the first derivatives agree at \(x\) and the second derivatives are \(2/x^3\) and \(2/t^3\). Its tangent at \(s>0\), evaluated at \(t\), is
+\begin{equation}\label{tangent}
+ L_{s,t}(x)=\frac3v-\frac{3t}{v^2}+\frac{s(2t-s)}{v^3},
+ \qquad v=\max(x,s).
+\end{equation}
+Write \(Q_i(t)=\E q_t(X_i)\). For \(0\le a<s<b\), suppose that for \(t=a,b\) we know
+\[
+ Q_f(t)\le U_t,\qquad \E L_{s,t}(X_a)\ge V_t,\qquad V_t-U_t>\eta .
+\]
+The chord through the \(U_t\)'s bounds \(Q_f\) from above, while the chord through the \(V_t\)'s bounds \(Q_a\) from below because the same tangent point \(s\) is used at both ends. It follows throughout the interval that \(Q_a-Q_f>\eta\). Thus the continuous comparison reduces to two endpoint tests per interval. In this subsection \(a\) as a subscript denotes the anchored law.
+
+\subsection{Polynomial certificates}
+All inequalities in this subsection are verified using integers or rational numbers. The certificate consists of 14 free rows and 20 anchored rows. Here the Chebyshev basis serves only to encode polynomials. Thresholds and tangent points are encoded in units of \(1/B\), \(B=10^5\).
+
+\paragraph{Free law.}
+Each row of \code{witness.txt} gives \(Bt,r_0,\ldots,r_l\). With \(r_0\le0\), form
+\[
+ P_t(x)=10^{-24}\left(r_0/x+\sum_{j=1}^l r_j x^{2j-2}\right).
+\]
+Verify \(-xP_t(x)\ge0\) on \([0,t]\) and
+\((x-t)^3-x^3P_t(x)\ge0\) on \([t,31/10]\).
+Since \(X_f\le16/(3\sqrt3)<31/10\), these are sufficient for \(P_t(X_f)\le h_t(X_f)\). By \eqref{slopes} and \eqref{inverse},
+\[
+ \bar\alpha=4\cdot3^4(355/113)J>\E X_f^{-1},\qquad
+ \ell(t)=10^{-24}\left(r_0\bar\alpha+\sum_{j=1}^l r_j f_{j-1}\right)\le S_f(t).
+\]
+Use \(U_0=3\bar\alpha\) and \(U_t=(1-\ell(t))/t\) for \(t>0\).
+
+\paragraph{Anchored law.}
+Each row of \code{anchor.txt} gives \(Bs,Bt,c_0,\ldots,c_n\), with two rows per interval. Form
+\[
+ A_{s,t}(x)=10^{-12}\sum_{j=0}^n c_j\,\mathcal T_j(1-2x^2),
+ \qquad \mathcal T_0=1,\quad\mathcal T_1(u)=u,\quad
+ \mathcal T_{j+1}(u)=2u\mathcal T_j(u)-\mathcal T_{j-1}(u).
+\]
+We check the two polynomial inequalities below.
+\begin{align*}
+ 2s-t-s^2 A_{s,t}(x)&\ge0 &&(0\le x\le s),\\
+ 3x^2-3tx+s(2t-s)-x^3 A_{s,t}(x)&\ge0 &&(s\le x\le1).
+\end{align*}
+They give precisely \(A_{s,t}(x)\le L_{s,t}(x)\) by \eqref{tangent}. Put \(V_t=\E A_{s,t}(X_a)\), computed by replacing each \(x^{2j}\) by \(a_j\). The largest indices used anywhere in the proof are \(j=52\) for \(a_j\) and \(j=12\) for \(f_j\).
+
+\paragraph{Verifying nonnegativity.}
+After an affine substitution to \([0,1]\) and clearing positive denominators, let \(d_j\) be the power coefficients of a polynomial of degree at most \(n\). The Bernstein coefficients are
+\[
+ e_i=\sum_{j=0}^i d_j\binom ij\big/\binom nj .
+\]
+This follows by expanding \(u^j(u+(1-u))^{n-j}\). If all \(e_i\) are nonnegative the polynomial is nonnegative. Otherwise subdivide at the midpoint. Repeatedly replace the list by adjacent averages, recording the first and last entries at each stage. The first entries in forward order and the last entries in reverse order are the two child lists, by the binomial theorem. Equivalently one may use sums at level \(j\) multiplied by \(2^{n-j}\), scaling both child lists by \(2^n\). A failure to certify by depth 40 counts as a failed test.
+
+\begin{center}
+\small
+\begin{tabular}{rrr|rr}
+ \(Ba\)&\(Bb\)&\(Bs\)&\(\lfloor10^6(V_a-U_a)\rfloor\)&\(\lfloor10^6(V_b-U_b)\rfloor\)\\ \hline
+ 0&1000&700&51952&37950\\
+ 1000&1500&1250&43270&21430\\
+ 1500&2000&1800&24508&8212\\
+ 2000&2500&2250&9125&14475\\
+ 2500&3500&3000&4918&38445\\
+ 3500&5000&4300&19556&106070\\
+ 5000&8500&6950&31600&116407\\
+ 8500&12000&10000&136178&48243\\
+ 12000&15000&13500&74030&39116\\
+ 15000&20000&17500&25333&9725
+\end{tabular}
+\end{center}
+The table gives the endpoint checks after all the polynomial tests. In particular \(S_f(t)-S_a(t)>t/250\) for \(0<t\le1/5\). This bound concerns the two limiting laws, before a cap is removed.
+
+\subsection{The remaining thresholds}
+For \(j\ge1\), maximizing \((1-v)^3 v^{2j}\) on \([0,1]\) gives
+\[
+ S_a(t)\le H_j(t)=\frac{27(2j)^{2j}a_j}{(2j+3)^{2j+3}t^{2j}} .
+\]
+At the last threshold let \(r=11/10\) and \(D=f_6-r^2 f_5>0\). Cauchy--Schwarz gives
+\[
+ D\le\E[X_f^{12}\mathbf1_{\{X_f>r\}}]\le\sqrt{f_{12}\PP(X_f>r)}.
+\]
+Thus put \(\ell(1)=(1-1/r)^3D^2/f_{12}\). The remaining comparisons are displayed below. The first four use the remaining rows of the free certificate.
+\begin{center}
+\small
+\begin{tabular}{rrr|r}
+ \(Ba\)&\(Bb\)&\(j\)&\(\lfloor10^{12}(\ell(b)-H_j(a))\rfloor\)\\ \hline
+ 20000&25000&2&3184741582\\
+ 25000&34000&3&1258023490\\
+ 34000&50000&4&306387736\\
+ 50000&80000&7&33363944\\
+ 80000&100000&24&3382
+\end{tabular}
+\end{center}
+Monotonicity of both tails gives strict comparison on every displayed interval. For \(1<t<M_C\) only the free tail is positive. This proves \eqref{targets} for the cone.
+
+\section{Nested families and smooth boundaries}
+\begin{proof}[Proof of the construction in Theorem~\ref{main}]
+Both choices of \(C_d\) have horizontal projection equal to the base ball. Every segment from \(-\epsilon e_d\) into \(C_d\) crosses the base ball, so adjoining this point adds precisely the cone below that ball. At height \(-\epsilon+s\epsilon^2\) its radius is \(s\epsilon\). Thus all the bodies converge to \(C_d\), distinct cut levels give proper inclusions, and every difference set lies in the ball of radius \(\sqrt2\epsilon\) about zero. Sections~\ref{ball} and \ref{cone}--\ref{certificate} establish the hypotheses of Proposition~\ref{transfer}. If no uniform \(\epsilon_d\) existed, a sequence of counterexamples with \(\epsilon\downarrow0\), even with varying levels, would contradict that proposition.
+
+In dimension four every body in the family contains \(C_4\) for \(0<\epsilon<1\). For the full double cone it suffices to consider configurations of base points and the two apices. With a single apex the maximum is \(16/(3\sqrt3)\) or \(\epsilon\) times that quantity. With both apices the bound is \(1+\epsilon\) by the three remaining base vectors. This proves the stated maximum independently of the smallness required for stochastic order.
+
+For the smooth assertion let \(\eta\) be a nonnegative smooth function supported in the open unit ball, equal to one on the ball of radius \(1/2\), and choose \(\gamma>0\) so that \(\gamma\sup\|\nabla^2\eta\|\le1\). For \(\delta>0\) put
+\[
+ g_\delta(y,z)=
+ \begin{cases}
+  \sqrt{\|y\|^2+\delta^2}+z-1,&d=4,\\
+  \|y\|^2+z^2-1,&d\ge5.
+ \end{cases}
+\]
+Take the zero sublevel sets, indexed by \(0\le s\le1\), of
+\[
+ \delta\log\left(\exp(g_\delta(x)/\delta)+\exp(-z/\delta)\right)
+       +\delta^2\|x\|^2+s\gamma\delta^4\eta(x/\delta).
+\]
+The first term is convex by convexity and coordinatewise monotonicity of the logarithm of the sum of exponentials. The full Hessian is at least \(\delta^2 I\). These sets lie in \(C_d\), and every compact subset of the interior is eventually included uniformly in \(s\). Hence they converge to \(C_d\). The minimum is negative, so the boundary is regular and has positive principal curvatures. The defining function is positive at zero and negative at \(\delta e_d/4\) for small \(\delta\). The bump is one on this segment, so the axial boundary point for each smaller parameter is excluded at every larger parameter. Thus the family is properly nested under set inclusion. All differences lie within distance \(\delta\) of zero. Apply Proposition~\ref{transfer} as before.
+\end{proof}
+
+For each fixed pair in the constructed families, \eqref{tail} implies strict increase under shrinking of every positive real moment and of the expected logarithm. Moments of orders \(-1<p<0\) strictly decrease. Those of order at most \(-1\) diverge. These integrability statements follow from the positive finite slopes in Lemma~\ref{slope}. Every interior quantile strictly increases as well, since the laws are continuous and any open subinterval of the support has positive probability by contracting and perturbing a maximizing configuration.
+
+\section*{Reproducibility}
+\noindent In the directory containing the certificate data, run
+\begin{center}
+\code{python -B -E -S check.py}\qquad \code{python -B -E -S replay.py}
+\end{center}
+Both programs use only the standard library. Both reject optimized Python runs, incomplete data, wrong row lengths and mismatched pairs. The first program checks the two tables using \code{geometry.py}, \code{moments.py}, \code{lower.py} and \code{anchor.py}. It also evaluates the separate half-ball lower sum. The second implements the cone checks with coefficient recursions and the substitution \(x=(a+by)/(1+y)\) on \([a,b]\), \(y\ge0\). The resulting coefficients after clearing denominators are Bernstein coefficients times positive binomial factors. Both implementations check the supplied integers directly.
+
+\begin{thebibliography}{10}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{Fer} A. Ferudun.
+\href{https://eulersolve.org/papers/owr-4136-005/}{Rademacher's half-ball and cone counterexample in three dimensions}.
+EulerSolve Research Papers, OWR-4136-005, preprint (2026), Theorem~1 and Section~5.
+\bibitem{Gates} John Gates.
+A note on the volume of small random simplexes.
+\emph{Journal of Applied Probability} \textbf{21} (1984), 651--653.
+\href{https://doi.org/10.2307/3213626}{doi:10.2307/3213626}. 
+\bibitem{GGZ} F. G\"otze, A. Gusakova and D. Zaporozhets.
+Random affine simplexes.
+\arx{1711.06578v2}, Theorem~1.1.
+\bibitem{GKT} J. Grote, Z. Kabluchko and C. Th\"ale.
+Limit theorems for random simplices in high dimensions.
+\arx{1708.00471v1}, Theorems~2.2--2.5.
+\bibitem{KRR} S. Kunis, B. Reichenwallner and M. Reitzner.
+Monotonicity of the sample range of 3-D data: moments of volumes of random tetrahedra.
+\arx{1612.01893v1} (2016).
+\bibitem{M} M. Meckes.
+Problem~4 in the
+\href{https://math.gmu.edu/~vsoltan/SanAntonio_06.pdf}{San Antonio AMS special session problem list}
+(January 2006), pp.~9--10.
+\bibitem{N} J{\o}rgen Nielsen.
+The distribution of volume reductions induced by isotropic random projections.
+\emph{Advances in Applied Probability} \textbf{31} (1999), 985--994.
+\href{https://doi.org/10.1239/aap/1029955254}{doi:10.1239/aap/1029955254}. 
+\bibitem{PP} G. Paouris and P. Pivovarov.
+Randomized isoperimetric inequalities.
+\arx{1607.00519v1}, Theorem~5.1.
+\bibitem{Rad} L. Rademacher.
+On the monotonicity of the expected volume of a random simplex.
+\emph{Mathematika} \textbf{58} (2012), 77--91.
+\arx{1008.3944v1}.
+\bibitem{RR} B. Reichenwallner and M. Reitzner.
+On the monotonicity of the moments of volumes of random simplices.
+\arx{1601.07295v1} (2016).
+\end{thebibliography}
+\end{document}

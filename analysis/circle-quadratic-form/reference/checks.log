@@ -1,0 +1,7 @@
+P4 through P7 rational checks passed
+four rational intercepts passed
+two analytic ends passed
+quartic checks 282
+endpoint constants PASS
+joint checks PASS
+rejected binary64 formula, deficit 1883722686196739459861/151965576243018150804808622964979252854784

@@ -1,0 +1,1136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\setlength{\textwidth}{442pt}
+\setlength{\textheight}{675pt}
+\setlength{\oddsidemargin}{5.5pt}
+\setlength{\evensidemargin}{5.5pt}
+\setlength{\topmargin}{-12pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{19pt}
+\setlength{\footskip}{29pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\pagestyle{myheadings}
+\markright{\small\itshape Gaussian total mean curvature and stability}
+\pdfinfo{/Title (Gaussian total mean curvature of convex sets and quantitative stability) /Subject (Gaussian curvature measures and stability)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\grad}{\nabla}
+\newcommand{\link}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}#2\pdfendlink}
+\newcommand{\arx}[1]{\link{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\sph}{\sphere^d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ga}{\gamma_n}
+\newcommand{\sym}{\triangle}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dH}{d_{\rm H}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Gaussian total mean curvature of convex sets\\[4pt]
+Sharp threshold and quantitative stability\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+In dimension $n\ge3$ we determine when the centered ball maximizes
+Gaussian weighted total mean curvature among all convex sets of its
+Gaussian mass. The sharp condition is $R^2\ge n-1$, where $R$ is the
+radius of the ball. We allow unbounded competitors and arbitrary
+positions of the origin. The deficit controls the squared Gaussian
+symmetric difference with a constant depending only on the dimension.
+At the threshold the optimal power of the Hausdorff distance near the
+ball is $(n+3)/2$. We determine the joint dependence on the distance
+and the excess $R^2-(n-1)$, including a logarithmic transition in
+dimension three. The proof combines two surface divergence identities,
+a rigidity argument on unbounded boundaries and a comparison of support
+values across spherical annuli. Cones tangent to a sphere give both
+the counterexamples below the threshold and sharp examples at it.
+\end{abstract}
+
+\section{The comparison problem}
+
+Write $B_R^n$ for the closed Euclidean ball of radius $R$ centered at the
+origin, suppressing the superscript when the dimension is clear. Put
+\[
+ w(r)=e^{-r^2/2},\qquad
+ \vol(K)=\int_K w(|x|)\dd x=(2\pi)^{n/2}\gamma_n(K),
+\]
+where $\gamma_n$ is standard Gaussian probability. On a $C^2$ boundary
+let $\nu$ be the outer unit normal and set
+\[
+ S=\mathrm d\nu,\qquad H=\tr S,\qquad
+ \HH(K)=\int_{\partial K} H(x) w(|x|)\dd S(x).
+\]
+Here $\mathrm dS$ denotes Euclidean surface measure. Our convention gives
+$H=(n-1)/R$ on $\partial B_R$. The Gaussian weight belongs to the
+measure. In particular the integrand uses the sum of the principal
+curvatures, with no drift term.
+
+Put $n=d+1\ge3$ and $W=(2\pi)^{n/2}$. All convex sets under
+consideration are closed with $0<\ga(K)<1$. Taking the closure
+of a convex set with interior preserves its boundary and Gaussian mass.
+For a nonsmooth set we use the full curvature measure specified in
+Section~\ref{sec:closure}, including its singular part.
+
+\begin{theorem}[Sharp threshold]\label{th:main}
+For fixed $R>0$, the inequality
+\[
+ \HH(K)\le\HH(B_R)\qquad\text{whenever }\ga(K)=\ga(B_R)
+\]
+holds for all convex sets in $\R^n$ if and only if $R^2\ge d$.
+In this range equality forces $K=B_R$. For every $R^2<d$ there
+are counterexamples with smooth boundary and positive principal
+curvatures, arbitrarily close in radial $C^1$ to the ball. They may
+be taken origin-symmetric or without any center of symmetry.
+\end{theorem}
+
+Livshyts \cite[Question~1, p.~5054]{Liv} asked for this comparison
+under the assumption $K=-K$. Fusco and La Manna
+\cite[Introduction, p.~2]{FLM} posed the large-mass global
+maximization problem. Theorem~\ref{th:main} gives the mass threshold
+$\ga(B_{\sqrt d})$ in both classes. The normalization of the
+curvature measure at singular points is our choice of extension.
+
+\begin{theorem}[Global stability]\label{th:global}
+There are $c_n,c'_n>0$ such that for every $R\ge\sqrt d$ and
+$\ga(K)=\ga(B_R)$,
+\begin{equation}\label{eq:weighted}
+ \frac{\HH(B_R)-\HH(K)}{W}
+ \ge c_n d(d-1)\int_{K\sym B_R}\big||x|^{-2}-R^{-2}\big|\dd\ga(x)
+ \ge c'_n\ga(K\sym B_R)^2 .
+\end{equation}
+The power two is optimal at each such radius. In general $c_n=1$
+is impossible, even for smooth strictly convex bodies containing
+the origin in their interior.
+\end{theorem}
+
+To state the sharp distance estimate let $t=\min\{1,\dH(K,B_R)\}$,
+where the Hausdorff distance from an unbounded set to the ball is
+infinite. Write $\tau=R^2-d$ and define, for $0<t\le1$,
+\[
+ b_d(t)=
+ \begin{cases}
+  1/\log(e/t),&d=2,\\
+  1,&d>2,
+ \end{cases}
+ \qquad
+ \Psi_d(t,\tau)=t^{2+d/2}+t^{1+d/2}\min\{\tau,b_d(t)\}.
+\]
+Set $\Psi_d(0,\tau)=0$. We use $\lesssim$ for an inequality up to
+a constant and $\asymp$ for inequalities in both directions.
+
+\begin{theorem}[Sharp joint modulus]\label{th:dist}
+Let $\sqrt d\le R\le L<\infty$ and $\ga(K)=\ga(B_R)$. Then
+\begin{equation}\label{eq:joint}
+ \HH(B_R)-\HH(K)\ \gtrsim\ \Psi_d(t,\tau).
+\end{equation}
+For every sufficiently small $s>0$ and every such $R$ there is a
+smooth body of positive curvature and the prescribed mass with
+$t\asymp s$ and deficit $\lesssim\Psi_d(s,\tau)$. All constants and
+the range of small $s$ depend only on $n,L$.
+\end{theorem}
+
+At $R^2=d$, the exponent is $2+d/2$. Above the threshold it drops
+to $1+d/2$ for $d>2$ at each fixed radius. For $d=2$ the transition
+is between a conical cap and a logarithmic perturbation. An equal-mass
+halfspace has zero curvature and infinite distance from the ball.
+Since $\HH(B_R)\to0$ as $R\to\infty$, it also explains the dependence
+on $L$ in Theorem~\ref{th:dist}.
+
+\subsection*{Prior results and proof strategy}
+
+References to numbered results in \cite{FLM} use the second arXiv
+version. Proposition~3.1 there gives the planar comparison for the
+Gaussian weight on $C^{1,1}$ convex sets, and Theorem~3.2 gives
+quantitative bounds in the plane with the origin included. See also
+Remark~3.5 there for the extension to bounded nonsmooth convex sets.
+Example~4.1 uses a cylinder at small mass in dimension three. The
+published proof also describes smoothing the capped truncation. Theorem~4.3 concerns small $W^{2,\infty}$ perturbations.
+The shrinking caps used here need only be close in $C^1$.
+
+In higher dimensions \cite[Theorem~4.4]{FLM} gives the comparison
+for $C^2$ convex sets containing zero when $\|H\|_\infty\le M$ and
+the mass is at least $\max\{\Phi(2M),\Phi(\sqrt{n-2})\}$, where $\Phi$
+is the standard normal distribution function. Their formula (4.11)
+under weaker hypotheses inserts the factor $\ip{x}{\nu}/|x|$ in
+the curvature integral. Their radial formula (4.1), combined with
+convexity, already yields the first bound in \eqref{eq:weighted}
+with $c_n=1$ if $B_{\sqrt d}\subset K$. We give this deduction in
+Section~\ref{sec:energy}.
+
+Our starting point is a supporting line in the mass variable. We
+represent the resulting deficit using two weighted surface divergences.
+An averaging argument controls the coefficients even at the endpoint.
+Local estimates then pass to arbitrary closed convex sets. Rigidity at
+infinity requires a separate argument because the surface identities
+can have nonzero flux at infinity. We next recover a quadratic estimate
+in dimension three by changing to the normal sphere. Finally we compare
+radial position with support values on concentric annuli and construct
+the matching examples.
+
+\section{The upper bound for smooth bodies}\label{sec:upper}
+
+Fix $d=n-1\ge2$, $R^2\ge d$, and put
+\begin{equation}\label{eq:lambda}
+ \lambda=d\left(\frac{d-1}{R^2}-1\right)\le-1,\qquad
+ \Delta_R(K)=\HH(B_R)+\lambda\big(\vol(K)-\vol(B_R)\big)-\HH(K).
+\end{equation}
+Until Section~\ref{sec:closure}, the competitor is a compact convex
+body with $C^\infty$ boundary and $0\in\operatorname{int}K$.
+We impose no positive lower bound on its principal curvatures.
+Our aim is to show $\Delta_R(K)\ge0$.
+
+\subsection{The two identities}
+
+At $x\in\partial K$ write
+\[
+ r=|x|,\quad p=\ip{x}{\nu}>0,\quad X=x-p\nu,\quad Q=|X|^2=r^2-p^2.
+\]
+Let $T=HI-S$ be the first Newton tensor, and set
+\[
+ \sigma_2=\sum_{i<j}\kappa_i\kappa_j,\qquad
+ U=\ip{SX}{X},\qquad V=\ip{STX}{X},
+\]
+where the $\kappa_i$ are the principal curvatures. Convexity gives
+\begin{equation}\label{eq:UV}
+ U\ge0,\qquad 0\le V\le Q\sigma_2,
+\end{equation}
+because each eigenvalue $\kappa_i\sum_{j\ne i}\kappa_j$ of $ST$
+is a subsum of $\sigma_2$.
+
+For functions of $(p,r)$ let $D=(Q/r)\partial_r$, and use the subscript
+$p$ for differentiation with $r$ fixed. With all geometric derivatives
+taken tangentially, we have
+\begin{align}
+ \dv(aX)&=(D+d)a-paH+a_pU,\label{eq:div1}\\
+ \dv(cTX)&=((D+d-1)c)H-2pc\sigma_2+c_p V.\label{eq:div2}
+\end{align}
+These are the Euclidean formulas underlying \cite[Prop.~3.1]{Kwo}
+and \cite[Prop.~2]{KLP}, in the numbering of the cited preprints.
+Indeed, $\grad p=SX$, $\grad r=X/r$, and $\grad X=I-pS$.
+Codazzi gives $\dv T=0$, while $\tr T=(d-1)H$ and
+$\tr(ST)=2\sigma_2$. Applying the product rule proves both identities.
+
+We seek $a,c$ and a radial function $\phi$ satisfying
+\begin{equation}\label{eq:couple}
+ (D+d)a=p\phi(r),\qquad (D+d-1)c=pa-w(r).
+\end{equation}
+Summing \eqref{eq:div1} and \eqref{eq:div2} and integrating gives
+\begin{equation}\label{eq:gap}
+ \int_{\partial K}p\phi(r)\dd S-\HH(K)
+ =\int_{\partial K}\big(-a_p U+2pc\sigma_2-c_p V\big)\dd S.
+\end{equation}
+Define $E=2c-(Q/p)c_p$. According to the sign of $c_p$, apply
+one of the two bounds on $V$ in \eqref{eq:UV} to obtain
+\begin{equation}\label{eq:lower}
+ -a_p U+2pc\sigma_2-c_p V\ \ge\
+ -a_p U+p\min\{2c,E\}\sigma_2.
+\end{equation}
+
+\subsection{The supporting line and the coefficients}
+
+Write $G(r)=\int_0^r s^d w(s)\dd s$ and $f(r)=r^{d-1}w(r)$.
+Define $\phi$ for $r>0$ by
+\begin{equation}\label{eq:phi}
+ r^{d+1}\phi(r)=d f(R)+\lambda\big(G(r)-G(R)\big).
+\end{equation}
+Since $f'/G'=(d-1)/r^2-1$ is strictly decreasing, the right side
+is the tangent line to $d f$ as a function of $G$ at $G(R)$. Thus
+\begin{equation}\label{eq:phiid}
+ r^2\phi(r)\ge d w(r)>0,\qquad
+ r\phi'(r)=\lambda w(r)-(d+1)\phi(r).
+\end{equation}
+The first inequality is strict for $r\ne R$.
+Radial projection to $\sphere^d$ gives $p\dd S=r^{d+1}\dd\omega$,
+where $\mathrm d\omega$ denotes spherical area. Hence
+\begin{equation}\label{eq:vol}
+ \int_{\partial K}p\phi(r)\dd S
+ =d|\sphere^d| f(R)+\lambda\big(\vol(K)-\vol(B_R)\big).
+\end{equation}
+This calculation requires no regularity of $\phi$ at the origin.
+The left side of \eqref{eq:gap} is now exactly $\Delta_R(K)$.
+
+For $m>0$ and a function $b$ of one radial variable set
+\[
+ r_t=\sqrt{p^2+t^2Q},\qquad L_m b=\int_0^1 t^{m-1}b(r_t)\dd t .
+\]
+The dependence of $L_m b$ on $(p,r)$ will be implicit. Since
+$D[b(r_t)]=t\partial_t[b(r_t)]$, we have $(D+m)L_m b=b(r)$.
+Take
+\begin{equation}\label{eq:ac}
+ a=pL_d\phi,\qquad
+ c=p^2(L_{d-1}-L_d)\phi-L_{d-1}w,\qquad B=pa-w(r).
+\end{equation}
+These functions solve \eqref{eq:couple} since
+$(D+d-1)(L_{d-1}-L_d)\phi=L_d\phi$. The integral formulas are
+smooth also at the diagonal $p=r>0$.
+
+\subsection{A minimum principle for the coefficients}
+
+\begin{lemma}\label{lem:sign}
+For $0<p\le r$ one has $a_p<0$, $c\ge0$, and $E\ge0$.
+\end{lemma}
+\begin{proof}
+First,
+\begin{equation}\label{eq:ap}
+ a_p=\lambda(L_d-L_{d+2})w-L_{d+2}\phi<0 .
+\end{equation}
+Indeed, differentiating under the integral sign gives
+\[
+ a_p=L_d\phi+\int_0^1 t^{d-1}(1-t^2)p^2\frac{\phi'(r_t)}{r_t}\dd t.
+\]
+Split $p^2=r_t^2-Qt^2$. For the first term of this split use
+\eqref{eq:phiid}. For the second, integrate
+$-t^d(1-t^2)\partial_t[\phi(r_t)]$ by parts, giving
+$dL_d\phi-(d+2)L_{d+2}\phi$. This proves \eqref{eq:ap}.
+
+Next we compute a derivative of $c+B$. The identity
+\[
+ \partial_t\big(t^{d-1}r_t^2\phi(r_t)\big)
+ =t^{d-2}\big((d-1)p^2\phi(r_t)+\lambda Qt^2 w(r_t)\big)
+\]
+follows from \eqref{eq:phiid}. Differentiating $t^{d-1}w(r_t)$ and
+integrating yields $Q L_{d+1}w=(d-1)L_{d-1}w-w(r)$. Consequently
+\begin{align*}
+ c+B&=p^2 L_{d-1}\phi-L_{d-1}w-w(r)\\
+ &=\frac{r^2\phi(r)+(\lambda-d+1)w(r)}{d-1}
+      -(\lambda+1)L_{d-1}w .
+\end{align*}
+Here the Gaussian derivative $w'(r)=-rw(r)$ gives the sign
+\begin{equation}\label{eq:source}
+ (c+B)_p=(\lambda+1)p(L_{d-1}-L_{d+1})w\le0.
+\end{equation}
+This is the step at which we need $\lambda\le-1$.
+
+The two relations driving the proof are
+\begin{align}
+ (D+d-2)E&=2(d-2)c-\frac Qp(c+B)_p,\label{eq:transport}\\
+ 2c(p,r)&=\frac{1}{r^2-p^2}\int_{p^2}^{r^2}E(\sqrt{s},r)\dd s
+ \quad (p<r).\label{eq:avg}
+\end{align}
+For \eqref{eq:transport}, apply $D+d-2$ to $2c-(Q/p)c_p$.
+Use $(D+d-1)c=B$, $D(Q/p)=2Q/p$ and
+$(D+d-1)c_p=B_p+(2p/r)c_r$. The last term cancels $2Dc$ after
+substitution. Equation \eqref{eq:avg} follows by integrating
+$\partial_p(Qc)=-pE$ up to $p=r$. The diagonal data are
+\begin{equation}\label{eq:diag}
+ E(p,p)=2c(p,p)=\frac{2}{d-1}\left(\frac{p^2\phi(p)}d-w(p)\right)\ge0.
+\end{equation}
+
+When $d=2$, equations \eqref{eq:source} and \eqref{eq:transport}
+give $DE\ge0$, whence $E(p,r)\ge E(p,p)$ and $c\ge0$ by
+\eqref{eq:avg}. At $R^2=d=2$, in fact $DE=0$ and
+$E(R,r)=0$ for every $r\ge R$.
+
+Suppose $d>2$. Integrating \eqref{eq:transport} along $r_t$ gives
+\begin{equation}\label{eq:average2}
+ E(p,r)\ge \int_0^1(d-2)t^{d-3}\,2c(p,r_t)\dd t .
+\end{equation}
+On any compact triangle $b\le p\le r\le N$ with $b>0$, suppose
+$E$ has a negative minimum at $(p_0,r_0)$. Then $p_0<r_0$.
+In \eqref{eq:average2} each $2c(p_0,r_t)$ is at least that minimum
+by \eqref{eq:avg}, since all points used in the average lie in the
+same triangle. As $t\downarrow0$, these values tend to
+$E(p_0,p_0)\ge0$. The probability density in \eqref{eq:average2}
+assigns positive mass to every interval $(0,\epsilon)$.
+The average therefore strictly exceeds the minimum, a contradiction.
+This gives $E\ge0$, and \eqref{eq:avg} gives $c\ge0$.
+\end{proof}
+
+Equations \eqref{eq:gap}, \eqref{eq:lower} and \eqref{eq:vol} now give
+$\Delta_R(K)\ge0$. If equality holds for a smooth body of the prescribed
+mass, then $U=0$ by \eqref{eq:ap}. Thus $SX=0$ by positive
+semidefiniteness, and $\grad p=0$. The connected boundary has constant
+support value. Since every direction occurs as a normal, $K=B_R$.
+This argument works also when $E$ vanishes off the diagonal.
+
+\section{A quantitative bound on bounded regions}\label{sec:quant}
+
+To retain control under approximation we bound the two coefficients
+in \eqref{eq:lower} in terms of position and normal. Fix $0<b<N$. In this section
+we allow constants depending on $b,N,d,L$ and take $\sqrt d\le R\le L$.
+
+\begin{lemma}\label{lem:quant}
+On $b\le p\le r\le N$, some $\kappa>0$ satisfies
+\begin{equation}\label{eq:quant}
+ -a_p\ge\kappa,\qquad
+ p\min\{2c,E\}\ge\kappa\big((p-R)^2+\mathbf{1}_{\{d>2\}}Q^2\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first inequality follows by compactness. By \eqref{eq:diag},
+$E(p,p)\ge c_0(p^2-R^2)^2$ for some $c_0>0$. Indeed the second
+derivative of $f$ with respect to $G$ is $-2(d-1)/(p^3G'(p))$,
+so the gap from the tangent has a quadratic zero at $R$. The quotient
+by $(p^2-R^2)^2$ on the diagonal thus extends to a positive continuous
+function on the compact parameter range.
+
+Set $x=p^2$, $y=r^2$, $z=x-R^2$, $\alpha=(d-2)/2$, and write
+\[
+ P(x,y)=z^2+2\beta zQ+\eta Q^2,\qquad
+ \beta=\frac{\alpha}{\alpha+2},\qquad
+ \eta=\frac{\alpha(\alpha+1)}{(\alpha+2)(\alpha+3)}.
+\]
+We claim $E(p,r)\ge c_0P(x,y)$. For $d=2$ this follows from
+$E(p,r)\ge E(p,p)$. For $d>2$, inserting \eqref{eq:avg} into
+\eqref{eq:average2} amounts, in squared variables, to averaging over
+\[
+ (x,y)\longmapsto (x+vsQ,\ x+sQ),
+\]
+where $s$ has density $\alpha s^{\alpha-1}$ on $(0,1)$ and $v$ is
+independent and uniform there. This average leaves $P$ invariant.
+Indeed, replace $(z,Q)$ by $(z+vsQ,(1-v)sQ)$ and use
+$\mathbb E s^j=\alpha/(\alpha+j)$. The two required identities are
+\[
+ 2\beta=(1+\beta)\frac{\alpha}{\alpha+1},\qquad
+ 3\eta=(1+\beta+\eta)\frac{\alpha}{\alpha+2}.
+\]
+The negative minimum argument in Lemma~\ref{lem:sign} now applies to
+$E-c_0P$ in squared variables, proving the claim.
+
+For $\alpha>0$,
+$\eta-\beta^2=2\alpha/((\alpha+2)^2(\alpha+3))>0$,
+so $P$ controls $z^2+Q^2$. For $\alpha=0$, $P=z^2$.
+In both cases \eqref{eq:avg} bounds $2c$ from below by a positive
+constant times $\int_0^1(z+vQ)^2\dd v$, a positive definite quadratic
+form. Since $p\ge b>0$, this proves \eqref{eq:quant}.
+\end{proof}
+
+For a smooth body, on any boundary patch where $b\le p\le r\le N$,
+the integrand in \eqref{eq:gap} dominates
+\begin{equation}\label{eq:patch}
+ \kappa\big[U+\big((p-R)^2+\mathbf{1}_{\{d>2\}}Q^2\big)\sigma_2\big].
+\end{equation}
+Elsewhere it is still nonnegative. We use this estimate on fixed patches as the approximating bodies
+grow without bound.
+
+\section{Curvature measures and rigidity at infinity}\label{sec:closure}
+
+\subsection{Local tubes and convergence}
+For a closed convex set with interior let $\pi(y)$ be the metric
+projection and let $\nu(y)=(y-\pi(y))/|y-\pi(y)|$ outside the set.
+For $g(x,\nu)$ continuous with compact support in position we use
+measures $\mu_i$ on positions and unit normals with
+\begin{equation}\label{eq:tube}
+ \int_{0<\dist(y,K)\le h} g(\pi(y),\nu(y))\dd y
+ =\sum_{i=0}^d \frac{h^{i+1}}{i+1}\int g\dd\mu_i,\qquad h>0 .
+\end{equation}
+In the smooth case $\mu_i=\sigma_i\dd S$ with the normal recorded,
+where $\sigma_i$ is the elementary symmetric polynomial of degree $i$,
+$\sigma_0=1$ and $\sigma_1=H$. This follows by expanding the normal
+Jacobian $\det(I+tS)$. Our convention is
+$\HH(K)=\int w(|x|)\dd\mu_1$. For the compact support measure
+formalism see \cite[Eq.~(2.2) and Theorem~1.1]{HS}. We give the
+convergence details needed for unbounded sets.
+
+First truncate at $B_j$. For the compact truncation $D$ convolve
+$\dist(\cdot,D)$ with a smooth nonnegative probability kernel of
+radius $\epsilon$ and add $\epsilon |x|^2$. Take the sublevel set at
+$(2+j^2)\epsilon$. The distance is convex and $1$-Lipschitz, so the
+new body contains $D$ in its interior and is within
+$(3+j^2)\epsilon$ of $D$. Strong convexity and regularity of the level
+give positive principal curvatures. Take $\epsilon=o(j^{-2})$.
+If symmetry is needed, take an even kernel.
+
+The distance functions converge locally uniformly. More generally,
+suppose distance functions converge locally uniformly to that of
+a closed convex set with interior. Projections converge pointwise
+by boundedness and uniqueness of every subsequential limit. Points
+of the interior eventually lie inside the approximating sets, as
+one sees by approximating the vertices of a small enclosing simplex.
+The two level boundaries in \eqref{eq:tube} have zero volume.
+Dominated convergence on the left and interpolation at $d+1$
+distinct positive widths now prove existence, uniqueness and local
+weak convergence of all the nonnegative measures on the right.
+Indeed the coefficients are limits of positive linear functionals
+on continuous compactly supported tests. They are supported on the
+outer normal bundle by passage of the supporting inequalities to
+the limit. Taking $h=1$ gives the uniform growth bound
+\begin{equation}\label{eq:growth}
+ \mu_i\{(x,\nu):|x|\le N\}\le (i+1)|B_{N+1}|.
+\end{equation}
+Thus polynomial factors against any fixed positive Gaussian decay
+are uniformly integrable at infinity. In particular $\vol$ and $\HH$
+converge. This argument applies to the truncations above and also
+to arbitrary such sequences by \eqref{eq:tube}.
+
+\subsection{Moving the origin}
+We already have $\Delta_R\ge0$ for $0\in K$ by approximation at the
+fixed reference radius. If $0\notin K$, take $a=\pi(0)$. Then
+$\ip{x}{a}\ge|a|^2$ on $K$, so
+$w(|x-a|)\ge e^{|a|^2/2}w(|x|)$. Translation preserves the unweighted
+measures up to the same translation. Consequently
+\[
+ \Delta_R(K)\ge\Delta_R(K-a)
+ +(e^{|a|^2/2}-1)\big[\HH(K)+|\lambda|\vol(K)\big]>0 .
+\]
+The nearest-point translation is also used in the planar argument of
+\cite[Prop.~3.1]{FLM}. If $0\in\partial K$, take $v$ with $|v|=1$
+and $\ip{x}{v}\ge0$ on $K$. At $s=0$ the derivatives of $\vol(K-sv)$
+and $\HH(K-sv)$ are respectively
+$\int_K\ip{x}{v}w\dd x>0$ and $\int\ip{x}{v}w\dd\mu_1\ge0$.
+Differentiation is justified by \eqref{eq:growth}. Since
+$\Delta_R(K-sv)\ge0$ for all $s$ and its derivative is negative,
+$\Delta_R(K)>0$.
+
+\subsection{Support values in the equality case}
+Assume from now on that $\vol(K)=\vol(B_R)$ and $\Delta_R(K)=0$.
+We have $B_b\subset K$ for some $b>0$. We will use
+\begin{equation}\label{eq:strict}
+ \HH(K)=\HH(B_R)>W-\vol(B_R)=W-\vol(K).
+\end{equation}
+Indeed, for $I=\int_R^\infty s^d w(s)\dd s$,
+\[
+ I=f(R)+(d-1)\int_R^\infty s^{d-2} w(s)\dd s
+ < f(R)+\frac{d-1}{R^2}I,
+\]
+so $I<d f(R)$ also at $R^2=d$.
+
+For smooth approximants $K_j$ as above, $p_j\ge b$ for large $j$.
+Since $\Delta_R(K_j)\to0$, \eqref{eq:patch} yields for each
+$N<\infty$ and $\delta>0$
+\begin{equation}\label{eq:zero}
+ \int_{r\le N} U_j\dd S_j\longrightarrow0,\qquad
+ \int_{\{r\le N,\ |p_j-R|\ge\delta\}}\sigma_{2,j}\dd S_j
+ \longrightarrow0 .
+\end{equation}
+As $|S_j X_j|^2\le H_j U_j$, Cauchy--Schwarz and \eqref{eq:growth}
+give
+\begin{equation}\label{eq:var}
+ \int_{r\le N}|\grad_{\partial K_j}p_j|\dd S_j
+ \le\left(\int_{r\le N}H_j\dd S_j\int_{r\le N}U_j\dd S_j\right)^{1/2}
+ \longrightarrow0.
+\end{equation}
+
+Write $g(x)=\inf\{s>0:x\in sK\}$ for the gauge, allowing $g=0$,
+and similarly $g_j$ for $K_j$. These functions are convex,
+positively homogeneous and $1/b$-Lipschitz. Let $C=\{g=0\}$ and
+$\Omega=\sph\setminus C$. Since $K=\{g\le1\}$, the boundary is
+parametrized by $\rho(\omega)\omega$ for $\omega\in\Omega$, where
+$\rho=1/g$. The closed convex cone $C$ consists of directions of
+rays in $K$ starting at zero, together with zero. For $v\in C$,
+$g(x+sv)\le g(x)$ for all $s\ge0$.
+
+By separation, $\Omega$ is the union of the hemispheres
+$\{\omega:\ip{u}{\omega}>0\}$ for nonzero $u$ in the polar cone
+$C^\circ=\{u:\ip{u}{v}\le0\ \forall v\in C\}$. Two such hemispheres
+intersect unless their poles are opposite. A third noncollinear pole
+connects any opposite pair. Thus $\Omega$ is connected unless $C^\circ$
+is a line, in which case $C$ is a hyperplane and $K$ is a slab by
+translation invariance along $C$. A slab has $\HH=0$, impossible by
+\eqref{eq:strict}. The case $C^\circ=\{0\}$ would give the whole space.
+
+On the sphere $g_j\to g$ uniformly. Pointwise convergence follows
+by testing finite segments inside the radial interval and points
+outside it, and the common Lipschitz bound gives uniform convergence.
+On each relatively compact patch in $\Omega$ the maps
+$\omega\mapsto\rho_j\omega$ with $\rho_j=1/g_j$ are uniformly
+Lipschitz with area Jacobian at least $b^d$. At differentiability
+points of $g$, every limit of $\grad g_j$ is a subgradient of $g$,
+so $\grad g_j\to\grad g$. By homogeneity and almost everywhere
+differentiability this holds for almost every direction. The normal
+is $\grad g/|\grad g|$ there, since $\ip{\grad g}{\omega}=g>0$.
+Thus the pulled back $p_j$ converge locally in $L^1$. By
+\eqref{eq:var} their spherical gradients tend locally to zero in
+$L^1$. The limit has zero distributional derivative and hence is a
+single constant $k\ge b$ on the connected set $\Omega$.
+
+For clarity, the radial area elements are
+$\rho_j^d(1+|\grad\log\rho_j|^2)^{1/2}\dd\omega$. They are locally
+bounded and converge almost everywhere. A test supported on $r\le N$
+only requires the compact set $\{g\ge1/(2N)\}$ for large $j$.
+This identifies $\mu_0$ with area and normal on the limiting graph,
+and $p=k$ holds $\mu_0$-almost everywhere. The same identification
+applies without the equality assumption. By continuity $\rho\ge k$
+throughout $\Omega$, so $B_k\subset K$.
+
+To transfer the assertion to $\mu_1$, integrate \eqref{eq:div1} with
+$a=\chi(r)(p-k)^2$ on $K_j$, for smooth compactly supported $\chi$.
+The term with $U_j$ vanishes in the limit by \eqref{eq:zero} and
+the area terms vanish because $p=k$ on $\mu_0$. Hence
+$\int p(p-k)^2\chi(r)\dd\mu_1=0$. Since $p\ge b$, the same constant
+$k$ holds $\mu_1$-almost everywhere. A constant support value on
+regular points alone would allow circumscribed polytopes.
+
+\subsection{Excluding a smaller support value}
+If $k\ge R$, inclusion and equality of masses force $K=B_R$.
+Otherwise choose $F\in C_c^\infty((0,R))$ equal to one near $k$.
+In \eqref{eq:div2} take $c=F(p)\chi(r)$ on $K_j$.
+The supports of both $F$ and $F'$ are separated from $R$, so the
+terms involving $\sigma_{2,j}$ and $V_j$ tend to zero by
+\eqref{eq:zero} and \eqref{eq:UV}. Using also \eqref{eq:div1} with
+$a=\chi(r)$, we obtain
+\begin{align}
+ \int\left((d-1)\chi+\frac{r^2-k^2}{r}\chi'\right)\dd\mu_1&=0,
+ \label{eq:ode1}\\
+ \int\left(d\chi+\frac{r^2-k^2}{r}\chi'\right)\dd\mu_0
+ &=k\int\chi\dd\mu_1 .\label{eq:ode2}
+\end{align}
+By \eqref{eq:growth} these hold for $\chi=e^{-s^2r^2/2}$, $s>0$,
+by first multiplying by a cutoff equal to one up to $N$ and zero
+past $2N$, with derivative $O(1/N)$.
+
+Let $A(s)=\int\chi\dd\mu_0$, $J(s)=\int\chi\dd\mu_1$. Then
+\[
+ sJ'+(d-1+s^2k^2)J=0,\qquad sA'+(d+s^2k^2)A=kJ .
+\]
+Dividing by $s$ and using integrating factors $s^{d-1}e^{s^2k^2/2}$
+and $s^de^{s^2k^2/2}$, respectively, gives
+\[
+ J(s)=J(1)s^{1-d}e^{(1-s^2)k^2/2},\qquad
+ s^d A(s)=e^{(1-s^2)k^2/2}\big[A(1)-kJ(1)+ksJ(1)\big].
+\]
+Nonnegativity for arbitrarily small $s>0$ gives $A(1)-kJ(1)\ge0$.
+Also
+\[
+ \frac{\mathrm d}{\mathrm ds}\vol(sK)
+ =s^d\int p e^{-s^2r^2/2}\dd\mu_0=k s^d A(s).
+\]
+For this identity differentiate $s^{d+1}\int_K e^{-s^2|x|^2/2}\dd x$
+and use the Euclidean divergence theorem on the smooth approximants,
+passing to the limit using \eqref{eq:growth} and Gaussian domination.
+Since $B_b\subset K$, $\vol(sK)\to W$ as $s\to\infty$. We conclude
+\[
+ W-\vol(K)\ge J(1)\int_1^\infty k^2s e^{(1-s^2)k^2/2}\dd s
+ =\HH(K),
+\]
+contrary to \eqref{eq:strict}. This proves rigidity. In fact a cylinder
+$B_k^2\times\R^{n-2}$ has $\HH(K)=W-\vol(K)$ and $U=\sigma_2=0$.
+It illustrates why integrating \eqref{eq:gap} directly over an
+unbounded surface without a boundary term would fail.
+
+\section{A quadratic estimate on the normal and radial spheres}\label{sec:energy}
+
+Throughout this section $B_b\subset K\subset B_N$ and
+$\sqrt d\le R\le L$. Constants may depend on $b,N,d,L$.
+Define
+\[
+ z=|\grad\log\rho|^2,\quad Z=\int_{\sph}z\dd\omega,\quad
+ D_2=\int_{\sph}(\rho-R)^2\dd\omega,\quad
+ \UU=\int p^2\dd\mu_1-d\int p\dd\mu_0 .
+\]
+By \eqref{eq:div1} with $a=p$, $\UU=\int U\dd S$ for smooth
+bodies. Thus $\UU\ge0$ by continuity. For related identities involving
+functions of the support value in the Alexandrov--Fenchel problem,
+see \cite[Theorem~3.1 and Proposition~4.1]{KW}.
+
+\begin{proposition}\label{prop:energy}
+Uniformly in the indicated range,
+\begin{align}
+ \Delta_R(K)&\asymp D_2+\UU+\tau Z,\qquad \UU\lesssim Z,
+       \label{eq:energy}\\
+ \int_{\sph} z^2\dd\omega+\int(p-R)^2\dd\mu_0
+ &\lesssim\Delta_R(K).\label{eq:moment}
+\end{align}
+In particular $\Delta_R(K)\gtrsim Z^2+\tau Z$.
+\end{proposition}
+
+\begin{proof}
+We begin with smooth bodies of positive curvature. The only
+dimension in which \eqref{eq:patch} fails to control $Q^2\sigma_2$
+pointwise is $d=2$. We first give an integral substitute.
+
+Suppose a smooth function $h$ on $\sph$ satisfies
+$\grad^2 h\ge-CI$ and $|\grad h|\le C$ with $C>0$. Then
+\begin{equation}\label{eq:semiconv}
+ \int_{\sph}|\grad h|^4\dd\omega\lesssim_{d,C}
+       \int_{\sph}|h-a|^2\dd\omega\qquad(a\in\R).
+\end{equation}
+Indeed, fix $0<s\le C$. At a point where $|\grad h|>s$, consider
+geodesics making angle less than $\pi/3$ with the gradient and
+distances between $\eta s$ and $2\eta s$. For sufficiently small
+$\eta=\eta(C)>0$, Taylor's inequality on each geodesic gives an
+increase of at least $c s^2$ on this sector of area at least $c' s^d$.
+Either $|h-a|>cs^2/3$ at the starting point, or this holds throughout
+the sector. Integrate over the starting points of the second kind.
+Each endpoint can occur only for starting points within $2\eta s$,
+whose area is $O(s^d)$. Thus
+\[
+ |\{|\grad h|>s\}|\lesssim|\{|h-a|>cs^2/3\}|.
+\]
+Integration against $4s^3\dd s$ proves \eqref{eq:semiconv}.
+
+When $d=2$, apply this to the support function $h$ on the sphere
+of outer normals. The inverse Gauss map $h\nu+\grad h$ gives
+$p=h$, $Q=|\grad h|^2$ and $\sigma_2\dd S=\mathrm d\nu$.
+Moreover $\grad^2 h+hI\ge0$ and $h,|\grad h|\le N$.
+Taking $a=R$ recovers the missing term in integral form. Hence in
+every dimension under consideration,
+\begin{equation}\label{eq:repair}
+ \int_{\partial K}\big[U+((p-R)^2+Q^2)\sigma_2\big]\dd S
+ \lesssim\Delta_R(K).
+\end{equation}
+
+In the next two displays integrals use surface area. With
+$F(p)=(p-R)^2$, \eqref{eq:div1} and \eqref{eq:div2} give
+\[
+ (d-1)\int FH=\int(2pF\sigma_2-F'V),\qquad
+ d\int F=\int(pFH-F'U).
+\]
+Since $|F'|V\le((p-R)^2+Q^2)\sigma_2$, this controls $\int F$.
+Using $\grad Q=2X-2pSX$, take divergences of $Q^2 TX$ and $Q^2X$
+to get
+\[
+ \begin{aligned}
+ (d+3)\int Q^2H&=\int(2pQ^2\sigma_2+4QU+4pQV),\\
+ (d+4)\int Q^2&=\int(pQ^2H+4pQU).
+ \end{aligned}
+\]
+By \eqref{eq:repair}, $\int Q^2\lesssim\Delta_R$. Now
+$\rho-p=Q/(\rho+p)$, $z=Q/p^2$, and
+$\dd S=\rho^{d+1}\dd\omega/p$. This proves \eqref{eq:moment} and
+$D_2+\UU\lesssim\Delta_R$.
+
+Put $B_R^*(r)=d f(R)+\lambda[G(r)-G(R)]-d f(r)$.
+By strict concavity in the mass coordinate,
+$B_R^*(r)\asymp(r-R)^2$ on the given compact range.
+The tangential divergence of $w x/p$ integrates to $\HH(K)$,
+since its normal component is $w$ and the divergence of its tangential
+part integrates to zero.
+Its pointwise value is $w(d/p-Q/p-U/p^2)$. Changing to radial
+coordinates gives the exact formula
+\begin{equation}\label{eq:rad}
+ \Delta_R(K)=\int_{\sph} B_R^*(\rho)\dd\omega
+ +\int_{\sph} f(\rho)(\rho^2-d)z\dd\omega
+ +\int_{\partial K} \frac{w(r)}{p^2}U\dd S .
+\end{equation}
+Write $\rho^2-d=\tau+\rho^2-R^2$. The gauge restricted to the
+sphere, $h=1/\rho$, satisfies $\grad^2 h\ge-hI$ by convexity of its
+homogeneous extension, and $|\grad h|\le1/b$. Thus
+\eqref{eq:semiconv} with $a=1/R$ yields $\int z^2\dd\omega\lesssim D_2$.
+Cauchy--Schwarz bounds the mixed term with $\rho^2-R^2$ by $C D_2$.
+This proves both sides of \eqref{eq:energy} except $\UU\lesssim Z$.
+
+For the latter estimate write $u=\log\rho$, $v=\grad u$.
+In an orthonormal frame on the sphere the two fundamental forms are
+$\rho^2(I+v\otimes v)$ and
+$\rho(I+v\otimes v-\grad^2u)/\sqrt{1+z}$. The vector $X$ has
+parameter components $v/(1+z)$. Hence
+\[
+ U\dd S=\rho^{d+1}\left(\frac z{1+z}
+            -\frac{\grad^2u(v,v)}{(1+z)^2}\right)\dd\omega .
+\]
+The bracket is nonnegative, so we can bound the radial factor by
+$N^{d+1}$. Integration by parts gives
+\[
+ -\int_{\sph}\frac{\grad^2u(v,v)}{(1+z)^2}\dd\omega
+ =\frac12\int_{\sph}\frac z{1+z}\Delta_{\sph}u\dd\omega
+ \le\frac12\int_{\sph}\frac z{1+z}(d+z)\dd\omega
+\]
+by positivity of the second form. This proves the assertion.
+For a general body, use the approximation in Section~\ref{sec:closure}
+with fixed outer radius enlarged by one. The gauges and their
+gradients give convergence almost everywhere with uniform bounds
+as established there. All the radial terms pass by dominated
+convergence, and the terms involving $\mu_i$ by \eqref{eq:tube}.
+\end{proof}
+
+\subsection{From the radial estimate to all masses}
+
+Let
+\[
+ \mathcal D_R(K)=d(d-1)W\int_{K\sym B_R}\big||x|^{-2}-R^{-2}\big|\dd\ga(x).
+\]
+For compact bodies containing zero in their interior,
+\begin{equation}\label{eq:radgap}
+ \mathcal D_R(K)=\int_{\sph} B_R^*(\rho)\dd\omega.
+\end{equation}
+Indeed $(B_R^*)'(r)=d(d-1)(R^{-2}-r^{-2})G'(r)$.
+This is $d$ times the difference at equal mass in the radial comparison of
+\cite[Eq.~(4.14)]{FLM}. If $B_{\sqrt d}\subset K$, then
+\eqref{eq:rad} gives $\Delta_R(K)\ge \mathcal D_R(K)$.
+Equivalently, the radial formula of \cite[Eq.~(4.1)]{FLM} gives the
+same estimate using $\grad^2u(v,v)\le z(1+z)$ after integration
+by parts. Outer approximation and truncation prove it in the unbounded
+case as well, since $|x|^{-2}$ is Gaussian integrable for $n>2$.
+
+\begin{lemma}\label{lem:near}
+Suppose $\sqrt d\le R_j\le L$, $\vol(K_j)=\vol(B_{R_j})$ and
+$\Delta_{R_j}(K_j)\to0$. Then $\dH(K_j,B_{R_j})\to0$.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence with $R_j\to R$. The positive lower bound
+on Gaussian mass ensures $K_j$ meet a common compact ball. Their
+distance functions are $1$-Lipschitz and have a locally uniformly
+convergent subsequence. Its limit is the distance to its zero set
+$K$, since nearest points to fixed points stay bounded and all
+their limits realize the limiting distance. The set $K$ is convex.
+Points outside $K$ are eventually outside $K_j$, so
+$\vol(K)\ge\limsup_j\vol(K_j)>0$ by reverse Fatou. Thus $K$ has
+interior, and Section~\ref{sec:closure} gives convergence of $\vol$
+and $\HH$. Rigidity yields $K=B_R$.
+
+For each $\epsilon\in(0,R)$, the smaller ball $B_{R-\epsilon}$
+eventually lies inside $K_j$, by inscribing a polytope in $B_R$
+containing the smaller ball in its interior and approximating its
+vertices. If $K_j$ reaches beyond $R+\epsilon$, a radial segment
+then meets the sphere of radius $R+\epsilon$, contradicting local
+convergence along a further subsequence. The conclusion holds
+for the original sequence by the subsequence criterion.
+\end{proof}
+
+Choose $L$ depending only on $n$ with $\ga(B_L)>\Phi(\sqrt d)$.
+Any convex set missing a point of $B_{\sqrt d}$ is contained by
+separation in a halfspace of mass at most $\Phi(\sqrt d)$.
+This settles $R\ge L$ at equal mass. For $\sqrt d\le R\le L$,
+Lemma~\ref{lem:near} ensures that small deficit implies
+$B_{\sqrt d/2}\subset K\subset B_{2L}$. In that case
+\eqref{eq:radgap} and Proposition~\ref{prop:energy} give
+$\mathcal D_R(K)\lesssim D_2\lesssim\Delta_R(K)$. For larger deficit use
+$\mathcal D_R(K)\le d(d-1)W((n-2)^{-1}+1/d)$.
+Finally the density of $|Y|^{-2}$ for $Y\sim\ga$ is proportional to
+$s^{-n/2-1}e^{-1/(2s)}$ on $s>0$, with finite supremum $M_n$.
+For $a=\ga(K\sym B_R)$ the weighted integral in
+\eqref{eq:weighted} is at least
+$\int_0^\infty(a-2M_n s)_+\dd s=a^2/(4M_n)$.
+This proves \eqref{eq:weighted}.
+
+\subsection{Two limitations on the constants}
+
+At fixed $R$, take a smooth nonconstant mean-zero function $v$ on
+$\sph$ and $\rho=R\exp(c(s)+sv)$. The mass constraint gives
+$c(s)=O(s^2)$ by the implicit function theorem. For small $s$ the
+second form is positive and the body is strictly convex. Indeed the
+homogeneous gauge $|x|/\rho(x/|x|)$ has tangential Hessian a positive
+multiple of $I+\grad u\otimes\grad u-\grad^2u$, with radial kernel,
+and its restrictions to lines through zero are convex. Now
+$\ga(K\sym B_R)\asymp|s|$ by radial integration and
+$\Delta_R(K)=O(s^2)$ by Proposition~\ref{prop:energy}.
+Hence the power two cannot be reduced.
+
+The assertion about $c_n=1$ follows from
+\begin{equation}\label{eq:wedge}
+ \frac{\Delta_R(K)-\mathcal D_R(K)}W
+ =d(d-1)\int_K |x|^{-2}\dd\ga(x)-d\ga(K)-\HH(K)/W .
+\end{equation}
+Expand the integral defining $\mathcal D_R$ using
+$(\ind_{B_R}-\ind_K)(|x|^{-2}-R^{-2})$, and integrate $f'$ on
+the ball. The first two terms on the right cancel for every cone
+with vertex zero by independence of radius and direction.
+
+In fact $\ga(B_{\sqrt d})<1/2$. The radial density at $\sqrt d(1+v)$
+exceeds that at $\sqrt d(1-v)$ for $0<v<1$, since
+$\log((1+v)/(1-v))>2v$. Take any
+$m=\ga(B_R)\in[\ga(B_{\sqrt d}),1/2)$ and let $C$ be a plane
+sector of angle $2\pi m$ times $\R^{n-2}$. Its mass is $m$.
+By \eqref{eq:tube} the exterior sector at the edge has area
+$(\pi-2\pi m)h^2/2$ in normal sections. Hence
+$\HH(C)/W=1/2-m>0$ and \eqref{eq:wedge} is strictly negative.
+
+To obtain smooth examples, approximate $C\cap B_j$ from outside
+by a smooth positively curved $E_j$ within $1/j$ and so close
+that $\ga(E_j)<m$. Let $e$ bisect the sector. For each fixed $a>0$,
+$\ga(E_j-ae)\to\ga(C-ae)>m$. The least positive root $a_j$ of
+$\ga(E_j-a_j e)=m$ therefore exists for large $j$ and tends to zero.
+Then $a_je$ lies inside $E_j$ and the strict violation persists by
+\eqref{eq:growth} and dominated convergence. This completes the proof
+of Theorem~\ref{th:global}.
+
+\section{The Hausdorff modulus}\label{sec:haus}
+
+For fixed $\tau>0$ the orders in Theorem~\ref{th:dist} coincide
+with the classical Hausdorff orders for the Euclidean isoperimetric
+deficit of convex bodies in Fuglede \cite[Theorem~2.3 and Section~3]{Fug}.
+Here the center is prescribed, the deficit is different, and we need
+a bound uniform as $\tau$ decreases to zero.
+
+By Lemma~\ref{lem:near}, to prove \eqref{eq:joint} we may assume
+$t$ is small. The following local argument uses $\Delta_R$ and
+requires no equality of masses. Assume first that $K$ is smooth
+with positive curvature. By the support function criterion for inclusion,
+\[
+ B_{R-t}\subset K\subset B_{R+t},\qquad
+ t=\|\rho-R\|_\infty .
+\]
+It follows that $p\ge R-t$, $Q\lesssim t$ and
+$|\grad\rho|\lesssim\sqrt t$. Take $e\in\sph$ where the absolute
+radial deviation equals $t$. On the geodesic cap $B_{2a\sqrt t}(e)$
+the deviation has constant sign and magnitude at least $t/2$, for
+a fixed sufficiently small $a>0$. All caps in this section lie on
+$\sph$. We immediately obtain
+\begin{equation}\label{eq:rough}
+ \Delta_R\gtrsim D_2\gtrsim t^{2+d/2}.
+\end{equation}
+
+Let $Y(\omega)=\rho(\omega)\omega$, $P=p\circ Y-R$, and
+$\mathcal E(A)=\int_{Y(A)}U\dd S$. Proposition~\ref{prop:energy}
+gives $\int_{\sph}P^2\dd\omega+\mathcal E(\sph)\lesssim\Delta_R$.
+For $a\sqrt t\le s\le s_*$ with a fixed small $s_*>0$ we claim
+\begin{equation}\label{eq:capmass}
+ \int_{Y(B_{4s}(e))} H\dd S\lesssim s^d .
+\end{equation}
+Choose a cutoff $0\le\chi\le1$ equal to one up to $4s$ and zero
+past $8s$, with angular gradient $O(1/s)$, extended along rays.
+Its tangential gradient is $O(1/s)$ since $r$ is bounded below.
+Integrating $\dv(\chi X)$ on the surface gives
+\[
+ \int p\chi H\dd S=\int(d\chi+\ip{\grad\chi}{X})\dd S .
+\]
+The support has area $O(s^d)$ and $|X|\lesssim\sqrt t\lesssim s$,
+proving \eqref{eq:capmass}.
+
+Let $A_s$ be the annulus about $e$ with radii $s,2s$, let $m_s$
+be the average of $P$ on $A_s$, and let $A_s^{*}$ be the annulus with
+radii $s,4s$ in this section. Since $d\ge2$, the annuli are connected.
+By subtracting the average over $A_s^{*}$ and applying the $L^1$
+Poincar\'e inequality there,
+\[
+ |m_s-m_{2s}|\lesssim s^{1-d}\int_{A_s^{*}}|\grad P|\dd\omega
+ \lesssim s^{1-d/2}\mathcal E(A_s^{*})^{1/2}.
+\]
+The Poincar\'e constant scales by $s$ in geodesic coordinates on a
+fixed Euclidean annulus. For the second inequality use the uniformly
+bounded differential and inverse area Jacobian of $Y$, then
+$|\grad_{\partial K}p|^2\le HU$ and \eqref{eq:capmass}.
+
+Take $s_j=2^j a\sqrt t$ up to the first $s_J\ge s_*/2$. The
+outermost average has magnitude $O(\sqrt{\Delta_R})$. The annuli
+$A_{s_j}^{*}$ have bounded overlap. Telescoping and Cauchy--Schwarz yield
+\begin{equation}\label{eq:annuli}
+ |m_{s_0}|^2\lesssim\left(1+\sum_{j<J}s_j^{2-d}\right)\Delta_R
+ \lesssim \frac{t^{(2-d)/2}}{b_d(t)}\Delta_R .
+\end{equation}
+If $|m_{s_0}|\ge t/4$, this gives
+$\Delta_R\gtrsim t^{1+d/2} b_d(t)$. In particular this alternative
+always holds for a maximal inward deviation, since $p\le\rho$.
+Otherwise the deviation is outward and the average of $\rho-p$
+on $A_{s_0}$ is at least $t/4$. Since $z=Q/p^2\asymp\rho-p$,
+this gives $Z\gtrsim t^{1+d/2}$ and
+$\Delta_R\gtrsim\tau t^{1+d/2}$.
+Combining with \eqref{eq:rough} proves \eqref{eq:joint} locally.
+Smooth approximation passes this last inequality directly to all
+nearby bodies. Away from this neighborhood the deficit at equal mass
+has a uniform positive lower bound by Lemma~\ref{lem:near}.
+
+\section{Conical caps and the logarithmic transition}\label{sec:example}
+
+\subsection{One cap and two antipodal caps}
+
+Fix $R>0$, now on either side of the proposed threshold. Continue
+to use \eqref{eq:lambda} as a definition even when $\lambda>-1$.
+Formula \eqref{eq:rad} is an identity for every $R>0$.
+For a unit vector $e$ and $0<\alpha<\pi/4$ take
+\[
+ K=\operatorname{conv}\big(B_s\cup\{s\sec\alpha\, e\}\big).
+\]
+We also consider two tips $\pm s\sec\alpha\, e$. Write $l=1$ or
+$2$ for the number of tips. If $\theta$ is angular distance to
+the closest tip direction, the radial graph is
+\begin{equation}\label{eq:cone}
+ \rho(\theta)=
+ \begin{cases}
+  s\sec(\alpha-\theta),&0\le\theta<\alpha,\\
+  s,&\theta\ge\alpha .
+ \end{cases}
+\end{equation}
+Indeed, in a meridian plane the joining line is tangent to the
+circle at angle $\alpha$. The value and first derivative match at
+$\alpha$. With two tips the graph is constant near the equator.
+At fixed $\alpha$, dilation gives a unique $s$ matching the prescribed
+mass. Since $R\cos\alpha\le s\le R$, the height of a cap is
+$O(\alpha^2)$ and its spherical area is $O(\alpha^d)$. Using $G'>0$
+near $R$ gives
+\begin{equation}\label{eq:adjust}
+ R-s=O(\alpha^{d+2}),\qquad
+ \dH(K,B_R)\sim R\alpha^2/2 .
+\end{equation}
+
+Every regular tangent plane is at distance $s$ from zero, including
+along the joins. The tips have no $\mu_0$ or $\mu_1$ mass. Indeed
+the part of an outer layer projecting to a single point scales
+as $h^{d+1}$, and $d+1>2$. See also \cite[Lemma~2.2]{SS}
+for the edge and point formulas with normalized mean curvature.
+Thus $p=s$ almost everywhere for both measures. Passing the identity
+$\int p\dd\mu_1=d\int\dd\mu_0$ from smooth bodies yields $\UU=0$.
+On smooth approximants the last integral of \eqref{eq:rad} is
+bounded by a constant times $\UU$ and therefore tends to zero.
+The two radial integrals pass to the limit by the gauge argument.
+This justifies the calculation without assigning a Hessian at the tip.
+
+Put $C_j=\int_0^1 v^{d-1}(1-v)^j\dd v$. Uniformly for $R$ in
+any compact subinterval of $(0,\infty)$ we obtain
+\begin{equation}\label{eq:coneexp}
+ \begin{aligned}
+ \frac{\Delta_R(K)}{l|\sphere^{d-1}| f(R)}
+ ={}& \tau C_2\alpha^{d+2}
+ +\left(\frac{d(d-1)}4+R^2\right) C_4\alpha^{d+4}\\
+ &+O\big(|\tau|\alpha^{d+4}+\alpha^{d+6}\big).
+ \end{aligned}
+\end{equation}
+To verify the expansion, set $y=\alpha-\theta$ on a cap.
+There $z=\tan^2 y=y^2+O(y^4)$ and
+$\rho-R=Ry^2/2+O(y^4+\alpha^{d+2})$. Since
+\[
+ B_R^*(r)/f(R)=d(d-1)(r-R)^2/R^2+O(|r-R|^3),
+\]
+the tangent remainder contributes $d(d-1)y^4/4$ to the normalized
+integrand at leading order. The term $f(\rho)(\rho^2-R^2)z/f(R)$
+contributes $R^2 y^4$, and $\tau f(\rho)z/f(R)=\tau(y^2+O(\alpha^4))$.
+Use $\sin^{d-1}\theta=\theta^{d-1}(1+O(\alpha^2))$ in the area
+element. The total error from replacing $s$ by $R$ in the two
+fourth-order terms and from the remainder outside the caps is
+$O(\alpha^{2d+4})$, absorbed since $d\ge2$.
+
+For each fixed $\tau<0$ the deficit is negative for small $\alpha$.
+At $\tau=0$ the first surviving coefficient is
+$d(d+3)C_4/4>0$. Uniformly for $\sqrt d\le R\le L$,
+\begin{equation}\label{eq:coneorder}
+ \Delta_R(K)\asymp t^{2+d/2}+\tau t^{1+d/2}.
+\end{equation}
+This realizes the asserted order for $d>2$ and for the range
+$\tau\le b_2(t)$ when $d=2$.
+
+\paragraph{Smoothing and symmetry.}
+At each fixed parameter approximate from outside as in
+Section~\ref{sec:closure}, with an even kernel in the two-tip case.
+Dilate about zero to restore the exact mass. The dilation factors
+tend to one by strict monotonicity of the limiting mass under
+dilations and convergence at each fixed factor. The deficit and
+distance converge, so we may take errors $o(\alpha^{d+4})$ in both
+along any sequence of parameters. The resulting bodies contain $B_{R-C\alpha^2}$
+and lie in $B_{R+C\alpha^2}$ for a uniform $C$. Hence $1+|\grad\log\rho|^2=r^2/p^2=1+O(\alpha^2)$, giving
+radial $C^1$ convergence.
+
+The one-tip body has no center of symmetry for small $\alpha$.
+Any such center $q$ would have $|q|=O(\alpha^2)$ by the enclosing
+balls, using the differences of support values in opposite
+directions. Reflection about $q$ would carry an open spherical
+patch near the equator into the part outside the cap, also on
+$\partial B_s$. Two spheres sharing an open patch coincide, so
+$q=0$, which is impossible. The class of centrally symmetric compact
+bodies is closed under Hausdorff convergence to a body, by taking
+a convergent subsequence of their centers. Thus the one-tip
+approximations can retain absence of symmetry. This completes
+Theorem~\ref{th:main}.
+
+\subsection{The second branch in dimension three}
+
+Let $d=2$, $0<\epsilon\ll1$, $\ell=\log(e/\epsilon)$, and choose
+a fixed smooth cutoff $0\le\eta\le1$ equal to one up to
+$\theta_0$ and zero beyond $2\theta_0<1/2$, where $\theta$ denotes
+distance from a single pole. Define
+\[
+ \rho=R e^u,\qquad
+ u=c_\epsilon+\frac{\epsilon}{\ell}\eta(\theta)
+                      \log\frac1{\epsilon+\theta^2}.
+\]
+The squared distance is smooth at the pole, and the cutoff removes
+the cut locus. Choose $c_\epsilon$ for equal mass. For $j=1,2$,
+$\int_0^{2\theta_0}\theta|\log(\epsilon+\theta^2)|^j\dd\theta=O(1)$.
+Consequently $c_\epsilon=O(\epsilon/\ell)$ and $t\asymp\epsilon$.
+Differentiation gives
+\[
+ \|\grad^2u\|_\infty=O(1/\ell),\qquad
+ D_2\lesssim\epsilon^2/\ell^2,\qquad Z\lesssim\epsilon^2/\ell .
+\]
+Indeed $|u''|$ and $|u'\cot\theta|$ are bounded by
+$C\epsilon/[\ell(\epsilon+\theta^2)]$ on the support of the cutoff,
+and $\int_0^{2\theta_0}\theta^3/(\epsilon+\theta^2)^2\dd\theta=O(\ell)$.
+The homogeneous gauge criterion used above gives positive curvature
+and convexity. Proposition~\ref{prop:energy} now yields
+$\Delta_R\lesssim t^2/\log(e/t)$. At a given small scale $s$ take
+$\alpha^2=s$ in the conical construction or $\epsilon=s$ here,
+according as $\tau\le b_2(s)$ or $\tau>b_2(s)$. The actual distances
+are comparable to $s$, so the logarithms are comparable as well.
+This proves Theorem~\ref{th:dist}.
+
+\subsection{Sharpness of the gradient estimate}
+
+The degeneracy in Proposition~\ref{prop:energy} can also be realized
+over a set of directions of fixed positive area. Take a maximal
+$4\alpha$-separated set of poles on $\sph$. By disjointness of
+the $2\alpha$ caps and covering by the $4\alpha$ caps, their number
+is comparable to $\alpha^{-d}$. Take the convex hull of $B_s$ and
+the points at distance $s\sec\alpha$ in these directions. No supporting
+normal makes angle at most $\alpha$ with two poles. A supporting plane meets the ball in at most one point. When
+it also contains a tip, its normal makes angle exactly $\alpha$ with
+that pole, so the exposed face is their joining segment. Formula \eqref{eq:cone} holds independently on
+each cap, with constant radius elsewhere. The spherical regions between the caps contain no additional joins. As before $\UU=0$.
+
+After mass adjustment $R\cos\alpha\le s\le R$. In each cap the
+regions $\theta\le\alpha/4$ and $3\alpha/4\le\theta\le\alpha$
+have comparable areas and their radii differ by at least $c\alpha^2$.
+Thus on at least one of them $|\rho-R|\ge c\alpha^2/2$.
+Integrating these bounds and $z=\tan^2(\alpha-\theta)$ gives
+\[
+ D_2\asymp\alpha^4,\qquad Z\asymp\alpha^2,\qquad
+ \Delta_R(K)\asymp\alpha^4+\tau\alpha^2 .
+\]
+The smoothing procedure applies for each finite collection of caps,
+with convergence of $Z$ as in Proposition~\ref{prop:energy}.
+Hence the lower bound by $Z^2+\tau Z$ has sharp order, including
+at $\tau=0$. We have not determined the best numerical constants
+in \eqref{eq:weighted} or \eqref{eq:joint}.
+
+\begin{thebibliography}{9}
+\bibitem{FLM}
+N. Fusco and D. A. La Manna,
+A remark on a conjecture on the symmetric Gaussian problem,
+\emph{Proc. Edinb. Math. Soc.} (2)
+\link{https://doi.org/10.1017/S0013091524000221}{\textbf{67} (2024), 643--661}.
+\arx{2306.04522v2}.
+
+\bibitem{Fug}
+B. Fuglede,
+Stability in the isoperimetric problem for convex or nearly spherical
+domains in $\R^n$,
+\emph{Trans. Amer. Math. Soc.}
+\link{https://doi.org/10.2307/2001401}{\textbf{314} (1989), 619--638}.
+
+\bibitem{HS}
+D. Hug and R. Schneider,
+H\"older continuity for support measures of convex bodies,
+\emph{Arch. Math. (Basel)}
+\link{https://doi.org/10.1007/s00013-014-0719-0}{\textbf{104} (2015), 83--92}.
+\arx{1501.06214}.
+
+\bibitem{Kwo}
+K.-K. Kwong,
+An extension of Hsiung--Minkowski formulas and some applications,
+\emph{J. Geom. Anal.}
+\link{https://doi.org/10.1007/s12220-014-9536-8}{\textbf{26} (2016), 1--23}.
+\arx{1307.3025v2}.
+
+\bibitem{KLP}
+K.-K. Kwong, H. Lee and J. Pyo,
+Weighted Hsiung--Minkowski formulas and rigidity of umbilical
+hypersurfaces,
+\emph{Math. Res. Lett.}
+\link{https://doi.org/10.4310/MRL.2018.v25.n2.a13}{\textbf{25} (2018), 597--616}.
+\arx{1608.08955v2}.
+
+\bibitem{KW}
+K.-K. Kwong and Y. Wei,
+Upper bounds for the Alexandrov--Fenchel deficit via integral formulas,
+\arx{2503.15884v1} (2025).
+
+\bibitem{Liv}
+G. V. Livshyts,
+On a conjectural symmetric version of Ehrhard's inequality,
+\emph{Trans. Amer. Math. Soc.}
+\link{https://doi.org/10.1090/tran/9177}{\textbf{377} (2024), 5027--5085}.
+\arx{2103.11433v3}.
+\bibitem{SS}
+R. Sannipoli and G. Stefani,
+On the monotonicity of weighted mean curvature integrals for nested
+convex bodies, \arx{2612.34554v1} (2026).
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,1071 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{25,50,79}
+\definecolor{teal}{RGB}{0,105,97}
+\definecolor{rust}{RGB}{157,60,25}
+\pdfinfo{/Title (Prescribed hot spots on a fixed tree) /Subject (Metric trees and prescribed extrema)}
+\newcommand{\link}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+ user {/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}%
+ {\color{teal}#2}\pdfendlink}
+\newcommand{\ax}[1]{\link{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{239mm}
+\setlength{\oddsidemargin}{-0.4mm}
+\setlength{\evensidemargin}{-0.4mm}
+\setlength{\topmargin}{-11mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{26pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\linespread{1.035}
+\makeatletter
+\def\ps@fixed{\def\@oddhead{\small\sffamily\color{ink}PRESCRIBED HOT SPOTS\hfill
+ \footnotesize METRIC TREES}\let\@evenhead\@oddhead
+ \def\@oddfoot{\small\sffamily\color{ink}\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{fixed}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{T_{\mathrm{red}}}
+\newcommand{\rk}{\operatorname{rank}_{\Q}}
+\newcommand{\sg}{\operatorname{sgn}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{teal}SPECTRAL GRAPH THEORY}\par
+\vspace{4pt}
+\noindent{\color{ink}\rule{\textwidth}{1pt}}\par
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{ink}Prescribed hot spots on a fixed tree\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\bigskip
+
+\noindent\textbf{Abstract.}
+We ask which specified leaves of a given tree can be the exact sets of
+maxima and minima of a first positive Kirchhoff eigenfunction. We fix
+the combinatorial tree and vary its edge lengths, requiring simplicity
+of the eigenvalue. The two leaf sets are realizable precisely when
+their spanning subtrees are disjoint. Joint rational independence of
+the lengths adds one condition. After suppressing degree-two vertices,
+no two prescribed leaves of the same sign may have a common neighbour.
+We determine the maximum rational rank even when this condition fails,
+and give the distinct criterion for pairwise independence.
+The proof recovers lengths from vertex heights and identifies every
+affine identity among the resulting phases. We also describe the
+geometry of the realization space, the possible multiplicities, and
+the difference between the extrema of one eigenfunction and the union
+over an eigenspace.
+
+\section{The inverse problem}\label{intro}
+
+Let $T$ be a finite combinatorial tree with $E\ge1$ edges.
+Assign positive lengths $\ell=(\ell_e)$ to its edges.
+The standard Laplacian is $-u''$ on each edge, with continuity and
+zero sum of derivatives directed out of each vertex into its incident
+edges. In particular, a leaf has a Neumann condition.
+Write $0=\mu_1<\mu_2\le\mu_3\le\cdots$ for the eigenvalues, with
+multiplicities, and $k=\sqrt{\mu_2}$ for the first positive frequency.
+All eigenfunctions in this paper are real. We use
+\[
+ P(u)=\{x:u(x)=\max u\},\qquad Q(u)=\{x:u(x)=\min u\},\qquad
+ \M=\bigcup_{0\ne u\in\ker(-\Delta-\mu_2)}P(u).
+\]
+Changing sign interchanges $P(u)$ and $Q(u)$, so $\M$ contains both.
+Fix disjoint nonempty leaf sets $P,Q$. A \emph{realization}
+is a metric with $\mu_2$ simple and $P(u)=P$, $Q(u)=Q$ for some
+first positive mode. Write $\X(P,Q)$ for this set of metrics.
+Different targets may use different lengths on the same labelled
+tree. One simple metric fixes the unordered pair.
+
+Suppress degree-two vertices to obtain $\tr$. For a noninterval tree
+write $b(x)$ for the neighbour of leaf $x$ in $\tr$. The original
+path from $x$ to $b(x)$ is its terminal chain. Write $[A]$ for the
+minimal subtree containing $A$ (a point for a singleton) and
+$b(A)=\{b(x):x\in A\}$ for a set of leaves.
+The rank of the lengths is the dimension of their rational span.
+
+\begin{theorem}[Prescribed leaves]\label{main}
+The set $\X(P,Q)$ is nonempty exactly when
+\begin{equation}\label{separate}
+ [P]\cap[Q]=\varnothing .
+\end{equation}
+Under this condition the maximum rank of the original lengths is
+\[
+ E-D(P,Q),\qquad D(P,Q)=|P|-|b(P)|+|Q|-|b(Q)|,
+\]
+where $D=0$ on an interval. Thus under \eqref{separate}, joint rational independence on a
+noninterval tree is possible exactly when $b$ is injective separately
+on $P$ and $Q$.
+\end{theorem}
+
+\newpage
+\noindent\textbf{Theorem~\ref{main} (continued).}
+\begin{enumerate}
+\item Pairwise rational independence (no rational length ratio between
+distinct original edges) is possible under \eqref{separate} precisely
+when for each sign and each neighbour, at most one prescribed leaf
+in the group has an unsubdivided terminal chain.
+\item Any reduced edge separating $P$ from $Q$ can contain the unique
+zero in its interior. One may even prescribe which original edge of
+the chain contains it. The rank and independence conclusions hold with
+this choice and any prescribed $k>0$. On a noninterval tree the
+maximum rank after adjoining $\pi$ is $E-D(P,Q)+1$ for each such $k$.
+\end{enumerate}
+For a path the only targets are the two endpoints in either order.
+The pairwise condition is always feasible. The total length is
+$\pi/k$, so at $k=1$ adjoining $\pi$ cannot increase rank.
+
+\begin{theorem}[Geometry of the ties]\label{geometry}
+Under \eqref{separate}, $\X(P,Q)$ is a contractible embedded real
+analytic submanifold of the positive length orthant, of codimension
+$|P|+|Q|-2$. At any fixed frequency it remains contractible and has
+the same codimension within the frequency level on the simple locus.
+Maximum rank holds on a dense $G_\delta$ of full relative measure in
+both cases. Whenever either independence condition is feasible it
+holds on such a set. In the corresponding independent subset the
+connected components are precisely the positive scaling rays, or
+single points at fixed frequency.
+\end{theorem}
+
+Here and below, measure on an analytic manifold means the measure
+class in local smooth coordinates. Section~\ref{vertex} treats an
+active zero prescribed at a vertex, including a degree-two vertex.
+Section~\ref{counts} gives the cut test for ordered counts, sharp
+edge minima and the classification at higher multiplicity.
+
+\subsection{Relation to other inverse problems}
+
+Kennedy and Rohleder proved that on a tree every global extremum of
+a first positive eigenfunction is a leaf
+\cite[Theorem 2.1]{krt}, \cite[Corollary 4.10]{kr}.
+For three hot spots, \cite[Fig.~8.1 and the following paragraph]{kr} already proposes a labelled tree and a variation of lengths preserving tied extrema. One still has to exclude rational hyperplanes containing the entire family. Theorem 4.13 and Remark 4.14 in \cite{kr} address placement
+at prescribed boundary vertices with simplicity. Their Conjecture 8.8
+asks for a graph with pairwise rationally independent lengths and
+a given \emph{total} number of hot spots. If degree-two vertices may
+be inserted, their Example 5.4 already gives a route to that statement.
+Subdivide every arm of their star once. The lengths of the first
+pieces may vary in an open box. Each rational ratio of two individual
+pieces cuts out a proper affine hyperplane, and the metric and spectrum
+are unchanged. The equal sums on different short arms remain rational
+relations.
+
+A DataCite abstract by He~\cite{he} states existence for every total
+on a tree with a simple first positive eigenvalue and jointly independent
+lengths. It describes a negative stem and equal positive peaks.
+The linked version has been removed. We could check the abstract
+and removal record only, so we draw no conclusion about the proof
+or the full extent of that work. Our question fixes the tree and
+both sets of labels, and asks for the exact rank obtainable on that
+constraint set. We make no priority claim for the total-count problem.
+
+There is a close discrete precedent. Lin and Shirazi~\cite{ls}
+characterize Fiedler vectors of edge-weighted trees and recover the
+weights branch by branch. Their Theorem 2.24 already expresses the
+multiplicity at a characteristic vertex as the number of critical
+branches minus one. Their Theorem 2.26 and Corollary 2.27 give
+simplicity and uniqueness results in the edge case. We use their
+preprint numbering throughout. Section~\ref{mass} gives the exact
+generalized discrete equation here. On every edge the conductance and
+the two contributions to the vertex masses must all come from a
+single phase. The arithmetic part of the problem concerns the phases
+themselves.
+
+\section{The cut at a zero}\label{cut}
+
+We use the usual variational principle for the energy $\int |u'|^2$
+on continuous, edgewise $H^1$ functions, with norm squared $\int |u|^2$.
+Compactness follows from interval compactness on finitely many edges.
+Integration by parts gives the stated vertex conditions. The kernel
+consists of constants. At a degree-two vertex the two one-sided
+derivatives agree in a consistent path coordinate, so suppressing
+that vertex adds lengths and preserves the spectrum and all extremal
+points.
+
+Call a zero \emph{active} if some incident derivative is nonzero.
+An interior point of an edge can be made a vertex for this definition.
+At $z$, cut the tree into branches, one per direction, each with
+Dirichlet condition at its copy of $z$. Write $\lambda_j$ for the
+lowest eigenvalue on branch $j$. Its ground state is simple and can
+be taken strictly positive off $z$. Indeed the absolute value of a
+minimizer is a minimizer. At an interior zero of a nonnegative solution
+the derivative vanishes. At a zero vertex all outgoing derivatives
+are nonnegative and sum to zero, so all vanish. Uniqueness for the
+edge equation then propagates vanishing throughout the connected
+branch away from $z$. Two independent ground states would have a
+nontrivial combination vanishing at an interior point, giving the
+same contradiction after taking its absolute value.
+
+\begin{lemma}[Critical branches]\label{critical}
+A first positive eigenfunction has exactly one active zero $z$.
+There $\min_j\lambda_j=\mu_2$, and the minimum is attained on
+$c\ge2$ branches, called critical. Every first positive eigenfunction
+vanishes at $z$. If $f_j$ is the positive ground state of critical
+branch $j$, extended by zero and normalized to maximum one, the
+whole eigenspace is
+\begin{equation}\label{balance}
+ \left\{\sum_{j=1}^c a_j f_j:\ \sum_{j=1}^c g_j a_j=0\right\},
+ \qquad g_j=\partial_j f_j(z)>0 .
+\end{equation}
+In particular its dimension is $c-1$. Conversely, a cut where at
+least two branch ground energies tie for the minimum has these
+properties.
+\end{lemma}
+\begin{proof}
+The eigenfunction has mean zero and changes sign. Along a path between
+opposite signs the first zero is reached on a nonzero edge, with
+nonzero derivative by initial value uniqueness. At least two incident
+derivatives are nonzero by balance.
+
+A nonzero restriction is a Dirichlet eigenfunction at $\mu_2$.
+If one branch had lower ground energy, take its ground state and
+the restriction on a \emph{different} branch with nonzero outgoing
+derivative. The latter has nonzero integral, since its integral times
+$\mu_2$ equals that derivative by integration of the equation.
+A combination of the two zero extensions with mean zero and nonzero
+first coefficient would have quotient below $\mu_2$, an impossibility.
+Thus each nonzero restriction is a ground state.
+
+Test any whole-tree eigenfunction at this eigenvalue against a
+zero-extended critical ground state. Integrating by parts on the
+ground state leaves the boundary term $-g_j u(z)$, hence $u(z)=0$.
+The only remaining condition is \eqref{balance}. Positivity off the
+root on every nonzero branch also gives uniqueness of the active zero.
+Conversely, a balanced combination is a whole-tree eigenfunction.
+Imposing $u(z)=0$ is one linear constraint in the form domain.
+Min--max therefore gives $\mu_2\ge\min_j\lambda_j$, proving equality.
+\end{proof}
+
+On a positive active branch the derivative at any point into a
+descendant subtree equals $\mu_2$ times the integral of the function
+over that subtree. It is positive whenever the subtree has positive
+length. Use the negative of the function on a negative branch.
+Thus absolute values increase strictly away from the cut.
+In the simple case there are exactly two active branches of opposite
+sign and the others vanish identically. For general simple modes
+on trees the bound of two nonvanishing directions at a zero vertex
+also follows from Harrell, Maltsev and Osman~\cite[Lemma 3.2]{hmo}.
+
+It follows that \eqref{separate} is necessary. Equivalently, some
+reduced edge separates the two sets, by uniqueness of paths.
+If two prescribed leaves of the same sign have neighbour $v$, then
+$v$ lies strictly inside their sign domain. Normalize the common
+absolute peak to one. Moving back from either leaf the value in
+absolute terms is $\cos(ks)$ at distance $s$. Positivity and
+monotonicity place both terminal phases in $(0,\pi/2)$. Their values
+at $v$ agree, so the chain totals coincide. These give
+$D(P,Q)$ independent forced equations before any other possible
+relations are considered, since the terminal chains are disjoint.
+In particular, an opposite-sign pair sharing a neighbour imposes
+no equality by this argument.
+
+\section{Inverting the vertex heights}\label{inverse}
+
+Work on the reduced tree in phase coordinates $d_e=k\ell_e$.
+A phase is a length at frequency one. Fix a separating edge,
+remove it and root each of the two sides at the corresponding
+endpoint. A side may consist of a single prescribed leaf. Every
+nonleaf has at least two children. On each side separately put
+$h_v=1$ at the prescribed leaves of that side. At every other
+vertex choose a height in $(0,1)$ subject to $h_v<h_w$ for every
+child $w$ of $v$. The domain of free heights is nonempty, open and
+convex. For instance choose strictly increasing values along a
+linear extension of the ancestor order and set the prescribed
+leaves to one.
+
+Starting at the leaves define
+\begin{equation}\label{amplitude}
+ G_v=\sum_{w\text{ child of }v}\sqrt{R_w^2-h_v^2},\qquad
+ R_v=\sqrt{h_v^2+G_v^2},\qquad
+ \theta_v=\arctan(G_v/h_v).
+\end{equation}
+A leaf has $G_v=\theta_v=0$. Assign the edge from $v$ to $w$ phase
+\begin{equation}\label{child}
+ d_{vw}=\arccos(h_v/R_w)-\theta_w .
+\end{equation}
+This is strictly between zero and $\pi/2$ because
+$\cos\theta_w=h_w/R_w>h_v/R_w>0$. At distance $s$ from $w$
+towards $v$ use $R_w\cos(s+\theta_w)$. At $w$ the derivative into
+this edge is $-G_w$. At $v$ the derivative towards $w$ is
+$\sqrt{R_w^2-h_v^2}$. This proves continuity, balance away from
+the roots, and strict outward increase.
+
+Let $a,b$ be the two roots, on the $P$ and $Q$ sides respectively.
+Multiply the two side functions by $1/R_a$ and $-1/R_b$, and put
+\begin{equation}\label{join}
+ d_*=\pi-\theta_a-\theta_b,\qquad
+ u(s)=\cos(s+\theta_a),\qquad 0\le s\le d_* ,
+\end{equation}
+measuring from $a$. The derivatives into this edge are
+$-\sin\theta_a$ at $a$ and $\sin\theta_b$ at $b$. They cancel
+the outgoing fluxes of the scaled sides. The only zero is at
+$s=\pi/2-\theta_a$. On cutting there the two restrictions, up to
+sign, are positive Dirichlet eigenfunctions, hence ground states by
+orthogonality. Lemma~\ref{critical} gives a simple first positive
+eigenvalue. The maximum and minimum sets are exactly $P,Q$.
+The two absolute peak values need not coincide.
+
+For example, take a three-arm star with two prescribed maxima and
+one minimum. Set both positive arm phases to $B\in(0,\pi/2)$.
+The third arm has phase $\pi-\arctan(2\tan B)$ by \eqref{join}.
+Its ratio to $B$ is strictly decreasing, so it can be chosen
+irrational. Splitting just one positive arm at a generic point then
+makes all four original lengths pairwise independent. The equality
+between the two positive chain totals still forces rank at most three.
+
+Conversely, given a realization with the active zero inside this
+edge, normalize each side by its own absolute maximum.
+Strict monotonicity and the conserved quantity $u^2+(u'/k)^2$
+recover \eqref{amplitude} and \eqref{child} uniquely. The zero is
+crossed once, and monotonicity on both halves gives \eqref{join}
+without any full turns. The phase vector and $k$ recover the lengths
+by division by $k$.
+
+\head{A branch with a Dirichlet endpoint}
+A version used below starts at a zero vertex $z$ and enters a branch
+at its first neighbour $a$. Normalize the positive ground state by
+its maximum. Use \eqref{amplitude}--\eqref{child} beyond $a$ and
+\begin{equation}\label{entry}
+ d_{za}=\pi/2-\theta_a,\qquad u(s)=R_a\sin s
+\end{equation}
+from $z$. The derivative at $z$ is $R_a$. If $a$ is a leaf this is
+a direct branch of phase $\pi/2$. All noncritical branches may be
+chosen short. For a branch of total phase $s$ with $f(z)=0$,
+Cauchy--Schwarz gives $\int |f|^2\le s^2\int |f'|^2$, so $s<1$
+ensures ground energy greater than one in phase coordinates.
+
+\section{All affine relations and the arithmetic classification}\label{arithmetic}
+
+Here an affine relation is an identity of functions on an open set
+of height parameters. An individual metric can have more relations.
+
+\begin{lemma}\label{affine}
+On a noninterval reduced tree with a separating edge fixed, the only
+real linear relations among the phase functions and the constant
+function $1$ are generated by differences of terminal phases for
+prescribed leaves of the same sign with the same neighbour.
+For a branch with entry \eqref{entry} and nonleaf $a$, the analogous
+assertion holds with its prescribed highest leaves.
+\end{lemma}
+\begin{proof}
+Analyticity extends a relation from any nonempty open subset to the
+connected height domain. We first check which child amplitudes can
+vary. The amplitude of a prescribed leaf is one, and that of a free
+leaf varies with its height. In any nonleaf subtree take a deepest
+nonleaf $y$ with $r\ge2$ children of heights $H_i$. Fix the $H_i$
+and vary $x=h_y$. With $t_i=\sqrt{H_i^2-x^2}$,
+\[
+ \frac{dR_y^2}{dx}=
+ 2x\left(1-\left(\sum_i t_i\right)\left(\sum_i t_i^{-1}\right)\right)<0
+\]
+because the product is at least $r^2$. Each ancestor amplitude
+is strictly increasing in the affected child amplitude when other
+inputs are fixed. Hence every child amplitude other than that of a
+prescribed leaf can vary in an interval. Different child subtrees use
+disjoint variables, so these variations are independent locally.
+
+Choose a nonleaf root $v$, which exists on at least one side.
+Let $C$ be the coefficient of the joining edge, or of the entry
+edge for a branch. Write $c_i$ for the coefficients at its children
+and $A_i$ for their amplitudes. The entire dependence on $x=h_v$ is
+\[
+ \sum_i c_i\arccos(x/A_i)
+ -C\arctan\left(\frac{\sum_i\sqrt{A_i^2-x^2}}{x}\right).
+\]
+Its derivative as $x\downarrow0$ gives
+\begin{equation}\label{root}
+ \sum_i c_i/A_i=C\big/\sum_i A_i .
+\end{equation}
+If $A_i$ can vary, differentiate with respect to it, holding the
+other amplitudes fixed. We obtain
+$c_i=C A_i^2/(A_i+B)^2$ with $B=\sum_{j\ne i}A_j>0$.
+Variation in $A_i$ forces $C=c_i=0$. Varying the remaining free
+amplitudes kills their coefficients too. The coefficients on children
+of fixed amplitude sum to zero.
+
+If every child is a prescribed leaf, \eqref{root} alone does not
+suffice. For $r$ children and $c=\sum_i c_i$ the full derivative is
+\[
+ \frac{-c+Cr/(r^2-(r^2-1)x^2)}{\sqrt{1-x^2}}.
+\]
+Since $r\ge2$, vanishing on an interval implies $C=c=0$.
+
+Remove the zero coefficients and the resulting differences of
+identical functions. Treat the other root and proceed downwards.
+At a nonroot vertex all ancestor terms have already disappeared.
+Only its child terms now depend on its height. Although the parent
+sets a positive lower bound on that height, the remaining expression
+extends analytically to $0<x<\min_i h_{w_i}$, with $w_i$ its children.
+Thus \eqref{root} applies with $C=0$. This proves the assertion at
+every vertex and leaves the constant coefficient zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Necessity of separation and the upper bound on rank were proved
+in Section~\ref{cut}. Section~\ref{inverse} gives sufficiency without
+arithmetic conditions. To restore subdivided edges use the first
+pieces of each chain as free positive phases and take the last
+as the positive remainder. Differentiating an affine identity in
+the free pieces shows that its coefficients must be constant on
+each chain. Lemma~\ref{affine} therefore applies to the chain sums.
+The forced space has an integer basis consisting of $D(P,Q)$
+differences of chain sums. If one wishes to put the active zero
+inside a particular original edge, choose the total of earlier pieces
+less than its distance from one endpoint and the total of later pieces
+less than its distance from the other. This is a nonempty open
+condition.
+
+For each integer vector outside the forced space its linear form
+on the phase vector is nonconstant, even after restriction to any
+open box of parameters. Its zero set, or any given level set, is
+closed, nowhere dense and null there. Indeed at a zero of a
+nontrivial analytic function choose a derivative of least order
+that is nonzero. One derivative of order one less vanishes with
+nonzero gradient. The countable family of such regular level sets
+covers the zeros. Excluding countably many exceptional sets leaves
+a dense $G_\delta$ of full measure. This proves the rank assertion.
+At fixed $k$ the additional equations involving $\pi$ have the form
+$m\cdot d=-nk\pi$ with integer $m,n$, so they cause no further loss
+on a noninterval tree.
+
+The forced coefficient vectors are constant on each involved
+terminal chain, and the chain coefficients sum to zero in every
+group. A nonzero such vector supported on just two original edges
+exists precisely for two unsubdivided chains in one group. This
+proves the pairwise assertion. On an interval the single reduced
+phase is $\pi$. The only affine identities are consequences of this
+fixed total, and no nonzero homogeneous relation is forced.
+Free subdivision gives the same avoidance argument, with the
+one-edge case immediate.
+\end{proof}
+
+\subsection{An explicit choice of parameters}\label{explicit}
+
+The preceding existence proof needs no transcendence theorem.
+For a concrete alternative at frequency one, work in a small open
+box of the height and subdivision parameters. Use $\tan d$ as
+coordinate for each free piece of phase $d$ when subdividing,
+choosing a local inverse branch away from its poles. The last piece
+is determined by subtraction. For $N>0$ free variables set
+\[
+ \alpha_j=2^{j/(N+1)},\qquad t_j=\exp(-\alpha_j),\quad 1\le j\le N .
+\]
+Eisenstein's criterion gives rational linear independence of the
+$\alpha_j$, and Lindemann--Weierstrass \cite{lw} gives algebraic
+independence of the $t_j$ over the algebraic numbers. Indeed different
+monomials have distinct algebraic exponents. Rational affine changes
+of nonzero slope put these coordinates in the desired box and preserve
+algebraic independence.
+
+Every unit phase $e^{id_e}$ is an algebraic function of the coordinates.
+This follows from $e^{i\theta_v}=(h_v+iG_v)/R_v$, the positive
+square root in the arccosine formula, and multiplication or division
+for the joining edge and remainders. For the free pieces the sign of
+the cosine is fixed locally. If $m\cdot d$ is nonconstant, then
+$\prod_e(e^{id_e})^{2m_e}-1$ is a nonzero algebraic function for integer
+$m$. A polynomial equation for it over the rational function field
+with algebraic coefficients, cleared of denominators, can be taken
+with a nonzero polynomial constant term. The analytic identity holds
+on the box. A zero at the selected parameters would force that
+constant term to vanish at an algebraically independent point.
+Thus even $m\cdot d\in\pi\mathbb Z$ is excluded. Constant combinations
+are checked separately by Lemma~\ref{affine} or the interval formula.
+If $N=0$, only the constant check remains.
+
+\section{Vertex masses and the discrete equation}\label{mass}
+
+We give a precise link to the weighted Fiedler problem and a coordinate
+tool for the geometry. At the first positive frequency of a reduced
+noninterval tree every phase lies in $(0,\pi)$. For a zero inside an
+edge this follows from \eqref{child} and \eqref{join}, since at least
+one side has a nonleaf root. At an active vertex zero the critical
+branches have phases at most $\pi/2$ by \eqref{entry}. Every edge
+of a noncritical branch has phase strictly less than $\pi/2$.
+Indeed take a test function zero before the edge, a quarter sine
+from zero to one along it, and constant one beyond. Its quotient
+bounds the ground energy from above by $\pi^2/(4\ell_e^2)$.
+That energy is greater than $k^2$. These bounds also apply after
+subdivision. A single interval of phase $\pi$ has already been
+handled separately.
+
+\begin{proposition}\label{inertia}
+Fix a trial frequency $k>0$ such that all $d_e=k\ell_e$ belong to
+$(0,\pi)$. Put $r_e=\tan(d_e/2)$,
+$w_e=(r_e+r_e^{-1})/2$, and let $M$ be diagonal with
+$M_{vv}=\sum_{e\sim v} r_e$. Write $L_w$ for the positive weighted
+graph Laplacian. The number of metric eigenvalues strictly below
+$k^2$, including zero, equals the number of generalized eigenvalues
+of $L_w U=\lambda M U$ strictly below one. Multiplicities at the
+thresholds also agree. In particular $k^2=\mu_2$ exactly when the
+second generalized eigenvalue is one.
+\end{proposition}
+\begin{proof}
+Given endpoint values $U$, interpolate on each edge by the unique
+solution of $-u''=k^2u$. The matrix $K$ sending $U$ to the sums of
+outgoing derivatives divided by $k$ has edge blocks
+\begin{equation}\label{block}
+ \begin{pmatrix}-\cot d&\csc d\\ \csc d&-\cot d\end{pmatrix}.
+\end{equation}
+Since $\csc d=(r+r^{-1})/2$ and $\csc d-\cot d=r$, one has
+$K=M-L_w$. Every form-domain function is the sum of this interpolant
+and a function vanishing at all vertices. The two terms are orthogonal
+for the shifted form $\int(|u'|^2-k^2|u|^2)$ by integration by parts.
+On the second summand the form is positive definite by the interval
+Dirichlet inequality. On the first it is $-k U^{\mathsf T}KU$.
+Its negative index and nullity give exactly the asserted counts by
+min--max, since $M$ is positive definite.
+\end{proof}
+
+Thus the discrete formulation really is a vertex-mass problem.
+Each positive $r_e$ contributes the same mass to both endpoints
+and fixes $w_e$. Varying conductances in the ordinary weighted
+Laplacian as in \cite[Theorem 2.2, Algorithm 2.13 and Theorem 2.24]{ls}
+does not independently prescribe these masses, the lengths or their
+rational rank. The argument also explains why one cannot identify
+the discrete and metric problems just by matching signs at vertices.
+
+For later use, the derivative with respect to $k$ of \eqref{block}
+at fixed lengths is
+\begin{equation}\label{derivative}
+ \ell_e\csc^2 d
+ \begin{pmatrix}1&-\cos d\\-\cos d&1\end{pmatrix},
+\end{equation}
+which is positive definite. A one-dimensional kernel therefore
+gives a simple determinant zero, by diagonalizing at that point.
+The implicit function theorem gives an analytic frequency and an
+analytic kernel vector normalized at any nonzero vertex.
+The eigenvalue index is locally preserved by continuity. To see
+continuity, map every edge linearly to a unit interval. The energy
+and squared norm then have weights $\ell_e^{-1}$ and $\ell_e$ on a
+fixed domain, so nearby Rayleigh quotients are uniformly comparable
+with comparison factors tending to one. The same argument applies
+to a Dirichlet branch after deleting the root row and column.
+
+\section{A prescribed active vertex and prescribed support}\label{vertex}
+
+We now allow arbitrary multiplicity. Fix an original vertex $z$ of
+degree at least two. In reducing the tree keep $z$ even if its degree
+is two. A direction from $z$ is \emph{direct} if it leads to a leaf
+with no intervening branch vertex. Choose a set $C$ of $c\ge2$
+directions to be exactly the critical branches. On each $j\in C$
+prescribe a nonempty set $A_j$ of leaves to be the entire set of
+maxima of its positive Dirichlet ground state. Put
+\[
+ N=\sum_{j\in C}|A_j|,\qquad r=\#\{j\in C:j\text{ direct}\}.
+\]
+On each nondirect critical branch group the leaves of $A_j$ by
+their reduced neighbour. Place the $r$ direct critical leaves in
+one additional group if $r>0$. All groups refer to entire terminal
+chains, with the direct ones starting at $z$. Let
+\begin{equation}\label{vertexloss}
+ D_z=\sum_{\text{groups }I}(|I|-1)
+    =(r-1)_++\sum_{j\in C\text{ nondirect}}(|A_j|-|b(A_j)|).
+\end{equation}
+
+\begin{theorem}[Vertex data]\label{vdata}
+All the specified data are realizable at every frequency $k>0$.
+The multiplicity is $c-1$ and $\M=\bigcup_{j\in C}A_j$.
+The maximum length rank is $E-D_z$. Joint independence is possible
+exactly for $D_z=0$. Pairwise independence is possible exactly when
+every group contains at most one unsubdivided chain. The realized
+lengths without arithmetic constraints form a contractible real
+analytic submanifold of codimension $N-1$ in the positive orthant.
+Maximum rank and each feasible independence condition hold on dense
+$G_\delta$ sets of full relative measure, including at fixed frequency.
+At $k=1$ and maximum rank, adjoining $\pi$ cannot increase rank when
+$r>0$. When $r=0$ it increases rank by one generically.
+\end{theorem}
+\begin{proof}
+Use \eqref{entry} in each critical direction with all leaves of $A_j$
+at height one and strict inequalities elsewhere. Choose the remaining
+branches with ground energies strictly above the common value.
+Lemma~\ref{critical} gives the eigenspace. Each critical branch may
+be made the only positive branch by taking one other coefficient
+negative to balance it in \eqref{balance}. Conversely every maximum
+occurs on a positive branch and is one of its highest leaves. This
+proves the union formula.
+
+In any linear identity on the phases, the noncritical lengths have
+zero coefficients since they vary freely in an open set. The height
+variables on different critical branches are independent. By
+Lemma~\ref{affine}, on each nondirect branch the only constant
+combinations are zero combinations generated by within-group
+differences. Each direct branch has total phase $\pi/2$. Thus the
+remaining homogeneous relations are precisely differences of direct
+chain sums. Subdivision and countable avoidance work as in
+Theorem~\ref{main}. At fixed $k$ the direct totals are $\pi/(2k)$,
+which explains the exception at $k=1$. In fact if $r>0$ the same
+exception holds precisely at rational $k$ for the generic increase
+in rank upon adjoining $\pi$.
+
+For the manifold assertion first suppress other degree-two vertices.
+On a critical branch of $e_j$ edges take its own ground frequency
+$k_j$ and normalize by a reference leaf in $A_j$. Allow all other
+heights to vary locally, retaining strict increase along edges.
+There are $e_j-1$ free heights. Equations
+\eqref{amplitude}--\eqref{entry} and the Dirichlet version of
+\eqref{derivative} give mutually inverse analytic coordinates.
+This includes a direct branch with just the frequency coordinate.
+Equality of all $k_j$ gives $c-1$ independent equations. Ties within
+the $A_j$ give $N-c$ further independent equations. The other
+inequalities are open. Fixing the common frequency omits one further
+scale coordinate.
+
+Globally the height domains are convex. At frequency one a
+noncritical branch with total phase $s$ and normalized edge
+proportions $\omega$ satisfies
+\[
+ 0<s<\sqrt{\lambda_D(\omega)},
+\]
+where $\lambda_D(\omega)$ is the Dirichlet ground energy at total
+length one. This is an open simplex of proportions times an open
+interval after continuous rescaling. Thus the whole parameter space
+is contractible, with or without the common frequency factor.
+Restoring subdivisions adds open simplex factors. The analytic
+coordinates identify the null sets used above with relative null
+sets on the manifold.
+\end{proof}
+
+\begin{corollary}[One mode on a fixed metric]\label{support}
+With the data of Theorem~\ref{vdata}, choose two disjoint nonempty
+subsets $C_+,C_-$ of $C$. They may be prescribed as the exact positive
+and negative directions of a single eigenfunction. Its possible
+ordered pairs of extremal sets are precisely
+\[
+ \left(\bigcup_{j\in I_+}A_j,\ \bigcup_{j\in I_-}A_j\right),
+ \qquad \varnothing\ne I_+\subseteq C_+,\quad
+ \varnothing\ne I_-\subseteq C_- .
+\]
+Directions outside $C_+\cup C_-$ are identically zero. This
+assertion uses one fixed metric realizing the branch data.
+\end{corollary}
+\begin{proof}
+In \eqref{balance} take positive coefficients one on $I_+$ and
+$1/2$ on $C_+\setminus I_+$. Choose negative coefficients with
+absolute values one on $I_-$ and $1/2$ on $C_-\setminus I_-$.
+Scale all negative coefficients by the same positive factor to
+balance the flux, and set all unused coefficients to zero.
+Conversely the branches with largest positive and largest absolute
+negative coefficients give exactly the stated sets.
+\end{proof}
+
+\head{What happens at a prescribed subdivision point}
+For an interval cut at a degree-two vertex both directions are
+direct. The two chain totals must be equal, and the maximum rank
+drops to $E-1$. For a cut in the interior of a specified original
+edge there is no such equality among original lengths.
+At a branching vertex with just two critical direct branches, a
+simple first positive mode can have two extremal leaves sharing a
+neighbour, yet joint independence fails on this entire vertex stratum.
+Moving the active zero into a separating edge removes that particular
+obstruction. If even one critical direction is direct, its total phase is $\pi/2$, so at frequency one the original lengths together with $\pi$ are rationally dependent.
+
+\section{Geometry across a zero vertex}\label{glue}
+
+We prove Theorem~\ref{geometry}. The interval case follows immediately
+by taking the total length and the positive proportions of the pieces.
+Work first on a reduced noninterval tree and fix reference leaves
+$x_+\in P$ and $x_-\in Q$.
+
+\subsection{Zero inside an edge}
+
+On each side normalize the absolute heights by the value at its
+reference leaf in absolute terms. To obtain ambient coordinates allow
+the other prescribed leaves to vary near one. The remaining leaves
+stay strictly below one, and all child inequalities remain strict.
+The inverse formulas in Section~\ref{inverse} still apply.
+There are $|V(\tr)|-2$ free heights plus $k$, exactly the number of
+reduced edges. The normalized heights depend analytically on the
+lengths by Section~\ref{mass}. Conversely the height formulas and
+division by $k$ are analytic. Thus the conditions for the prescribed
+ties simply set $|P|+|Q|-2$ distinct coordinates equal to one.
+For a specified separating edge the whole such open piece of
+$\X(P,Q)$ is contractible by convexity of the height inequalities.
+
+\subsection{Two-sided coordinates at a vertex}
+
+Suppose the active zero is a branching vertex $z$. Exactly two
+directions are critical. Denote their neighbours by $a,b$, towards
+$P,Q$ respectively. All other directions have Dirichlet ground energy
+strictly above $k^2$ and vanish identically on the eigenfunction.
+We give coordinates in a neighbourhood in the \emph{full} length
+space, including both ways in which the zero may leave $z$.
+
+Use phases, so the working frequency is one. Retain all phases on
+the noncritical branches. On each, the first Dirichlet frequency
+is larger than one. At that frequency every edge phase is at most
+$\pi/2$ by positivity and monotonicity of the ground state, so at
+frequency one each is strictly less than $\pi/2$. Give $z$ value one there and solve the
+equation with the remaining vertex conditions. This solution is
+unique and analytic in the phases, since the Dirichlet matrix is
+invertible. It is positive. Indeed its negative part vanishes at the
+root and, if nonzero, testing with that part gives Dirichlet quotient
+one, which is impossible. An interior zero of the nonnegative solution
+would propagate to the root. Write $Y$ for the sum of its derivatives
+into these branches at $z$. For value $t$ at $z$ the contribution
+is $tY$.
+
+Use the free height coordinates separately on the descendants of
+$a$ and $b$, including those vertices, with the two reference heights
+one. Use actual reference values $1,-\rho$ respectively. Compute
+$R_a,\theta_a,R_b,\theta_b$ by \eqref{amplitude}. Set
+\begin{align}
+ J&=\sqrt{R_a^2-t^2}+tY,\qquad
+ \rho=\frac{\sqrt{J^2+t^2}}{R_b},\label{seam1}\\
+ d_{za}&=\arccos(t/R_a)-\theta_a,\qquad
+ d_{zb}=\arccos(-t/(\rho R_b))-\theta_b.\label{seam2}
+\end{align}
+At $t=0$, $J=R_a>0$ and $\rho=R_a/R_b$. For nearby parameters both
+phases remain positive and $J>0$. The outgoing derivatives at $z$
+in the two distinguished directions are $\sqrt{R_a^2-t^2}$ and
+$-\sqrt{\rho^2R_b^2-t^2}=-J$. Equations \eqref{seam1} and
+\eqref{seam2} therefore give continuity and zero total flux.
+The constructed mode remains simple and first positive by spectral
+continuity and the gap to its neighbours. For $t>0$ its active zero
+is inside $zb$ and for $t<0$ it is inside $za$. The other branches
+are small in amplitude near the given parameters and cannot compete
+with the reference leaves.
+
+For the converse normalize a nearby mode at $x_+$, read off $t$
+and the negative reference magnitude, and divide the heights beyond
+$a,b$ by their respective reference magnitudes. The derivatives at
+$z$ in the two distinguished directions keep their strict signs.
+The formulas for the edge solutions and the balance equation then
+recover \eqref{seam1}--\eqref{seam2} uniquely. The inverse is analytic
+by \eqref{derivative}. If the two directions have $e_a,e_b$ edges
+including their entries, the coordinates count is
+\[
+ (e_a-1)+(e_b-1)+e_0+2,
+\]
+where $e_0$ counts the remaining phases and the last two coordinates
+are $t,k$. Thus again the tie constraints are $|P|+|Q|-2$ separate
+height equations. The vertex stratum has just one additional equation
+$t=0$. This is consistent with Theorem~\ref{vdata} for $c=2$.
+
+\subsection{Contractibility and the effect of arithmetic}
+
+The unique path joining the two disjoint subtrees $[P],[Q]$ meets
+them only at its endpoints. Precisely its edges separate the sets.
+Only its internal vertices can be active zero vertices, since each
+entire sign set lies in one direction there. Each such vertex occurs
+by Theorem~\ref{vdata}, choosing the two directions towards the targets.
+Consequently the open edge pieces and these vertex strata exhaust
+$\X(P,Q)$.
+
+Each vertex stratum is contractible by Theorem~\ref{vdata} and closed
+relative to $\X(P,Q)$. Indeed any other active location has a
+neighbourhood in the preceding coordinates missing that stratum.
+Choose disjoint open neighbourhoods of the finitely many vertex
+strata in this metrizable space. Within each take a thinner collar of the form
+$|t|<\varepsilon(y)$ in \eqref{seam1}--\eqref{seam2}, where $y$ denotes
+the remaining coordinates on the stratum. To justify a single collar
+along the entire stratum, the two reference leaves are fixed, and the
+inverse just described reads the same coordinates on every overlap.
+The union of valid coordinate neighbourhoods inside the chosen open
+set is open around $t=0$. One may take a continuous positive width
+smaller than the distance in parameter space to its complement,
+capped at one. The resulting collar is a product with an open interval.
+Its two halves are its intersections with the two adjacent open edge
+pieces.
+
+The edge pieces and collars give a finite open cover. Each nonempty
+intersection is contractible and its nerve is a subdivided path.
+The nerve lemma \cite[Corollary 4G.3]{hatcher} applies since a
+subspace of Euclidean space is metrizable and paracompact.
+This proves contractibility. The construction works unchanged with
+$k$ fixed. Restoring all degree-two vertices amounts to multiplying
+by open simplices of subdivision proportions. A zero crossing a
+degree-two vertex requires no separate chart in this product.
+
+The vertex strata have positive codimension. On every open edge
+piece the exceptional arithmetic sets are null by
+Section~\ref{arithmetic}. The forced equations are the same for all
+these pieces, so the complement of all other integral hyperplanes
+has full relative measure and is a dense $G_\delta$ on the whole
+manifold. For pairwise independence take only the two-coordinate
+hyperplanes. On any connected set of pairwise independent metrics,
+every length ratio is a continuous function avoiding the rationals,
+hence constant. Conversely a positive scaling ray preserves both
+the eigenfunction profile and all homogeneous independence conditions.
+Since scaling divides $k$ by the scale factor, its fixed-frequency
+intersection is one point. This proves Theorem~\ref{geometry}.
+If joint independence with $\pi$ is required, even the scaling rays
+break into singleton connected components, by applying the same
+argument to $\ell_e/\pi$.
+
+\section{Counts, multiplicity and extremal tree shapes}\label{counts}
+
+\subsection{A cut test for ordered counts}
+For a reduced edge $e$ choose an orientation of its two sides, and
+write $L_+,L_-$ for the sets of original leaves on those sides.
+In the joint case put $a_\pm=|b(L_\pm)|$, with the convention that
+the single leaf cut off by a pendant edge contributes one.
+For an interval both capacities are one.
+
+\begin{corollary}\label{capacities}
+For a simple first positive eigenvalue and jointly independent
+original lengths the possible pairs $(|P|,|Q|)$ are precisely
+\[
+ \bigcup_{\text{oriented reduced edges }e}
+ \{1,\ldots,a_+\}\times\{1,\ldots,a_-\}.
+\]
+Without arithmetic constraints replace the capacities by $|L_\pm|$.
+For pairwise independence sum over neighbours on each side, counting
+each subdivided terminal chain and one additional unit if there is
+an unsubdivided chain in the group.
+\end{corollary}
+\begin{proof}
+For a separating edge, on either side take any permitted number of
+representatives from the available groups as in Theorem~\ref{main}.
+Necessity follows from the same theorem. The neighbour of a leaf
+cut off alone can still count on the other side if it has other
+leaves there.
+\end{proof}
+
+In particular, a star with at least three arms and no subdivisions
+admits only $(1,1)$ in either arithmetic version. For joint
+independence, subdivision never changes the set of attainable pairs.
+
+\subsection{Exact edge costs under joint independence}
+
+Let $H$ be the tree induced by the branch vertices of $\tr$ for a
+noninterval tree. Give $v\in H$ weight $w(v)=1$ if it is adjacent
+to a reduced leaf, and zero otherwise. Put $W=\sum_{v\in H}w(v)$.
+An endpoint of $H$ has at least two incident terminal chains, as does
+the unique vertex when $H$ is a singleton. Cut off one such leaf.
+The other side still has capacity $W$. Thus the attainable totals
+for a simple first positive eigenvalue are exactly $2,\ldots,W+1$.
+A total of $W+1$ requires a singleton on one side, since an internal
+cut has capacities summing only to $W$.
+
+For $p,q\ge2$, choose a root of $H$ and let $s_e$ be the total
+weight below an edge. The test is
+\[
+ p\le s_e\le W-q\qquad\text{or}\qquad q\le s_e\le W-p
+\]
+for some edge. There is no such edge for a star. A traversal computes
+all $s_e$ in linear time. Prefix sums of the indicators of attained
+weights then answer each pair query in constant time.
+
+\begin{theorem}\label{edgecost}
+Among trees with a simple first positive eigenvalue and jointly
+independent edge lengths, the fewest original edges realizing
+$(p,q)$ is
+\[
+ \begin{cases}
+ 1 & p=q=1,\\
+ 2\max(p,q)+1 & \min(p,q)=1<\max(p,q),\\
+ 2(p+q)+1 & p,q\ge2.
+ \end{cases}
+\]
+For the last two cases every minimizing tree has a path of branch
+vertices, each completed to degree three with leaves, and no
+subdivisions. The minimum for a specified total $n\ge3$ is $2n-1$.
+\end{theorem}
+\begin{proof}
+If there are $B$ branch vertices then the number of leaves is
+$2+\sum_{v\in H}(\deg_{\tr}v-2)\ge B+2$. Hence
+$E\ge2B+1\ge2W+1$. The capacity test requires $W\ge\max(p,q)$
+when one side is a singleton, and $W\ge p+q$ when both counts
+exceed one. Equality throughout forces every branch vertex to have
+degree three and to carry a leaf. Thus $H$ has maximum degree two.
+Conversely take a path on the required number $W$ of branch vertices
+and add leaves up to degree three. Cut off one end leaf in the first
+case, or cut the path after its $p$th vertex in the second case.
+Theorem~\ref{main} applies, even at frequency one with independence
+after adjoining $\pi$. A single edge settles $(1,1)$.
+\end{proof}
+
+\head{Equal degree sequences need not have equal capacities}
+In Figure~\ref{fig:cuts}, take adjacent centers and attach two paths
+to each. On the left the path lengths are $(2,1)$ at each center.
+On the right they are $(2,2)$ and $(1,1)$. In both cases $W=6$.
+Away from the central edge the smaller side has weight at most two.
+Thus the right tree admits $(4,2)$ and $(6,1)$ but excludes $(3,3)$,
+whereas the left tree admits $(3,3)$.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(414,132)
+\color{ink}
+\put(0,130){\makebox(414,0){\hrulefill}}
+\put(0,1){\makebox(414,0){\hrulefill}}
+\put(76,73){\line(1,0){48}}
+\put(100,67){\color{rust}\line(0,1){12}}
+\put(76,73){\circle{6}}
+\put(76,73){\line(-1,-1){38}}
+\put(38,35){\color{teal}\circle*{7}}
+\put(76,73){\line(-1,1){38}}
+\put(57,92){\color{teal}\circle*{7}}
+\put(38,111){\color{teal}\circle*{7}}
+\put(124,73){\circle{6}}
+\put(124,73){\line(1,-1){38}}
+\put(162,35){\color{teal}\circle*{7}}
+\put(124,73){\line(1,1){38}}
+\put(143,92){\color{teal}\circle*{7}}
+\put(162,111){\color{teal}\circle*{7}}
+\put(100,14){\makebox(0,0){\small Central cut $3+3$}}
+\put(290,73){\line(1,0){48}}
+\put(314,67){\color{rust}\line(0,1){12}}
+\put(290,73){\circle{6}}
+\put(290,73){\line(-1,-1){38}}
+\put(271,54){\color{teal}\circle*{7}}
+\put(252,35){\color{teal}\circle*{7}}
+\put(290,73){\line(-1,1){38}}
+\put(271,92){\color{teal}\circle*{7}}
+\put(252,111){\color{teal}\circle*{7}}
+\put(338,73){\circle{6}}
+\put(338,73){\line(1,-1){38}}
+\put(376,35){\color{teal}\circle*{7}}
+\put(338,73){\line(1,1){38}}
+\put(376,111){\color{teal}\circle*{7}}
+\put(314,14){\makebox(0,0){\small Central cut $4+2$}}
+\end{picture}
+\caption{Two trees $H$ on eight branch vertices. Filled vertices
+have weight one. Complete every vertex to degree three by adding
+leaves. The original reduced trees then have ten leaves and seventeen
+edges each. Only the left tree admits the pair $(3,3)$.}
+\label{fig:cuts}
+\end{figure}
+
+\subsection{Higher multiplicities}
+
+For $v\in H$ write $d_*(v)=\deg_H(v)+w(v)$.
+
+\begin{theorem}\label{mult}
+With jointly independent lengths on a fixed noninterval tree,
+the possible multiplicities of $\mu_2$ are precisely the integers
+from one to
+\[
+ \max\{1,\max_{v\in H}(d_*(v)-1)\}.
+\]
+Among all trees with jointly rationally independent edge lengths, multiplicity $m\ge2$ requires at least $3m+1$ edges,
+and this bound is attained.
+\end{theorem}
+\begin{proof}
+Multiplicity greater than one requires a branch vertex with
+$m+1$ critical directions by Lemma~\ref{critical}. At most one
+can be direct by \eqref{vertexloss}. The other directions are
+among the $\deg_H(v)$ internal neighbours. Conversely choose
+$m+1$ such directions with at most one direct one. Prescribe
+one peak per direction. Theorem~\ref{vdata} gives joint independence.
+Simplicity is always possible by Theorem~\ref{main} with two
+individual leaves.
+
+Each nondirect direction uses at least three edges, one entry
+and at least two edges below its first branch vertex. With one
+direct critical direction the cost is at least $1+3m$, and
+without one it is at least $3(m+1)$. Attach one leaf and $m$
+forks to a vertex, each fork consisting of its own vertex and
+two new leaves. Make all directions critical. This realizes the
+lower bound.
+\end{proof}
+
+For completeness, fix $m\ge2$, a branch vertex and $c=m+1$
+critical directions, with at most one direct. Give a direct
+direction capacity $b_j=1$. For any other direction let $b_j$
+be the sum of the weights $w$ in its component of $H$ after
+removing the central vertex. This is positive since the component
+contains an endpoint of $H$. As the jointly independent metric varies with the indicated critical directions fixed,
+the possible values of $|\M|$ are all integers in
+$[c,\sum_j b_j]$. Indeed each $|A_j|$ can independently range
+from one to $b_j$ by Theorem~\ref{vdata}.
+
+For a single chosen mode the possible ordered counts are instead
+those for which there are disjoint nonempty direction sets $I_+,I_-$
+with
+\[
+ p\le\sum_{j\in I_+}b_j,\qquad q\le\sum_{j\in I_-}b_j .
+\]
+Necessity follows from Corollary~\ref{support}. For sufficiency
+discard directions from either set while its cardinality exceeds
+the requested count. The remaining capacity is still sufficient
+because each direction contributes at least one. Distribute the
+requested counts into positive integers within capacities. Prescribe
+one highest leaf on each unused critical branch. Theorem~\ref{vdata}
+and Corollary~\ref{support} give the result. Take the union over
+all allowed centers and critical directions when these are unspecified.
+
+\head{Other arithmetic assumptions}
+The same rule gives the other two versions. With no
+restriction allow all direct directions and count every leaf in a
+nondirect direction. Under pairwise independence at most one selected
+direct direction may be an unsubdivided chain. Within each nondirect
+direction use the pairwise capacities of Corollary~\ref{capacities}.
+In either version a direct direction has capacity one. Thus the
+maximum multiplicity formula uses the number of admissible direct
+directions in place of $w(v)$, namely their full number in the
+unrestricted case, or the number of subdivided direct chains plus
+the indicator of any unsubdivided one in the pairwise case.
+For an interval all multiplicities reduce to one and both extremal
+sets are singletons.
+
+\head{Scope}
+These are existence and classification statements for a fixed
+combinatorial tree. They do not assign several different simple
+extremal pairs to one metric, nor do they address generic uniqueness
+on graphs with cycles. For the latter problem and arithmetic examples
+on trees chosen to realize prescribed counts, see the companion
+paper \cite{Graph}. The proofs here do not require numerical certificates.
+
+\head{Disclosure}
+Generative AI was used in the research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Graph}
+\emph{Generic uniqueness and prescribed ties of hot spots on compact metric graphs}.
+Companion manuscript.
+
+\bibitem{hmo}
+E. M. Harrell II, A. Maltsev and M. Osman,
+\emph{Maximisers for the ratio of the first two non-trivial eigenvalues of
+the Neumann Laplacian on metric trees},
+\ax{2612.07681v1} (2026), Lemma 3.2, p.~8.
+
+\bibitem{hatcher}
+A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+\link{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Online edition},
+Corollary 4G.3.
+
+\bibitem{he}
+Z. He, \emph{Global extremal sets of quantum graph eigenspaces}.
+\link{https://api.datacite.org/dois/10.5281/zenodo.24871191}{DataCite abstract},
+issued 5 December 2026.
+\link{https://zenodo.org/records/24871192}{Zenodo version record},
+removed 18 December 2026. Metadata accessed 28 December 2026.
+
+\bibitem{krt}
+J. Kennedy and J. Rohleder, \emph{On the hot spots of quantum trees},
+\ax{1808.02274v1} (2018), Theorem 2.1.
+
+\bibitem{kr}
+J. B. Kennedy and J. Rohleder, \emph{On the hot spots of quantum graphs},
+Commun. Pure Appl. Anal. \textbf{20} (2021), 3029--3063.
+\link{https://doi.org/10.3934/cpaa.2021095}{doi:10.3934/cpaa.2021095}.
+Numbering refers to \ax{2003.14335v4}, pp.~13, 18 and 25.
+
+\bibitem{ls}
+J. C.-H. Lin and M. N. Shirazi,
+\emph{Inverse Fiedler vector problem of a graph},
+Linear Algebra Appl. \textbf{748} (2026), 80--103.
+\link{https://doi.org/10.1016/j.laa.2026.06.011}{doi:10.1016/j.laa.2026.06.011}.
+Numbering refers to \ax{2410.09736v1}, pp.~6, 10 and 16--18.
+
+\bibitem{lw}
+Encyclopedia of Mathematics,
+\link{https://encyclopediaofmath.org/wiki/Lindemann_theorem}{\emph{Lindemann theorem}},
+statement of the Lindemann--Weierstrass theorem.
+\end{thebibliography}
+\end{document}

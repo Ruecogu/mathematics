@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,66,90}
+\pdfinfo{/Title (The expected volume of a random tetrahedron in a solid half-ball)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(#1)>>}\textcolor{ink}{#2}\pdfendlink}
+\setlength{\textwidth}{155mm}
+\setlength{\textheight}{236mm}
+\setlength{\oddsidemargin}{2.1mm}
+\setlength{\evensidemargin}{2.1mm}
+\setlength{\topmargin}{-8mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{16pt}
+\setlength{\footskip}{26pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{5pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\makeatletter
+\def\ps@running{\def\@oddhead{\small\color{ink}\textsc{Random tetrahedra in a solid half-ball}\hfil\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{running}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\arcI}{\mathcal I}
+\newcommand{\resI}{\mathcal H}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The expected volume of a random\\[4pt]
+tetrahedron in a solid half-ball\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+Reichenwallner and Reitzner asked for the exact mean volume of the convex hull of four independent uniform points in a three-dimensional half-ball. We evaluate the plane-section integral given by Ferudun. A change of variables places the three angles in the integrand on a common circular arc with five moving or fixed poles. Differentiation in the remaining parameter reduces the answer to iterated integrals at fourth roots of unity. An exact finite calculation gives a rational linear combination of \(1,\pi,\pi^{-1},\pi^{-1}\log 2\) and \(\pi^{-1}\log^2 2\). We give the reduction rules and integer certificates for the period identities.
+\end{abstract}
+
+\section{The mean volume}
+Let \(H=\{x\in\mathbb R^3:\lVert x\rVert\le1,\ x_3\ge0\}\) and \(V=\vol_3(H)=2\pi/3\).
+Let \(X_0,X_1,X_2,X_3\) be independent with common density
+\(\mathbf 1_H/V\) with respect to three-dimensional Lebesgue measure. Write
+\[
+ F=\E\,\vol_3\bigl(\operatorname{conv}\{X_0,X_1,X_2,X_3\}\bigr).
+\]
+All logarithms are natural.
+
+\begin{theorem}\label{main}
+With \(L=\log 2\), the ordinary Euclidean volume satisfies
+\begin{equation}\label{answer}
+\boxed{\displaystyle
+ F=\frac{9469773}{16032016}-\frac{678\pi}{5005}
+ +\frac1\pi\left(\frac{810L^2}{1001}
+ -\frac{18772821L}{16032016}-\frac{15509415}{2052098048}\right).}
+\end{equation}
+In particular,
+\[
+ F=0.02809560369592569376358994133762\ldots,\qquad
+ \frac1{2067}<F-\frac{9\pi}{1024}<\frac1{2066}.
+\]
+\end{theorem}
+
+A half-ball of radius \(r>0\) gives \(r^3F\). More generally, an invertible affine map with linear part \(B\) multiplies the mean by \(|\det B|\). For five independent points in \(H\), the probability of failure of convex position is \(5F/V\). Indeed, conditional on four points, the fifth belongs to their convex hull with probability equal to the volume fraction. Almost surely the points are in general position, so at most one of the five can be interior to the hull of the other four.
+
+\subsection{The question and its context}
+Rademacher \cite[pp.~2--3 and 10]{Rad} studied monotonicity of the expected volume of a random simplex under inclusion. His construction led to a comparison between \(F\) and the mean with one vertex fixed at the centre of the flat face. Reichenwallner and Reitzner \cite[p.~3, after Theorem~3]{RR} explicitly left the exact value of \(F\) to be found and reported an approximation of \(0.028105\). Kunis, Reichenwallner and Reitzner \cite[Theorem~1]{KRR} established three-dimensional nonmonotonicity using a tetrahedral container.
+
+For the fixed vertex at the origin, the remaining vectors may be reflected through the origin independently without affecting the absolute determinant. Their directions can thus be taken uniform on the whole sphere. The three independent radii have mean \(3/4\), the mean sine of the first two directions' angle is \(\pi/4\), and the last absolute normal component has mean \(1/2\). Dividing the product by six gives \(9\pi/1024\). With four free vertices a single reflection can change the absolute affine determinant. For example, take the first three points at height \(1/4\) with horizontal coordinates \((0,0),(1/2,0),(0,1/2)\). Reflecting the fourth point \((0,0,1/2)\) through the origin changes the absolute affine determinant from \(1/16\) to \(3/16\).
+
+Ferudun's preprint \cite[Sections~2--5]{Fer} gives the full double integral for \(F\), including the distance function. It proves a gap greater than \(1/6000\) by interval estimates, applies this to the half-ball and cone construction, and reports numerical quadrature of approximately \(0.0280956\). We evaluate that integral without using the interval estimates. We make no priority claim for the closed form.
+
+\subsection{Outline of the calculation}
+The crucial feature of the section formulas is easiest to see at the actual radius of the section. All algebraic denominators involving the angles then disappear. One integration reduces to Laurent polynomials and logarithmic differentials on a quarter circle. The endpoints and the differences of the five poles supply all the letters for the second integration. Only words of length at most four occur in the final calculation.
+
+We use standard ideas from integration of hyperlogarithms \cite{Pan} and relations at roots of unity \cite{Zhao,Oct}. We give the details for this path, including its degenerating endpoints. There are two finite algebraic steps in the proof, the coefficient identity \eqref{compact} and the period identities \eqref{periods}. The accompanying files verify both over rational or Gaussian rational numbers. Section~\ref{computations} specifies how to reproduce them.
+
+\section{The plane-section integral}\label{geometry}
+We derive the formulas to fix the normalization and to make explicit the equivalence to \cite[eqs.~(1)--(8)]{Fer}. Choose the unit normal \(u\) to the plane of \(X_1,X_2,X_3\) with \(u_3=\mu>0\). Use the signed offset \(eh\), where \(e=\pm1\) and \(0\le h\le1\). Exceptional choices of the plane have probability zero. On each section use coordinates \((\xi,\eta)\) centred at \(ehu\), with \(\xi\) pointing along the projection of the vertical axis. Let \(A_e,M_e,S_e,T_e\) be the integrals of \(1,\xi,\xi^2,\eta^2\) over the section. Put
+\[
+ W_e=T_e(A_e S_e-M_e^2),\qquad J_e=\int_H |u\cdot x-eh|\,\dd x .
+\]
+
+\begin{lemma}\label{plane}
+The mean volume is
+\begin{equation}\label{integral}
+ F=\frac{81}{8\pi^3}\int_0^1\int_0^1
+ (W_+J_++W_-J_-)\,\dd h\,\dd\mu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\Delta\) for the determinant of the three rows \((1,\xi_i,\eta_i)\).
+At a given normal choose orthonormal tangent coordinates \(\theta_1,\theta_2\) on the unit sphere. Take the two derivatives of the normal at the base point to coincide with the section axes. Another orthonormal frame leaves the absolute determinant unchanged. Differentiating \(u\cdot X_i=d\), with \(d\) the signed offset, gives
+\(u\cdot\dd X_i=\dd d-\xi_i\dd\theta_1-\eta_i\dd\theta_2\).
+The other six coordinates give an identity block in the tangential directions. The absolute Jacobian relative to spherical area and \(\dd d\) is therefore \(|\Delta|\). The choice of upward normal counts each plane once.
+
+The tetrahedron contributes another \(|\Delta|\) times the distance divided by six. Expanding both determinants and relabelling the three points in one permutation gives
+\[
+ \int\Delta^2=3!\det\begin{pmatrix}
+ A_e&M_e&0\\ M_e&S_e&0\\0&0&T_e
+ \end{pmatrix}=6W_e ,
+\]
+where integration is over three copies of the section. Reflection in the \(\xi\)-axis gives the zero entries. Azimuthal integration and the four densities give \(2\pi/V^4=81/(8\pi^3)\).
+\end{proof}
+
+\subsection{Complete disks}
+Use the abbreviations
+\[
+ s=\sqrt{1-\mu^2},\qquad X=1-h^2,\qquad P=P(h)=\tfrac12+h^2-h^4/6.
+\]
+Reflection of the half-ball through the origin gives
+\(J_++J_-=\pi\int_{-1}^1|v-h|(1-v^2)\,\dd v=\pi P\).
+For \(h\ge s\) the positive cap lies in \(H\), and \(W_-=0\),
+\(W_+=\pi^3 X^5/16\). Since \(\int_H u\cdot x\,\dd x=\mu\pi/4\),
+\[
+ J_+=hV-\mu\pi/4+2\pi\int_h^1(v-h)(1-v^2)\,\dd v
+     =\pi(P-2h/3-\mu/4).
+\]
+For fixed \(h\) the normal parameter runs from \(\sqrt X\) to 1. The contribution to \eqref{integral} is
+\begin{align*}
+ F_{\rm disk}
+ &=\frac{81\pi}{128}\int_0^1 X^5\big[(1-\sqrt X)(P-2h/3)-h^2/8\big]\,\dd h\\
+ &=\frac{81\pi}{128}\left(\frac{55229}{270270}-\frac{8415\pi}{131072}\right).
+\end{align*}
+For the half-integral powers use \(\int_0^1 h^j X^{11/2}\,\dd h=
+\frac12\mathrm B((j+1)/2,13/2)\).
+
+\subsection{Cut disks}
+For \(0<\mu<1,\ 0<h<s\), let
+\[
+ k=\sqrt{s^2-h^2},\qquad c=\arcsin(h/s),\qquad
+ a=\arctan(\mu h/k),\qquad b=\arctan(\mu/k).
+\]
+All three angles lie in \((0,\pi/2)\). Set \(t=\sin c\), \(B_e=\pi/2+e a\) and \(u_e=e\mu t\cos c\).
+\begin{lemma}\label{cut}
+On the cut region we have
+\begin{equation}\label{section}
+\begin{aligned}
+ A_e&=XB_e+u_e,& M_e&=\tfrac23\cos^3c,\\
+ S_e&=\tfrac14\big[X^2B_e-u_e(X-2\mu^2t^2)\big],\\
+ T_e&=\tfrac1{12}\big[3X^2B_e+u_e(5X-2\mu^2t^2)\big],\\
+ J_e&=P B_e-e\left(\frac{\mu c}{2}+\frac{4hb}{3}
+                         -\frac{h^3\mu k}{6s^2}\right).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The disk has radius \(\sqrt X\) and is cut at \(\xi=-e\mu t\), retaining larger \(\xi\). Its half-chord there is \(\cos c\). Substitute \(\xi=\sqrt X\cos v\). The four moment integrands, in order, on \(0\le v\le B_e\) are
+\[
+ 2X\sin^2v,\quad 2X^{3/2}\cos v\sin^2v,\quad
+ 2X^2\cos^2v\sin^2v,\quad \tfrac23 X^2\sin^4 v .
+\]
+Integration gives the first four formulas. In particular the first moment has the same sign for the two choices of \(e\).
+
+For the last formula, at fixed \(\mu\) the projected section density gives \(J_+''=2A_+\). We have
+\(a'=\mu/(Xk),\ b'=\mu h/(Xk),\ c'=1/k\).
+The proposed positive branch has derivative
+\(P'B_+-4b/3+2h^2\mu k/(3s^2)\) and second derivative \(2A_+\).
+At \(h\uparrow s\) all three angles tend to \(\pi/2\), and the value and first derivative agree with the complete-cap formula. These data determine the solution. Use \(J_-=\pi P-J_+\) to finish.
+\end{proof}
+
+For a direct comparison with \cite[eqs.~(5)--(8)]{Fer}, its normalized cut parameter is \(q=\mu h/(s\sqrt X)\). Then
+\(\arcsin q=a,\ \arcsin(\mu/\sqrt X)=b\). Its cap volume and first moment read
+\[
+ C_*=(\pi+2b-2hB_+-hA_+)/3,\qquad
+ M_*=\frac{XA_+}4+\frac{\mu}{4s^2}\big[s^2(\pi/2-c)-hk\big].
+\]
+Inserting these into \(hV-\mu\pi/4+2(M_*-hC_*)\) gives precisely \(J_+\) in \eqref{section}. Scaling its normalized section weight by \(X^5\) gives \(W_e\). The remaining task is to evaluate
+\[
+ K=\int_0^1\!\int_0^s\sum_{e=\pm1}W_eJ_e\,\dd h\,\dd\mu,\qquad
+ F=F_{\rm disk}+\frac{81}{8\pi^3}K .
+\]
+
+\section{The arc integral}\label{arc}
+Put
+\[
+ \mu=\frac{1-y^2}{1+y^2},\qquad s=\frac{2y}{1+y^2},\qquad
+ z=-\ii e^{\ii c},\qquad p=\frac{\ii\pi}{2},\qquad
+ \Theta=(A,B,C)=(2\ii a,2\ii b,\ii c).
+\]
+Unsubscripted \(A,B,C\) here denote scaled angles. Reverse the \(y\)-limits to use the measure \(4y\,\dd y/(1+y^2)^2\) on \([0,1]\). For fixed \(y\), \(z\) traverses the unit quarter circle \(\gamma\) from \(-\ii\) to 1 in the fourth quadrant. Then
+\[
+ t=(z+z^{-1})/2,\qquad D_z=(z-z^{-1})/2,\qquad
+ \cos c=\ii D_z,\qquad \dd h=sD_z\,\dd z/z .
+\]
+In particular \(h^3\mu k/s^2=s^2\mu t^3\cos c\). No square root in \eqref{section} remains after this substitution.
+
+\subsection{Laurent reduction}
+The prefactor of \(\dd z/z\) is a Laurent polynomial in \(z\) with polynomial dependence on \(\Theta\). The maximal absolute Laurent degree is bounded by \(10+4+1=15\), from \(W_e,J_e,\dd h\). The denominator in \(y\), including the normal measure, divides \((1+y^2)^{10+4+1+2}\). For a convenient expansion over \(\Q\), use
+\[
+ W_eJ_e=(\ii T_e)\big[(\ii A_e)(\ii S_e)+M_e^2\big](\ii J_e),
+ \qquad M_e^2=-4D_z^6/9 .
+\]
+Writing \(B'_e=p+eA/2,\ u'_e=e\mu tD_z\), one has
+\[
+ \ii A_e=XB'_e-u'_e,\qquad
+ \ii J_e=PB'_e-e\big(\mu C/2+2stB/3+s^2\mu t^3D_z/6\big).
+\]
+These conventions fix the signs in the polynomial computation.
+
+Define \(\alpha=(0,y,-y,1/y,-1/y)\), indexed from 0, and
+\(\omega_j=\dd\log(z-\alpha_j)\), using the total differential. Factorization gives
+\[
+ e^{2\ii a}=\frac{y^2-z^2}{1-y^2z^2},\qquad
+ e^{2\ii b}=\frac{(z-y)(z+1/y)}{(z+y)(z-1/y)},\qquad e^{\ii c}=\ii z .
+\]
+Consequently
+\[
+ \dd\Theta_i=\sum_{j=0}^4 H_{ij}\omega_j+v_i,\qquad
+ H=\begin{pmatrix}
+ 0&1&1&-1&-1\\
+ 0&1&-1&-1&1\\
+ 1&0&0&0&0
+ \end{pmatrix},\qquad
+ v=\left(-2\frac{\dd y}{y},0,0\right).
+\]
+The factor \(y^{-2}\) in the first fraction after factoring the denominator accounts for \(v_1\). Only logarithmic derivatives were taken. The angles themselves retain the continuous real branches specified in Section~\ref{geometry}.
+
+For \(M=\Theta^m,\ m\in\mathbb Z_{\ge0}^3\), define
+\[
+ \arcI_n(M)=\int_\gamma z^n M\,\frac{\dd z}{z},\qquad
+ \resI_j(M)=\int_\gamma M\,\frac{\dd z}{z-\alpha_j}.
+\]
+We have \(\arcI_0=\resI_0\). For \(n\ne0\), integrate by parts to get
+\[
+ n\arcI_n(M)=[z^n M]_{-\ii}^1-\int_\gamma z^n\,\dd_z M.
+\]
+When the letter \(\alpha\) is nonzero, use the finite identity
+\[
+ z^n\frac{\dd z}{z-\alpha}=\alpha^n\frac{\dd z}{z-\alpha}
+ +\begin{cases}
+ \displaystyle\sum_{k=1}^n\alpha^{n-k} z^k\,\dd z/z,&n>0,\\[3pt]
+ \displaystyle-\sum_{k=n+1}^{0}\alpha^{n-k} z^k\,\dd z/z,&n<0 .
+ \end{cases}
+\]
+For the zero letter retain the resulting \(\arcI_n\) directly. Every new \(\arcI\) has lower angle degree. The endpoint values at \(1,-\ii\) are respectively
+\((2p,2p,p)\) and \((0,2p-4\ii\arctan y,0)\).
+
+\subsection{Differentiation in the parameter}
+Write \(M_i=\partial M/\partial\Theta_i\). The next identity turns integrals on the arc into iterated integrals on a real interval.
+
+\begin{lemma}\label{moving}
+For \(0<y<1\) one has
+\begin{equation}\label{derivative}
+\begin{aligned}
+ \dd_y\resI_j(M)={}&[M\,\dd_y\log(z-\alpha_j)]_{-\ii}^1+
+      \sum_i v_i\resI_j(M_i)\\
+ &+\sum_i\sum_{l\ne j}H_{il}\,\dd_y\log(\alpha_j-\alpha_l)
+       \big(\resI_j(M_i)-\resI_l(M_i)\big).
+\end{aligned}
+\end{equation}
+The initial values at \(y=0\), defined by limits, are
+\[
+ \resI_j(\Theta^m)(0)=
+ \begin{cases}
+ 2^{m_1+m_2}p^{1+|m|}/(1+m_1+m_3),&j=0,1,2,\\
+ 0,&j=3,4 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+On a compact subinterval of \(0<y<1\) all poles stay away from the arc. For \(g_j=(z-\alpha_j)^{-1}\) one has \(\partial_y g_j=-\alpha'_j\partial_z g_j\).
+Integrate the latter derivative by parts. The two angle contributions to the product of kernels have coefficient
+\((\alpha'_j-\alpha'_l)g_j g_l\). It vanishes when \(j=l\) and otherwise equals
+\((\partial_y\log(\alpha_j-\alpha_l))(g_j-g_l)\).
+The boundary term and the \(v_i\) terms give the first line of \eqref{derivative}.
+
+As \(y\downarrow0\), \(a\to c\) uniformly because the derivative of \(\arctan(\mu\tan c)\) in \(\mu\) is bounded by \(1/(2\mu)\). Also \(0\le\pi/2-b\le s/\mu\). The first three kernels converge uniformly to \(1/z\) and the remaining two to zero. Use \(\dd C=\dd z/z\) on the arc and integrate \((2C)^{m_1}(2p)^{m_2}C^{m_3}\) from \(0\) to \(p\).
+\end{proof}
+
+For letters in \(\A=\{0,1,-1,\ii,-\ii\}\) define
+\[
+ G_{\emptyset}(y)=1,\qquad G_{aw}(y)=\int_0^y\frac{G_w(x)}{x-a}\,\dd x .
+\]
+We only need words ending in a nonzero letter here. For a pure string of \(k\) zeros the conventional primitive is \(\log^k(y)/k!\). Products of convergent words expand as sums over order-preserving interleavings, with repetitions counted. This follows by partitioning the product of the ordered integration regions.
+
+Every difference in \eqref{derivative} factors using powers of \(y\) and \(1\pm y^2\), up to constants. The two fixed endpoints add factors \(1\pm y,1\pm\ii y\). The lower endpoint angle \(B\) equals \(2p-2G_{\ii}(y)+2G_{-\ii}(y)\). Thus the entire recursion consists of expanding products, prepending a letter for each logarithmic differential, and adding the initial value. At each stage a possible constant times \(\dd y/y\) must cancel before integration, since the initial value is finite and all nonempty words from the preceding stage vanish at zero. Indeed words ending in a nonzero letter are analytic and \(O(y)\) by induction, so their products with \(\dd y/y\) are locally integrable. The computation checks the cancellation separately for each power of \(p\). The recursion decreases the angle degree on the right of \eqref{derivative}.
+
+\section{The last integration}\label{outer}
+Write \([w]=G_w(1)\) for words beginning with a letter different from 1 and ending with a letter different from 0. Extend this notation by linearity in each letter. In the following alphabet a product of letters denotes concatenation, and a dot denotes multiplication of values.
+\[
+ \begin{gathered}
+ X=[0],\quad Y=[-1]-[1],\quad D=[\ii]+[-\ii],\\
+ U=D-X,\qquad V_*=[-1]+[1]-X,\qquad Z=\ii([\ii]-[-\ii]).
+ \end{gathered}
+\]
+Single letters \(X,[1]\) in this display are formal. Here \(X\) has replaced the section variable \(1-h^2\), which will no longer be used. In the programs \(V_*\) is written \code{V}.
+
+\begin{proposition}\label{reduction}
+Put \(a_0=16/231,\ b_0=77/3072,\ c_0=487673/1025024\).
+The integral over the cut region is
+\begin{equation}\label{compact}
+\begin{aligned}
+ K={}&p^4\left(-\frac{253973}{4612608}-\frac{8415}{65536} Z\right)\\
+ &+p^2\left(\frac{4208788}{9018009} Z+c_0 XY-b_0 XD+a_0 DY\right)\\
+ &-\frac{5169805}{1731457728}XY+\frac{4171738}{9018009}XUY\\
+ &-a_0(UV_*XY+UXUY)+(c_0+a_0)XV_*UY+b_0(XUUY-XXXY).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the finite computation, including the prescription for singular terms. The expansion from Section~\ref{arc}, with the Jacobian included, is a sum of terms
+\[
+ c\,p^l\frac{y^a}{(1+y^2)^{17}}G_w(y)\,\dd y,\qquad c\in\Q(\ii).
+\]
+The following are intermediate checks from exact collection. Before substitution of the upper endpoint angles there are 1372 terms, with the real and imaginary coefficient slots counted separately. The 200 upper endpoint terms collapse to 91 after replacing \(\Theta^m\) there by \(2^{m_1+m_2}p^{|m|}\). At the lower endpoint first set \(A=C=0\), then collect like powers of \(B\), which cancel. The remaining five kernel counts are \(76,274,274,274,274\), giving 1263 terms in all. Lower endpoint data still enter \eqref{derivative}. After that recursion there are 2155 nonzero triples \((l,w,a)\), 119 pairs \((l,w)\) and 109 words, with \(-9\le a\le41\) and \(l+|w|\le4\).
+
+\paragraph{Rational reduction.}
+For each coefficient take the principal parts at \(0,\ii,-\ii\) and the polynomial part at infinity. For example, the coefficient of \((y-u)^{b-17}\) at \(u=\pm\ii\), \(0\le b<17\), is
+\[
+ u^{a-17-b}\sum_{j=0}^b
+ 2^{-17-j}\binom{a}{b-j}\binom{-17}{j}.
+\]
+Here the binomial coefficients have integral, possibly negative, upper arguments. The procedure is checked separately for all 51 exponents by multiplying by \(y^9(1+y^2)^{17}\) and comparing at 51 positive integers. The two polynomial degrees are at most 50.
+
+A simple pole prepends its letter. For a term \((y-u)^{-k}\) with \(k\ne1\) use \(R=(y-u)^{1-k}/(1-k)\). If the word is nonempty, apply
+\[
+ \int (y-u)^{-k}G_{av}(y)\,\dd y
+ =[R G_{av}]-\int\frac{R}{y-a}G_v(y)\,\dd y.
+\]
+For the empty word only the boundary term remains. Decompose the new rational coefficient by the same rule. Its word is shorter. Processing words in decreasing length therefore terminates. New poles at \(1,-1\) are simple, since a simple pole is integrated by letter insertion and never passed on as a rational primitive.
+
+\paragraph{Endpoints.}
+First apply the calculation on a common interval \([\epsilon,1-\delta]\). Take the constant terms of the endpoint expansions separately, by linearity. This gives the integral of the original sum because that sum is integrable at each end by \eqref{integral} and the bounded geometry of the sections. No relation between the two cutoffs is imposed.
+
+At zero all nonempty input words are analytic and vanish there. For a factor \(y^{-d}\) in a primitive one needs the coefficient of \(y^d\) in its word. If \(g_n(w)=[y^n]G_w(y)\), then for \(n>0\)
+\[
+ g_n(0v)=g_n(v)/n,\quad
+ g_n(av)=\frac{(n-1)g_{n-1}(av)-g_{n-1}(v)}{na}\quad(a\ne0).
+\]
+The isolated primitive \(\log y\) has zero constant term. The lower endpoint contribution from negative powers times nonempty words, before subtracting the lower limit, is \(p^2/2160\). Omitting it changes the final mean by \(-3/(2560\pi)\).
+
+At 1 the only unbounded terms are logarithmic. Induction in the defining integral gives a polynomial in \(\log(1-y)\) plus
+\(O((1-y)(1+|\log(1-y)|)^{|w|})\).
+Indeed a leading 1 integrates a polynomial in the logarithm against its differential, while every other leading kernel is bounded there. Rational primitives are regular at 1. To remove \(k\ge1\) leading ones, shuffle \(G_1\) with the word obtained by deleting a single leading 1. The product has zero constant term. The original word occurs \(k\) times and all other terms have fewer leading ones.
+
+\paragraph{Coefficient comparison.}
+The calculation leaves 71 nonzero pairs of a power of \(p\) and a convergent word, counting the empty word. The full list is \code{coeff.txt}. In \code{verify.py} we expand the right side of \eqref{compact} by multilinearity and compare all coefficients with this list and with the directly integrated expression. The differences vanish over \(\Q(\ii)\) before imposing any relations among the word values.
+\end{proof}
+
+\section{Period identities and evaluation}\label{relations}
+Put \(Q=\pi^2/4,\ T=\pi^4/48,\ R=QL^2/2\). Here \(T\) is a scalar and \(R\) is unrelated to the rational primitive in the preceding proof. Direct integration gives
+\(Z=-2\int_0^1(1+x^2)^{-1}\dd x=-\pi/2\). The kernel of \(Y\) is \(2/(1-x^2)\). Expanding it and integrating term by term gives
+\[
+ XY=2\sum_{n\ge0}(2n+1)^{-2}=Q,\qquad
+ XXXY=2\sum_{n\ge0}(2n+1)^{-4}=T .
+\]
+For example, the two sums follow by applying Parseval's identity to \(x\) and \(x^2\) on \([-\pi,\pi]\), with nonconstant Fourier coefficients \(2(-1)^{n+1}/n\) for the sine series of \(x\) and \(4(-1)^n/n^2\) for the cosine series of \(x^2\), and then removing the even terms.
+
+\begin{lemma}\label{values}
+The six combinations needed in \eqref{compact} satisfy
+\begin{equation}\label{periods}
+ \begin{aligned}
+ 2DY&=Q,&6XD&=Q,\\
+ XUY&=-QL,&XV_*UY&=T+R,\\
+ 2(UV_*XY+UXUY)&=3T-2R,&2XUUY&=T+2R.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We describe the integer calculation so that only membership in a specified rational row space has to be checked. For each length \(n\) form columns indexed by words in \(\A\) whose first letter is different from 1 and last letter is nonzero. Take real parts throughout and identify conjugate words. The desired combinations are real because the kernels \(X,Y,D,U,V_*\) are real. Use three families of relations, as in the theory of values at roots of unity \cite{Zhao,Oct}.
+
+\paragraph{Reversal.}
+Substitute \(x=(1-t)/(1+t)\) in an iterated integral. Reverse the word and multiply by \((-1)^n\). Each letter \(a\ne-1\) is replaced by
+\([(1-a)/(1+a)]-[-1]\), and the letter \(-1\) by \(-[-1]\), by the logarithmic derivative of \(x-a\). Subtract the expansion from the original word.
+
+\paragraph{Distribution.}
+For words with real letters substitute \(x=t^2\). The letters \(0,1,-1\) become \(2[0],[1]+[-1],[\ii]+[-\ii]\), respectively. Again take the difference. In both changes of variable every resulting word is convergent.
+
+\paragraph{Two products.}
+Given two convergent words of positive lengths summing to \(n\), expand their product by shuffling. Subtract the product obtained from the nested series. Explicitly the word \(0^{k_1-1}a_1\cdots 0^{k_d-1}a_d\) with \(a_j\ne0\) has value
+\[
+ (-1)^d\sum_{n_1>\cdots>n_d\ge1}
+ \prod_{j=1}^d\frac{(a_{j-1}/a_j)^{n_j}}{n_j^{k_j}},\qquad a_0=1 .
+\]
+To see this, expand each nonzero kernel at \(0\) and first take upper limit \(y<1\), which inserts \(y^{n_1}\). If \(k_1=1\), then \(a_0/a_1\ne1\). The inner sum through \(N-1\) is \(O((1+\log N)^{d-1})\), with successive difference \(O((1+\log N)^{d-1}/N)\). After division by \(N\) the differences are absolutely summable, so bounded geometric partial sums imply convergence. This justifies the Abel limit in the displayed series.
+
+For a common finite cutoff interleave the two lists of pairs \((k_j,a_{j-1}/a_j)\), preserving their orders. For equal indices merge the pairs by adding their first entries and multiplying their second entries. Each merger introduces a minus sign on returning to words because the depth decreases by one. At the first position a merger produces exponent at least two, and otherwise the original leading pair of one series is retained. Thus every resulting series converges, and passing to the limit proves the asserted relation.
+
+\paragraph{Finite verification.}
+Use \([-1]=L,\ [-1,-1]=L^2/2\) and shuffle the products \(Q\cdot L\) and \(Q\cdot[-1,-1]\). The latter gives one copy of \(R\). The table records the full enumeration with repeated and zero rows retained. In the last family both orders are retained for equal lengths, and otherwise the shorter word comes first.
+\[
+\begin{array}{c|rrr|rr}
+ n&\text{reversal}&\text{distribution}&\text{two products}
+   &\text{columns}&\text{rank}\\ \hline
+ 2&16&4&9&10&8\\
+ 3&80&12&48&46&42\\
+ 4&400&36&496&218&209
+\end{array}
+\]
+Each of the six left sides of \eqref{periods} minus its right side belongs to the corresponding row space. To check this directly, \code{witness.txt} gives an integer multiplier \(d>0\) and row coefficients \(b_j\) for each difference vector \(v\). In each case
+\(\sum_j b_j r_j=dv\) entry by entry, with \(r_j\) the rows above. The numbers of nonzero coefficients in the six certificates, in reading order, are \(4,2,31,206,206,206\). Match the last two identities by name, as their order in \code{witness.txt} is reversed. The file \code{witness.py} performs these additions with integers. No completeness assertion for the relations is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{values} the last line of \eqref{compact} equals
+\[
+ \left(c_0-\frac{a_0+b_0}2\right)T+(2a_0+b_0+c_0)R
+ =\frac{376567}{878592}T+\frac{640}{1001}R.
+\]
+Substitution in the remaining lines and use of \(p=\ii\pi/2\) give
+\[
+ K=\frac{8415\pi^5}{2097152}-\frac{359\pi^4}{13728}
+ +\frac{1052197\pi^3}{18036018}
+ +\pi^2\left(\frac{80L^2}{1001}-\frac{2085869L}{18036018}
+             -\frac{5169805}{6925830912}\right).
+\]
+In \(F_{\rm disk}+81K/(8\pi^3)\) the terms of degree two in \(\pi\) cancel. The remaining terms give \eqref{answer}.
+
+For explicit bounds use \(\pi=16\arctan(1/5)-4\arctan(1/239)\), by the tangent addition formula, and \(L=2\sum_{j\ge0}3^{-2j-1}/(2j+1)\). Take respectively 52 and 16 terms in the alternating arctangent series, bounding errors by the next term, and 82 terms for \(L\), with tail bounded by \(9/8\) times the next term. In \eqref{answer} the parentheses are negative. For their lower bound square the lower endpoint for \(L\) and use the upper endpoint in the negative linear term, then divide by the lower endpoint for \(\pi\). Reverse these choices for the upper bound. The resulting rational bounds, implemented in \code{compare.py}, give
+\[
+ 2809560369592569376358994133762170
+ <10^{35}F<
+ 2809560369592569376358994133762171.
+\]
+They also give \(1/2067<F-9\pi/1024<1/2066\), as claimed.
+\end{proof}
+
+\section{Reproducing the computation}\label{computations}
+The analytic arguments specify the finite transformations. We record how the programs implement them. All the algebra needed for the proof is exact. The numerical test is separate.
+
+\paragraph{Main calculation.}
+Run \code{python -B run\_all.py} from the directory of the supplement, with assertions enabled. The file \code{reduce\_ball.py} constructs the polynomial in Section~\ref{arc}. Its routines \code{primitive}, \code{words} and \code{reduce\_y} implement Laurent reduction, Lemma~\ref{moving} and the last integration. The table \code{coeff.txt} has four fields per line, namely the power of \(p\), the word, and the real and imaginary parts of its coefficient. It uses \code{0,1,m,i,j} for \(0,1,-1,\ii,-\ii\), and a dash for the empty word.
+
+The program \code{verify.py} recomputes the table and checks \eqref{compact}. The module \code{relations.py} solves for the six values by eliminating word columns with auxiliary symbols for \(Q,QL\) or \(T,R\) in their respective weights. The program substitutes the solved coordinates into \(K\), checks the printed relations and verifies \eqref{answer} as a symbolic identity. The shorter certificate check \code{python -B witness.py} needs only the Python standard library. The certificates use the row order of \code{relations.py}, specified also in the supplement.
+
+\paragraph{A second rational primitive.}
+The file \code{control.py} checks the geometry, then takes the same 2155 terms as input and repeats the second integration by a different rational calculation. Write
+\[
+ B_0=y^8(1+y^2)^{16},\qquad D_0=y(1-y^4)B_0 .
+\]
+For each current coefficient solve
+\[
+ f=\left(\frac{N}{B_0}\right)'
+ +\frac{a}{y}+\frac{b}{y-1}+\frac{c}{y+1}
+ +\frac{d+ey}{1+y^2}
+\]
+with \(\deg N\le48\) and \([y^8]N=0\) to fix the additive constant.
+After multiplication by \(D_0\) this is a system of 53 coefficients through degree 52. Its inverse is verified by exact multiplication. Transferring a primitive to the tail of a word with first letter \(u\) uses the polynomial \(y(1-y^4)/(y-u)\), so the degree bound is preserved. This computation independently checks the lower endpoint correction and all 71 coefficients conditional on the common input.
+
+\paragraph{Additional checks.}
+The file \code{rank\_test.py} checks, in particular, that replacing \(2R\) by \(R\) in the last identity of \eqref{periods} increases the row rank from 209 to 210. The analytic check in Appendix~\ref{beta} also excludes that replacement. The numerical program \code{check.py} evaluates the word table by splitting paths at \(1/2\) and reversing the second part. The separate Wolfram Language implementation \code{hemisphere.wl} starts from the geometric formulas, checks both primitives by differentiation, and computes the periods by projecting onto the nullspaces of the relation matrices. It uses the same mathematical reduction. None of these computations requires a remote service.
+
+\appendix
+\section{Four short checks on the periods}\label{beta}
+First \(XD=\int_0^1\log(1+x^2)\,\dd x/x=\pi^2/24\) by the alternating square sum. For \(DY\) integrate by parts with outer primitive
+\(\log((1+x^2)/2)\), which vanishes at 1. The product with the inner logarithm tends to zero there. Substitution of \(t=(1-x)/(1+x)\) gives
+\[
+ DY=\int_0^1\frac{2\log(1+t)-\log(1+t^2)}t\,\dd t=\pi^2/8 .
+\]
+
+For two further checks we identify a generating function with a classical log-cosine integral, related to the log-sine generating function in \cite[Section~3.1]{BS}. For real \(|\lambda|\le1/2\),
+\[
+ B(\lambda)=\sum_{n\ge0}\lambda^n XU^nY
+ =\int_{0<t<s<\infty}
+  \left(\frac{\cosh t}{\cosh s}\right)^\lambda
+  \frac{\dd t\,\dd s}{\sinh s}.
+\]
+Here \(U^n\) denotes concatenation. Under \(x=e^{-t}\) the ordered variables increase from the outside in, and the densities for \(X,U,Y\) become \(1,-\tanh t,1/\sinh t\). The middle \(n\) letters give the \(n\)-th power of the log ratio divided by \(n!\). Absolute summation is justified by the integrable majorant \(s e^{s/2}/\sinh s\) after integration in \(t\).
+Set \(w=\tanh s,\ r=\tanh t/w\). Then
+\[
+ B(\lambda)=\int_0^1\int_0^1
+ \frac{(1-w^2)^{(\lambda-1)/2}}{(1-r^2 w^2)^{1+\lambda/2}}\,\dd w\,\dd r .
+\]
+With \(w=u/\sqrt{1+u^2}\) the inner integral becomes
+\(\int_0^\infty(1+(1-r^2)u^2)^{-1-\lambda/2}\,\dd u\).
+Scaling \(u\) and integrating in \(r\) gives
+\[
+ B(\lambda)=\frac{\pi}{2}\int_0^{\pi/2}\cos^\lambda v\,\dd v
+ =\frac{\pi^{3/2}}4\frac{\Gamma((1+\lambda)/2)}{\Gamma(1+\lambda/2)} .
+\]
+The duplication formula and \(\psi'(1)=\zeta(2)\) give
+\((\log B)'(0)=-L\) and \((\log B)''(0)=\pi^2/12\).
+Thus \(XUY=-QL\) and \(XUUY=B''(0)/2=T/2+R\).
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BS} J. M. Borwein and A. Straub.
+\href{https://carmamaths.org/resources/jon/logsin3.pdf}{Special values of generalized log-sine integrals}.
+\arx{1103.4298v1} (2011), Section~3.1, equation (6).
+
+\bibitem{Fer} A. Ferudun.
+\href{https://eulersolve.org/papers/owr-4136-005/paper.pdf?v=57c59d04da37}{Rademacher's half-ball and cone counterexample in three dimensions}.
+EulerSolve Research Papers, OWR-4136-005, preprint, 13 October 2026.
+\href{https://doi.org/10.5281/zenodo.23350280}{doi:10.5281/zenodo.23350280}.
+
+\bibitem{KRR} S. Kunis, B. Reichenwallner and M. Reitzner.
+Monotonicity of the sample range of 3-D data: moments of volumes of random tetrahedra.
+\arx{1612.01893v1} (2016).
+
+\bibitem{Pan} E. Panzer.
+Algorithms for the symbolic integration of hyperlogarithms with applications to Feynman integrals.
+\arx{1403.3385}, Section~2.2.
+
+\bibitem{Rad} L. Rademacher.
+On the monotonicity of the expected volume of a random simplex.
+\arx{1008.3944v1} (2010).
+
+\bibitem{RR} B. Reichenwallner and M. Reitzner.
+On the monotonicity of the moments of volumes of random simplices.
+\arx{1601.07295v1} (2016).
+
+\bibitem{Zhao} J. Zhao.
+Standard relations of multiple polylogarithm values at roots of unity.
+\arx{0707.1459}.
+
+\bibitem{Oct} J. Zhao.
+Multiple polylogarithm values at roots of unity. \arx{0810.1064v1} (2008), Sections~3--4 on level four and octahedral symmetry.
+\end{thebibliography}
+\end{document}

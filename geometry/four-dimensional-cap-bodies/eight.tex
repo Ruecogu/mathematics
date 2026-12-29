@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\setlength{\textwidth}{152mm}
+\setlength{\textheight}{236mm}
+\setlength{\oddsidemargin}{3.6mm}
+\setlength{\evensidemargin}{3.6mm}
+\setlength{\topmargin}{-9mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{7mm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\pdfinfo{/Title (Eight directions illuminate every four-dimensional cap body)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}#2\pdfendlink}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\setlength{\emergencystretch}{1.4em}
+\pagestyle{myheadings}
+\markright{\small Eight directions for four-dimensional cap bodies}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Eight directions illuminate every\\[3pt] four-dimensional cap body\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+Eight directions suffice to illuminate a convex union of a four-dimensional Euclidean ball and finitely many single-tip extensions. No symmetry is required. In the remaining nonempty case we select one cap at random and place five positively spanning directions so that the selected tip is certainly illuminated. A positive semidefinite kernel on the three-sphere bounds a weighted sum of the two conditional miss probabilities for each pair of caps. A finite integer certificate proves that the expected number of missed tips is at most $3.99996$. Three additional directions therefore suffice. We also treat countably many tips.
+\end{abstract}
+
+\section{The eight-direction bound}
+Let $B$ be the closed unit ball in $\R^4$ and $S^3=\partial B$. Write
+\[
+ P(x)=\conv(B\cup\{x\}),\qquad K=B\cup\bigcup_{\nu=1}^m P(x_\nu),
+ \qquad \|x_\nu\|>1.
+\]
+We require the union itself to be convex. There may be repeated or redundant generators, and $m=0$ is allowed. A unit vector $u$ illuminates $y\in\partial K$ if $y+tu\in\operatorname{int}K$ for some $t>0$. The illumination number $I(K)$ is the minimum size of a set of such directions covering the boundary. Translations and positive dilations preserve it.
+
+\begin{theorem}\label{main}
+Every such finite convex union satisfies $I(K)\le 8$.
+\end{theorem}
+
+The directions are chosen once for $K$. Both the direction used and the positive step may depend on the boundary point. We give the countable version in Corollary~\ref{count}.
+
+Ivanov and Strachan \cite[Theorem 4]{IS} proved the sharp bound eight under symmetry about every coordinate hyperplane. Arman, Kaire and Prymak \cite[Theorem 1]{AKP} obtained eleven in dimension four without symmetry. Don \cite{Don} proved the upper bound ten in this same finite model by two methods. We improve this upper bound to eight. The integer checks here concern Lemma~\ref{cert} alone.
+
+\paragraph{Why condition on one cap?}
+Consider the eight tips $\pm\sqrt2 e_j$ of the example below. The probability that a uniform direction illuminates a given tip is the normalized area of an open cap of angular radius $\pi/4$ on $S^3$,
+\[
+ q=\frac2\pi\int_0^{\pi/4}\sin^2 t\,dt=\frac14-\frac1{2\pi}.
+\]
+The five vertices of a regular simplex and the eight signed coordinate vectors give two frames, each with pairwise angles at least $\pi/2$. In each frame at most one direction can hit a given tip. Thus the expected total after a uniform rotation and one extra light per missed tip is $n+8(1-nq)$ for $n=5,8$. The simplex alone misses $20/\pi-2>4$ tips in expectation. Both expected totals exceed nine, so no mixture of these means can give a total below nine. This includes the weights $5/6$ and $1/6$ in \cite{Don}. This leaves open special rotations or more economical repairs.
+
+We keep the idea of adding a light per miss from \cite{AKP,Don}. The first light now depends on a selected tip. A tetrahedron supplies the next four lights. The price of conditioning is that the probability of missing a second tip depends on the order of the pair. Section~\ref{aggregation} explains how the choice of sampling weights turns this asymmetry into a quadratic form. The only computer-assisted step is Lemma~\ref{cert}. Appendix~\ref{appendix} gives its proof with the supplied integer data.
+
+\section{Tips and strict illumination}
+\begin{lemma}\label{tips}
+The exterior extreme points $x_i$ of $K$ suffice to represent $K$ as the same kind of union. Writing $x_i=c_i/\cos r_i$ with $c_i\in S^3$ and $0<r_i<\pi/2$, we have
+\begin{equation}\label{sep}
+ \delta_{ij}:=\angle(c_i,c_j)\ge r_i+r_j\quad (i\ne j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Convexity identifies $K$ with the convex hull of the ball and all generators. Remove duplicates and then any generator in the convex hull of the ball and the remaining generators until none can be removed. The convex hull stays fixed. Each survivor is exposed by strict separation from the compact convex hull of the rest and the ball. Every exterior extreme point must survive.
+
+For a unit normal $n$ with support value $h_K(n)>1$, the \emph{original union} shows that the maximizing face consists only of original generators. A nonempty finite convex face is a singleton. Its point belongs to the surviving list and is locally constant as a function of $n$ on $\{h_K>1\}$, by the strict gap to the other candidates. The connected open cap $C_i=\{n\in S^3:n\cdot x_i>1\}$ contains an exposing normal of $x_i$. Hence $x_i$ maximizes throughout $C_i$. The open caps are disjoint, giving \eqref{sep} along shortest great-circle arcs. Before deletion the caps could overlap, as for $2e_1,3e_1$.
+
+Disjointness is equivalent to $[x_i,x_j]\cap B\ne\varnothing$. Indeed a segment missing $B$ admits a unit functional strictly above one at both ends. In any finite convex combination, replace the weighted average of two tips of positive weight by a combination of a point of their segment in $B$ and at most one endpoint. Each step removes at least one tip. This recovers the union representation and also proves sufficiency of the segment condition for convexity.
+\end{proof}
+
+\begin{lemma}\label{light}
+For finite $V\subset S^3$, the rays with directions $-v$, $v\in V$, illuminate $K$ precisely when $V$ positively spans $\R^4$ and each tip satisfies
+\begin{equation}\label{hit}
+ v\cdot c_i>\sin r_i\quad\text{for some } v\in V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may assume $V\ne\varnothing$, as the empty set neither illuminates nor positively spans. Positive spanning means that the nonnegative linear combinations fill the space. By separation this is equivalent to $\max_{v\in V}v\cdot n>0$ for every unit $n$, a necessary condition at any support point with normal $n$. At $x_i$ the unit support normals form exactly $\overline C_i$, by the open-cap argument, continuity and the support value of the ball. A ray entering the interior must have $v\cdot n>0$ simultaneously for every such $n$. The largest angle to $v$ on this cap is $\min(\pi,\angle(v,c_i)+r_i)$, giving \eqref{hit}.
+
+Conversely, at $t=x_i\cdot v>0$ the squared norm of $x_i-tv$ is
+$\sec^2 r_i(1-(c_i\cdot v)^2)<1$. From $\lambda x_i+(1-\lambda)b$, where $b\in B$ and $0<\lambda\le1$, the step $\lambda t$ also enters the open ball. At any remaining sphere point $y$ choose $v\cdot y>0$ and take $0<t<2v\cdot y$.
+\end{proof}
+
+This is the hemisphere criterion of \cite[Theorem 2]{IS}, in a convention consistent with \cite[Proposition 4]{AKP} after reversing rays. For $\pm\sqrt2 e_j$, $1\le j\le4$, a segment between different axes has midpoint on the sphere and antipodal segments pass through the origin. Each tip is exposed along its axis. All radii equal $\pi/4$, so a hit needs a signed coordinate strictly above $1/\sqrt2$. No unit vector can hit two tips, and the eight signed coordinate vectors suffice.
+
+\section{A frame of five directions}
+Choose $p\in S^3$ and the four unit vertices $v_j$ of a regular tetrahedron in $p^\perp$. Their pairwise inner products are $-1/3$. Use the frame
+\begin{equation}\label{frame}
+ p,\quad -ap+\sqrt{1-a^2}\,v_j\quad(1\le j\le4),\qquad 0<a<1 .
+\end{equation}
+The last four sum to $-4ap$. Adding multiples of $p$ also gives positive multiples of the $v_j$, so the frame positively spans $\R^4$. The tetrahedron contains the concentric ball of radius $1/3$, since the outward normals of the faces are the negatives of the opposite vertices. For $z=p\cdot c$ the maximum inner product of the last four lights with $c$ is therefore at least
+\[
+ g_a(z)=-az+\tfrac13\sqrt{(1-a^2)(1-z^2)},
+\]
+a concave function on $[-1,1]$.
+
+\paragraph{A large cap.}
+If some $r_i\ge63\pi/128$, take $p=c_i$ and $a=24/25$. This hits tip $i$. Write $C=\cos r_i<1/40$ and $S=\sin r_i>999/1000$, using $\pi/128<1/40$ and $\cos t\ge1-t^2/2$. Every other cap of radius $r$ satisfies $-1\le z\le\cos(r_i+r)$. For $r\le\pi/4$ we have $g_a(-1)>\sin r$ and
+\begin{align*}
+ g_a(\cos(r_i+r))-\sin r
+ &= (7S/75-24C/25)\cos r\\
+ &\quad +(24S/25+7C/75-1)\sin r>0 .
+\end{align*}
+The coefficients exceed $0.069$ and $-0.041$, respectively, and $\cos r\ge\sin r$. Concavity covers the intervening values. The remaining centers, with $r>\pi/4$, have $z\le(C-S)/\sqrt2<-2/3$ and pairwise negative inner products. Three such centers would satisfy $\|c_1+c_2+c_3\|^2<3$ yet $(-p)\cdot(c_1+c_2+c_3)>2$. Thus at most two more lights are needed, one at each remaining center.
+
+\paragraph{Small caps in the remaining case.}
+Restrict $1/4\le a\le9/20$. For $s=\sin r<0.201$ the first light hits if $z>s$. On $[-1,s]$ we have $g_a(-1)=a>s$, while $g_a(s)>s$ is equivalent to $(10+8a)s^2<1-a$. Indeed $13.6(0.201)^2=0.5494536<0.55$. Thus every such cap is hit by every allowed frame.
+
+Put $Q=2^{20}$. Retain only radii in
+\begin{equation}\label{range}
+ [66754\pi/Q,516096\pi/Q)=[66754\pi/Q,63\pi/128).
+\end{equation}
+The lower endpoint is less than $0.201$. If the retained set is empty, use any frame \eqref{frame} with $a=1/4$. Otherwise assign each retained cap $i$ the unique half-open band $[\ell_i,b_i)$ containing $r_i$, from the 488 bands in Appendix~\ref{appendix}. Its band specifies a tilt $a_i$, a weight $\rho_i>0$ and seventeen vectors $h_{ik}\in\R^2$.
+
+\section{The conditional miss probability}
+Fix a retained cap $i$ as the anchor. Set $a=a_i$ and
+\[
+ p=\sin b_i\,c_i+\cos b_i\,y ,
+\]
+where $y$ is uniform on the unit two-sphere in $c_i^\perp$. Given $p$, place the tetrahedron uniformly in $p^\perp$, for example by orthonormalizing independent projected standard Gaussian vectors to obtain a random frame. Since $r_i<b_i<\pi/2$, the anchor is strictly hit even when its radius is a band endpoint.
+
+For a different retained cap $j$ put $\delta=\delta_{ij}\ge\ell_i+\ell_j$. If $\delta<\pi$, decomposition along $c_i$ gives
+\[
+ z=p\cdot c_j=\sin b_i\cos\delta+\cos b_i\sin\delta\,U,\qquad
+ U\sim\mathrm{Unif}[-1,1].
+\]
+A strip of height $dU$ on the unit two-sphere has area $2\pi\,dU$. Thus $z$ is uniform on $[z_-,z_+]$, where $z_\pm=\sin(b_i\pm\delta)$.
+
+Let $M$ be the maximum inner product of a uniform point on the two-sphere with the four vertices of a fixed regular tetrahedron, and $T$ its distribution function. Conditional on $p$, the largest inner product from the last four lights has the law of
+$-a_i z+\sqrt{(1-a_i^2)(1-z^2)}\,M$.
+Raising the threshold for all five lights to $s_j=\sin b_j$ can only increase the probability of a miss. Define
+\begin{equation}\label{miss}
+ f_{ij}(z)=\one_{\{z\le s_j\}}\,
+ T\left(\frac{s_j+a_i z}{\sqrt{1-a_i^2}\sqrt{1-z^2}}\right),
+ \qquad N_{ij}(\delta)=\int_{z_-}^{z_+} f_{ij}(z)\,dz .
+\end{equation}
+At $z=\pm1$ use $\one_{\{z\le s_j,\,-a_i z\le s_j\}}$. The conditional miss probability is at most
+\begin{equation}\label{phi}
+ \Phi_{ij}(\delta)=
+ \begin{cases}
+ N_{ij}(\delta)/(2\cos b_i\sin\delta),&\delta<\pi,\\
+ f_{ij}(-\sin b_i),&\delta=\pi .
+ \end{cases}
+\end{equation}
+In the antipodal case the height is constant. Each level set of $M$ lies in a union of four circles or points, so $T$ is continuous. Since $-1<-\sin b_i<0<s_j$, the integrand is continuous there. Its averages on the shrinking intervals converge to the stated endpoint value.
+
+\begin{lemma}\label{tet}
+With $x_+=\max(x,0)$,
+\begin{equation}\label{cdf}
+ \psi(v)=\frac{\cos v}{\sqrt{2+\cos^2v}},\qquad
+ T(x)=\min\left\{1,\frac6\pi\int_0^{\pi/3}\pos{x-\psi(v)}\,dv\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $M\ge1/3$. Ties have measure zero. The first vertex has inner product of density $1/2$ on $[-1,1]$. Conditional on its value $1/3<x<1$, the other vertices have axial component $-1/3$, transverse length $2\sqrt2/3$ and transverse azimuths spaced by $2\pi/3$. For the first vertex to win, each cosine of the azimuthal differences must be at most $\sqrt2 x/\sqrt{1-x^2}$. The three forbidden arcs have half-width
+\[
+ \alpha(x)=\arccos\min\{1,\sqrt2 x/\sqrt{1-x^2}\}\le\pi/3,
+\]
+so their interiors are disjoint. Counting all four possible winners gives density
+$2-6\alpha(x)/\pi=(6/\pi)\int_0^{\pi/3}\one_{\{\psi(v)<x\}}\,dv$.
+Integration from $1/3$ proves the formula up to $x=1$. The substitution $t=\sin v$ gives $\int_0^{\pi/3}\psi(v)\,dv=\pi/6$. The uncapped expression is $2x-1$ above $1/\sqrt3$, reaching one at $x=1$.
+\end{proof}
+
+\section{From ordered pairs to a single expectation}\label{aggregation}
+To motivate the weights, suppose we want to sample an anchor with probabilities proportional to $w_i>0$. An unordered pair contributes at most $w_i\Phi_{ij}+w_j\Phi_{ji}$ to the unnormalized mean. A quadratic form evaluated at $\rho_i=\sqrt{w_i}$ has cross term $2\rho_i\rho_j D_{ij}$. Dividing by this factor of $2\rho_i\rho_j$ explains the two opposite ratios in \eqref{pair}.
+
+Allow a different coefficient vector at each radius band, as in the matrix approach to cap packings with several radii \cite[Theorem 1.2]{DL}. Here the quantity to be controlled is a weighted sum of two directed probabilities. Put
+\begin{equation}\label{kernel}
+ D_{ij}(\delta)=\sum_{k=0}^{16}\ip{h_{ik}}{h_{jk}}
+ \frac{U_k(\cos\delta)}{k+1},\qquad
+ U_k(\cos\delta)=\frac{\sin((k+1)\delta)}{\sin\delta}
+\end{equation}
+with continuous endpoint values.
+
+\begin{lemma}\label{psd}
+For any finite set of centers with band labels, the matrix
+$(D_{ij}(\delta_{ij}))$ is positive semidefinite.
+\end{lemma}
+\begin{proof}
+For $c=(x_1,x_2,x_3,x_4)$ let $\alpha=x_1+\mathrm i x_2$, $\beta=x_3+\mathrm i x_4$ and
+\[
+ A(c)=\begin{pmatrix}\alpha&-\overline\beta\\ \beta&\overline\alpha\end{pmatrix}\in SU(2).
+\]
+Direct multiplication gives $\tr(A(c)^*A(d))=2c\cdot d=2\cos\delta$. The eigenvalues are $e^{\pm\mathrm i\delta}$. Restrict $A(c)^{\otimes k}$ to $\Sym^k(\mathbb C^2)$ with its induced inner product, calling the restriction $B_k(c)$ and setting $B_0=1$. This subspace is invariant under the operator and its adjoint. Thus $B_k(c)^*B_k(d)$ is the symmetric power of the product. The symmetric monomials in a unitary eigenbasis give trace
+$\sum_{m=0}^k e^{\mathrm i(k-2m)\delta}=U_k(\cos\delta)$.
+At $0$ and $\pi$ the values are $k+1$ and $(-1)^k(k+1)$. Using the real inner product $\operatorname{Re}\tr(X^*Y)$ on matrices, take the orthogonal sum over $k$ of $B_k(c_i)\otimes h_{ik}/\sqrt{k+1}$. Its Gram matrix is the one claimed, including repeated band labels.
+\end{proof}
+
+\begin{lemma}[Finite certificate]\label{cert}
+The data in \texttt{eight\_cert.txt} give $1/4\le a_i\le9/20$, $\rho_i>0$, and
+\begin{align}
+ D_{ii}(0)&\le3.99996,\label{diag}\\
+ F_{ij}(\delta):=D_{ij}(\delta)+
+ \frac12\left(\frac{\rho_i}{\rho_j}\Phi_{ij}(\delta)
+ +\frac{\rho_j}{\rho_i}\Phi_{ji}(\delta)\right)&\le-10^{-6}
+ \quad(\ell_i+\ell_j\le\delta\le\pi).\label{pair}
+\end{align}
+The first inequality is for a cap paired with itself. The second is for distinct caps, including two in the same band.
+\end{lemma}
+\begin{proof}
+Appendix~\ref{appendix} gives the continuous inequalities and the integer tests. The verifier checks all 488 diagonal values and all 119316 unordered band pairs with repetition. The 3438370 accepted closed subintervals cover the entire required real angle domains.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to handle a nonempty retained family. Evaluate the quadratic form of Lemma~\ref{psd} at $(\rho_i)_i$. For distinct tips, multiplying \eqref{pair} by $2\rho_i\rho_j$ and discarding the negative margin gives
+\[
+ 2\rho_i\rho_j D_{ij}\le-\rho_i^2\Phi_{ij}-\rho_j^2\Phi_{ji},
+\]
+at the actual separation. For $R_0=\sum_i\rho_i^2$, summing over unordered pairs gives
+\[
+ 0\le\sum_{i,j}\rho_i\rho_j D_{ij}
+ \le 3.99996 R_0-\sum_i\rho_i^2\sum_{j\ne i}\Phi_{ij}.
+\]
+Select an actual retained cap $i$ with probability $\rho_i^2/R_0$ and place the frame conditional on it. The anchor and all omitted tips are hit. By linearity of expectation the number $W$ of missed tips satisfies
+\[
+ \E W\le3.99996,\qquad
+ \Pr(W\le3)\ge1-\E W/4\ge10^{-5}.
+\]
+This concerns exact sampling and strict comparisons. Independence of the misses is unnecessary. In a realization with at most three misses, add $v=c_j$ for each missed tip. Positive spanning persists. Lemma~\ref{light} supplies at most eight rays $-v$.
+\end{proof}
+
+\begin{corollary}\label{count}
+The same upper bound holds for the convex hull of $B$ and at most countably many exterior points such that every segment joining two distinct exterior points meets $B$.
+\end{corollary}
+\begin{proof}
+This is the class in \cite[Definition 1]{IS}. The open caps are disjoint. For each positive lower bound on the angular radius, only finitely many caps meet it, by surface area. The exterior points are therefore bounded and their accumulation points lie on the sphere. Together with $B$ they form a compact set whose convex hull is compact by Carath\'eodory's theorem. Segment elimination works in every finite convex combination. In each open cap only its own tip gives support exceeding one. The proof of Lemma~\ref{light} applies unchanged.
+
+If there is a large cap, the projection argument rules out any triple of remaining radii above $\pi/4$. In the absence of a large cap, the retained family is finite, and every omitted cap is hit strictly by every permitted frame. This avoids passing a strict inequality to a limit of configurations.
+\end{proof}
+
+\appendix
+\section{Proof of the finite certificate}\label{appendix}
+All derivatives below use radians. A tick is $\pi/Q$, $Q=2^{20}$. We give the checks in \texttt{verify.py} in detail so that the parameter table can also be checked independently. Its construction plays no role in the proof.
+
+\subsection{Input and diagonal values}
+The header of \texttt{eight\_cert.txt} gives the first left endpoint 66754, the number of bands 488 and the number of nodes 76. The next 76 rows are $u_0,\ldots,u_{75}\in\mathbb Z^{34}$. Each subsequent row $(b,A,p,j,t)$ specifies the right endpoint in ticks, with the preceding endpoint as the left endpoint. Locally $p$ denotes an integer weight. Set $a=A/20$, $\rho=p$, $H=10^8$ and
+\[
+ w=(10^7-t)u_j+t u_{j+1},\qquad
+ h=H^{-1}\operatorname{trunc}_0\left(H\sqrt{\frac{399996}{100000}}\,\frac{w}{\|w\|}\right).
+\]
+Truncate each component towards zero. Consecutive pairs give $h_k$ in increasing degree from zero to sixteen. The parser checks $5\le A\le9$, $p>0$, $0\le j<75$, $0\le t\le10^7$ and $w\ne0$. For each component with numerator $n=399996 H^2w_m^2$ and denominator $d=100000\|w\|^2$, check the integer root $y$ by $y^2d\le n<(y+1)^2d$, then restore the sign. The squared integer norm is at most $399996\cdot10^{11}$ in each row, proving \eqref{diag}. Each width is strictly between 0 and 66754 ticks and the last endpoint is $516096=63Q/128$. In particular
+$\max(b_i,b_j)<\ell_i+\ell_j<\pi$ in radians. The bound on $\pi$ below verifies $66754\pi/Q<0.201$.
+
+\subsection{Controlling the whole separation interval}
+Fix two rows and abbreviate $d_k=\ip{h_{ik}}{h_{jk}}$, $c_i'=\cos b_i$, $\eps=10^{-6}$. Define
+\begin{equation}\label{L}
+ L(\delta)=(F_{ij}(\delta)+\eps)\sin\delta
+ =\eps\sin\delta+\sum_{k=0}^{16}\frac{d_k\sin((k+1)\delta)}{k+1}
+ +\frac{\rho_i N_{ij}}{4\rho_j c_i'}+\frac{\rho_j N_{ji}}{4\rho_i c_j'}.
+\end{equation}
+We verify $L\le0$, then divide by $\sin\delta$ for $\delta<\pi$. Since $L(\pi)=0$ carries no information about $F_{ij}(\pi)$, we use left continuity of \eqref{phi} and \eqref{kernel} to recover the antipodal bound.
+
+For $i\to j$, set $a=a_i$, $s=\sin b_j$ and substitute $z=\sin\theta$ in \eqref{miss} on $[-\pi/2,\pi/2]$. Absorb the Jacobian into the positive part in \eqref{cdf}. Up to latitude $b_j$ the integrand is
+\begin{align}
+ G(\theta)&=\min\{\cos\theta,Y(\theta)\},\qquad
+ w(\theta)=\frac{s+a\sin\theta}{\sqrt{1-a^2}},\notag\\
+ Y(\theta)&=\frac6\pi\int_0^{\pi/3}\pos{w(\theta)-\cos\theta\,\psi(v)}\,dv .\label{latitude}
+\end{align}
+At the south pole $G$ vanishes by the Jacobian factor even when $Y$ is positive. Stop the integral at $b_j$. For fixed $v$ the first and second derivatives of the expression $J$ inside the positive part have absolute value at most
+$\sqrt{a^2/(1-a^2)+1/3}<1$. Thus $J_+$ is 1-Lipschitz and $J_++\theta^2/2$ is convex as a maximum of two convex functions. The integration weight has mass two, so $Y$ is 2-Lipschitz and $Y+\theta^2$ is convex. The same two statements hold with $Y$ replaced by cosine. We use only the 2-Lipschitz bound for their minimum $G$.
+
+Write $t=Q\delta/\pi$, $u=Qb_i/\pi$, $v=Qb_j/\pi$, now using $v$ as an endpoint index. Shift latitude ticks by $Q/2$ to start at the south pole. Folding $\arcsin(\sin(b_i\pm\delta))$ gives
+\[
+ x_-=|Q/2+u-t|,\qquad x_+=Q-|Q/2-u-t|.
+\]
+Clip both at $Q/2+v$. Since $t>\max(u,v)$, the lower endpoint is always at negative latitude and the upper one can cross the cutoff only at $Q-u-v$, the other root $v-u$ being outside the domain. In both orders together, split at all distinct interior ticks among
+\[
+ Q-u-v,\qquad Q/2-u,\quad Q/2+u,\quad Q/2-v,\quad Q/2+v .
+\]
+On each piece the true latitude endpoints are affine in $\delta$ with slopes $0,\pm1$ in radians. The derivative of $N_{ij}$ is a signed sum of at most two values of $G$, hence 4-Lipschitz. One-sided extensions suffice at the cuts. A Lipschitz constant for the derivative of the true $L$ on each piece is
+\begin{equation}\label{curv}
+ C=\eps+\sum_{k=0}^{16}(k+1)|d_k|+
+ \frac{\rho_i}{\rho_j c_i'}+\frac{\rho_j}{\rho_i c_j'}.
+\end{equation}
+
+If $f,g\le0$ bound the two endpoint values of $L$ from above on a subinterval of width $h$ radians, convexity of $L+C\delta^2/2$ bounds $L$ at fraction $\lambda$ by
+\[
+ (1-\lambda)f+\lambda g+\tfrac12 Ch^2\lambda(1-\lambda).
+\]
+If $Ch^2/2\le(\sqrt{-f}+\sqrt{-g})^2$, this is at most
+$-((1-\lambda)\sqrt{-f}-\lambda\sqrt{-g})^2$. This also covers the last subinterval ending at $\pi$. Otherwise split at the floor of the midpoint in ticks. A positive endpoint bound or failure at width one is a verification error. The children share their midpoint, giving coverage of all real angles.
+
+\subsection{Integral bounds at a tick}
+Use scales $Z=10^{15}$ for trigonometric values and $P=10^{11}$ for heights, with $M=1536$ subdivisions of the inner integral. We construct $S[t]$ with $|S[t]-Z\sin(t\pi/Q)|\le2$, indices taken modulo $2Q$.
+
+\paragraph{Inner integral.}
+The derivative $\psi'(v)=-2\sin v/(2+\cos^2v)^{3/2}$ is nonincreasing on $[0,\pi/3]$. Since $\cos\theta\ge0$, the integrand of \eqref{latitude} is convex in the integration variable. The composite trapezoidal rule gives an upper bound. Sort integer lower bounds on $Z\psi$ at the $M+1$ equally spaced nodes, counting the endpoints once and all others twice. Let $B_j$ be the sum of the first $j$ entries. The factor $6/\pi$ gives weight $1/M$ to each entry.
+
+For shifted tick $x$ put $b_*=\floor{Z\sqrt{400-A^2}}$ and
+\[
+ U=\max\left(0,\ceil{\frac{Z[20(S[v]+2)+A(S[x-Q/2]+2)]}{b_*}}\right),
+ \qquad V=\max(0,S[x]-2).
+\]
+These give an upper bound on $Zw(\theta)$ and a lower bound on $Z\cos\theta$, respectively. The maximum with zero handles a negative numerator. For $V>0$, let $j$ count entries at most $\floor{UZ/V}$. An upper bound for $ZY$ is
+$\ceil{(jUZ-B_jV)/(ZM)}$, by summing the positive parts. Ties contribute zero. For $V=0$ use $2U$. Cosine is bounded above by $(S[x]+2)/Z$.
+
+\paragraph{Outer integral.}
+Use cells of 512 ticks up to $Q/2+v$, shortening the last cell as needed. Choose one branch, $Y$ or cosine, for the \emph{entire} cell by comparing the sums of the two endpoint upper bounds. Choosing separately at the endpoints could underestimate the minimum between them. For either fixed branch $J_*$, convexity of $J_*+\theta^2$ shows that raising its chord by $h^2/4$ on a cell of width $h$ radians suffices. Round endpoint heights upwards in units $1/P$ and add $\ceil{5P d^2/(2Q^2)}$ such units to both ends for width $d$ ticks, using $\pi^2<10$.
+
+At a shared endpoint take either incident value. Integrate this nonnegative cellwise affine majorant in units $\pi/(2PQ)$. For integer heights $f_0,f_1$ the increment after $r$ ticks is
+\[
+ 2f_0r+(f_1-f_0)r^2/d .
+\]
+Full cells give integers. Subtract the rounded-down lower prefix from the rounded-up upper prefix, both for the same majorant, to obtain $J_{ij}$ with $N_{ij}\le J_{ij}\pi/(2PQ)$. The verifier checks heights in $[0,3P]$, so prefixes are at most $6PQ<2^{63}$. Stored trigonometric values and heights also fit in signed 64 bits. Intermediate operations use arbitrary-precision integers.
+
+\subsection{Trigonometric values and total error}
+Set $R=10^{20}$, $T_*=314159265358979323847$. The tangent addition formula in the first quadrant gives $\pi/4=\arctan(1/2)+\arctan(1/3)$. Alternating sums with 42 and 26 terms for lower bounds, and 43 and 27 for upper bounds, verify by rational arithmetic
+\[
+ (T_*-1)/R<\pi<T_*/R,\qquad T_*^2<10R^2.
+\]
+For $k/n\in[0,1/2]$ use the angle $kT_* /(nR)$. Take fourteen Taylor terms for each of sine and cosine, flooring each signed term in units $1/R$. The change in angle costs less than one unit. Since the argument is below two and $2^{28}R<28!$, the alternating remainder costs less than one unit. Termwise floors cost less than fourteen units, giving error less than $16/R$.
+
+Write first-quadrant ticks below $Q/2$ as $1024i+j$, $0\le i<512$, $0\le j<1024$. Combine angles $i\pi/1024$ and $j\pi/Q$ by addition. The two products together incur error at most $64/R+512/R^2<100/R$. Since $100Z<R$, flooring at scale $Z$ leaves error below two units. Insert the exact value at $\pi/2$, reflect and change signs. For the inner quadrature use the direct cosine series. Its fourteenth term is nonpositive and the remaining tail nonnegative. The increased argument and downward floors both lower the result. Subtract three more units and check that the integer $c$ is positive. Monotonicity of $x/\sqrt{2+x^2}$ makes
+$\floor{\sqrt{\floor{(cZ)^2/(2R^2+c^2)}}}$ a lower bound on $Z\psi$.
+
+Scale \eqref{L} by $Z^2$. With $e_k=\floor{Z d_k/(k+1)}+\one_{\{k=0\}}Z\eps$ use
+\[
+ \sum_{k=0}^{16}e_k S[(k+1)t]+17Z+2\sum_{k=0}^{16}|e_k|
+\]
+for the trigonometric part. The two guards cover coefficient floors times exact sines and integer coefficients times sine errors, for either sign. With $c=S[Q/2+u]-2>0$ bounding $Zc_i'$ from below, the directed integral term is bounded above at this scale by
+\[
+ \ceil{\frac{J_{ij}Z^3\rho_i T_*}{8\rho_j c Q P R}} .
+\]
+Use the tilt of $i$ and the cutoff of $j$ to build the integral, then supply the anchor endpoint $u$ and the separation $t$. Reverse \emph{both} rows for the other term. At $t=Q$ use the exact value zero for \eqref{L}.
+
+Round each term of \eqref{curv} upwards at scale $Z^2$, using lower cosine bounds, to obtain a total $K_*$. For width $d$ ticks and scaled integer endpoint bounds $f,g\le0$ the test is
+\[
+ 5K_*d^2\le Q^2(-f-g+2\floor{\sqrt{fg}}).
+\]
+Since $\pi^2/2<5$, this implies the required chord inequality. The verifier excludes duplicates and compares the set of checked pairs with all two-element combinations with repetition. Running \texttt{python -I -B verify.py} with the adjacent table gives maximum squared integer norm $39999599877167614$ and the coverage in Lemma~\ref{cert}. No empirical miss probabilities enter this test.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{IS} I. Ivanov and C. Strachan,
+On the illumination of centrally symmetric cap bodies in small dimensions,
+\emph{J. Geom.} \textbf{112} (2021), article 5.
+Numbering from \href{https://arxiv.org/abs/2007.09765v1}{arXiv:2007.09765v1}.
+\bibitem{AKP} A. Arman, J. S. Kaire and A. Prymak,
+Hadwiger's conjecture for cap bodies,
+\href{https://arxiv.org/abs/2510.25968v3}{arXiv:2510.25968v3} (2026).
+\bibitem{Don} Don,
+A complete Lean proof of the ten-direction illumination bound for four-dimensional cap bodies with finitely many tips,
+version 1.3.0, 29 November 2026,
+\href{https://doi.org/10.5281/zenodo.24640829}{doi:10.5281/zenodo.24640829}.
+See the \href{https://github.com/Don-Yin/conjecture-cap-body-illumination-4d/tree/v1.3.0}{versioned repository}, particularly the README and the two proofs in \texttt{docs/}.
+\bibitem{DL} D. de Laat, F. M. de Oliveira Filho and F. Vallentin,
+Upper bounds for packings of spheres of several radii,
+\href{https://arxiv.org/abs/1206.2608v1}{arXiv:1206.2608v1} (2012).
+\end{thebibliography}
+\end{document}

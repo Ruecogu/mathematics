@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,url}
+\setlength\textwidth{154mm}
+\setlength\oddsidemargin{2.6mm}
+\setlength\evensidemargin{2.6mm}
+\setlength\textheight{237mm}
+\setlength\topmargin{-10mm}
+\setlength\headheight{14pt}
+\setlength\headsep{16pt}
+\setlength\footskip{26pt}
+\setlength\parindent{14pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gen}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\front}[2]{\pagestyle{myheadings}\markright{\small\scshape #1}
+\begin{center}\vspace*{4mm}{\LARGE\bfseries #2\par}
+\vspace{10pt}{\small Version 3.4}\end{center}\thispagestyle{plain}}
+\begin{document}
+\front{Directed amplifiers under degree and arc constraints}{Optimal directed amplifiers for the Moran process\\[3pt] under degree and arc constraints}
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+
+
+\begin{abstract}
+We determine the minimum extinction probability in the birth--death Moran process on strongly connected simple digraphs of order $n$ with upper bounds $D,I,M$ on outdegree, indegree and number of arcs. For one uniformly placed mutant of fixed fitness $r>1$, the answer up to constants depending only on $r$ is the maximum of $D^{-1/2}$, $I^{-1}$ and $(2n-M)_+/n$. One graph works for every fixed fitness. For any $x=o(1)$ at or above this maximum, we attain extinction of order $x$ and both mean absorption and mean conditional fixation times of order $n\log n/x^2$, which is optimal. In particular, $2n-\Theta(\sqrt n)$ arcs suffice for extinction of order $n^{-1/2}$ in order $n^2\log n$ steps. The construction uses bounded-degree subgraphs at several scales and routes their output through a sparse family of permutations.
+\end{abstract}
+
+\section{The extremal problem}
+Each vertex is red or white. At one step a vertex is chosen with weight $r$ if red and 1 if white. Its colour replaces that of a uniformly chosen outneighbour. We count all steps, including copies between vertices of the same colour. Unless specified otherwise, a single uniformly chosen vertex starts red. Write $\eps$ for the probability of all white, $T$ for the first time the graph is monochromatic, $A=\E T$, and $F=\E[T\mid\text{all red at absorption}]$. The conditioning includes the random initial vertex.
+
+All graphs here are unweighted and strongly connected, without loops or parallel arcs. Opposite arcs are allowed. Take integers $n\ge2$, $1\le D,I\le n-1$ and $M\ge n$. Write $\mathcal G$ for the graphs on $n$ vertices with outdegrees at most $D$, indegrees at most $I$ and at most $M$ arcs. Set
+\[
+ f=\max\{D^{-1/2},I^{-1},(2n-M)_+/n\},\qquad t_+=\max(t,0).
+\]
+Throughout, $r>1$ is fixed. Subscripts on order symbols indicate permitted dependence of constants. Logarithms are natural.
+
+\begin{thm}\label{main}
+There is a choice $G_*\in\mathcal G$ depending only on $n,D,I,M$ such that
+\[
+ c_r f\le\min_{G\in\mathcal G}\eps(G)\le\eps(G_*)\le C_r f .
+\]
+For any sequence of budgets and any prescribed $f\le x=o(1)$ one can choose graphs using just the budgets, $n$ and $x$, with
+\[
+ \eps=\Theta_r(x),\qquad A,F=\Theta_r(n\log n/x^2).
+\]
+For every graph with $\eps\le1/8$, both $A$ and $F$ are at least $c_r n\log n/\eps^2$.
+\end{thm}
+
+Without resource constraints the optimum is $\Theta_r(n^{-1/2})$ at every sufficiently large order. We attain this with maximum indegree $O(\sqrt n)$ and $2n-\Theta(\sqrt n)$ arcs. The matching time guarantee is for $f\le x=o(1)$. Optimality here compares graphs with $\eps=O_r(x)$, for which the lower bound gives $\Omega_r(n\log n/x^2)$. It does not minimize time over the entire budget class. For example, at $M=n$ only the directed cycle is possible. Its red interval changes size by a biased random walk with up probability $r/(r+1)$ at changes, with mean holding times of order $n$. The fixation probability $(1-1/r)/(1-r^{-n})$ is bounded below. The positive drift gives $O_r(n)$ expected changes and fixation requires at least $n-1$, so both times are $\Theta_r(n^2)$.
+
+\paragraph{Prior work.}
+Galanis et al.~\cite[Definition 1.5 and Theorems 1.6 and 6.1]{G} give a family $\Upsilon$ of megastars with extinction at most $(\log n)^{23}/\sqrt n$ at sufficiently large orders represented in the family. Goldberg et al.~\cite[pp.~2--4 and Theorem 1]{O} ask whether this family is optimal among strongly connected digraphs. They establish optimality up to logarithmic factors by proving $\eps>1/(5r\sqrt n)$ for every such digraph. Their family statistic takes the maximum at a represented order and zero at an absent order. Here we minimize at each order and add three resource constraints.
+
+In the notation of \cite[Definition 1.5]{G}, $\Upsilon$ has $m=\ell\ge2$ and $k=\lceil(\log\ell)^{23}\rceil$, so $n=1+\ell(m+k+1)\sim\ell^2$. On those orders \cite[Lemma 7.1, p.~5:85]{G} gives the lower bound $k/(2r(m+k))=\Omega_r((\log n)^{23}/\sqrt n)$ on extinction. Thus on its represented orders this particular family exceeds the unrestricted minimum in Theorem~\ref{main} by a factor of order $(\log n)^{23}$.
+
+Our lower bounds are short consequences of earlier estimates. For the outdegree term we bound the incoming replacement rate by $T_v\ge1/D$ in place of $T_v\ge1/n$ in the proof of \cite[Theorem 1, p.~24]{O}. The indegree and arc terms use summation and counting with their Observation 33. Their Theorems 3 and 7 concern undirected graphs. Tkadlec et al.~\cite[Supplement, pp.~2, 6 and 8, Theorem A(1) and Lemma 1]{T} relate slow absorption to rarely replaced vertices. Their Theorem A(1) gives an $\Omega_r(\log n/\eps)$ lower bound in generations of $n$ steps for $r$-amplifiers under uniform initialization. They denote the unconditional mean absorption time in generations by $\mathrm{FT}$.
+
+For uniform initialization on strongly connected weighted digraphs,
+Correia~\cite[Theorem 3, pp.~2--3]{CT} proves
+$\liminf_{n\to\infty}F/(n\log n)\ge 2/r$ without requiring a positive
+uniform lower bound on the fixation probability. For $\eps\le1/8$ our
+estimate also tracks the dependence on $\eps$. We combine the low-temperature
+estimate of \cite[Lemma 36]{O} with the coverage argument of
+\cite[Section 9.1, p.~24]{C}. The latter step uses only a conditional
+upper bound on the probability of replacing any single marked vertex.
+
+The construction is the main point. The undirected incubators of \cite[Definitions 4--5]{O} use small-set expansion. Correia's undirected construction \cite[Theorem 3 and Section 9, pp.~2, 24--28]{C} already combines levels chosen in the analysis according to $r$, a gate correction for an empty clique, permutation expansion and a time estimate by cuts. For integers $b=b(n)\to\infty$ with $b^2(b+3)\le n$, replacing each edge there by opposite arcs preserves the process. This gives $\eps=\Theta_r(1/b)$ and $A,F=\Theta_r(nb^2\log n)$ using $\Theta(nb)$ arcs, whenever the degree and arc budgets permit. Here a branching structure of gates feeds sparse directed cores. Routing whole buckets between blocks preserves the indegree multiset, and subdivisions adjust the arc count. The resulting graphs reach $x$ of order $n^{-1/2}$ with fewer than $2n$ arcs.
+
+\section{Obstructions}
+Write $p_{uv}=1/d^+(u)$ on arcs and zero elsewhere, $T_v=\sum_u p_{uv}$, and let $e_v$ be extinction from the single red vertex $v$. In continuous time use independent Poisson clocks of rate $p_{uv}$ for ordinary copying and rate $(r-1)p_{uv}$ for extra copies executed only from a red source. The executed events give the discrete process. Both updates preserve inclusion of red sets, as in the coupling of \cite[Lemma 5]{Diaz}. From each nonempty red state one can copy down a directed spanning tree to fixate. Finiteness gives finite mean absorption time. We use the generator $\gen$ of this process to estimate survival probabilities. All time claims in the theorem are in discrete steps.
+
+\begin{lem}\label{cold}
+For $\eps\le 1/8$ there is a set $S$ of at least $n/2$ vertices with $\sum_{u\in S}T_u\le 12r^2 n\eps^2$.
+\end{lem}
+\begin{proof}
+We adapt the two-vertex argument of \cite[Observation 33 and Lemmas 34--36, pp.~22--24]{O}. Their Lemma 36 gives the stronger constant 8 here. First
+\begin{equation}\label{race}
+ e_v\ge T_v/(r+T_v).
+\end{equation}
+For adjacent $u\to v$ the incoming mass at $v$ from sources outside $\{u,v\}$ equals $T_v-p_{uv}$.\footnote{In the two-vertex calculation on p.~23 of \cite{O}, read the denominator of the subtracted term as $d^+(u)$. On $u\to v\to w\to u$ with the additional arc $v\to u$, the residual mass at $v$ is zero. Subtracting $1/d^+(v)$ would give $1/2$.} If $e_u\le1/4$, then $T_u\le r/3$. With only $u,v$ red, the probability that a white vertex replaces $v$ before any red reproduction or replacement of $u$ is at least
+\[
+ \frac{T_v-p_{uv}}{2r+T_u+T_v}\ge1-\frac{4r}{2r+T_v}.
+\]
+This returns to the singleton $u$. Decomposing at the first change from $u$ gives
+\[
+ (1-e_u)T_u\le 4r^2 e_u\sum_v\frac{p_{uv}}{2r+T_v}.
+\]
+Take $S=\{u:e_u\le2\eps\}$. Sum, use $1-e_u\ge3/4$ and $\sum_v T_v/(2r+T_v)\le n\eps$ by \eqref{race}.
+\end{proof}
+
+Every vertex has $T_v\ge1/D$, giving the first lower bound by Lemma~\ref{cold}, with a constant bound if $\eps>1/8$. Since $T_v\le I$ and $\sum_v T_v=n$, \eqref{race} gives $\eps\ge1/(r+I)$. Choose one incoming arc per vertex. At most $M-n$ sources lose any outgoing arc. Each remaining source contributes unit mass, while each chosen arc into $v$ has mass at most $\min(1,T_v)\le(r+1)e_v$. Thus $(2n-M)_+\le(r+1)n\eps$.
+
+\paragraph{Time with conditioning.}
+Assume $\eps\le1/8$. By Lemma~\ref{cold}, at least $\lceil n/4\rceil$
+vertices have $T_v\le48r^2\eps^2$. Their individual replacement
+probabilities given the history are at most $p=48r^3\eps^2/n$ per step,
+since total fitness is at least $n$. As in \cite[eq.~(9.4)]{C}, mark those
+vertices except the initial red vertex and erase each mark on its first
+replacement, even by the same colour.
+
+Here is a stopped version of the coverage argument. Let $M_t$ count
+the marks still present and let $z=(1+p)^{-1}$. Before absorption, if
+$M_t=i\ge1$, at most one mark disappears in the next step, with conditional
+probability at most $ip$. Thus
+\[
+ \E\left[\frac{1}{1+M_{t+1}}\ \middle|\ \mathcal F_t\right]
+ \le \frac{1}{1+i}+\frac{ip}{i(i+1)}=\frac{1+p}{1+i}.
+\]
+The same bound holds at $i=0$. Hence $z^{t\wedge T}/(1+M_{t\wedge T})$
+is a bounded supermartingale. At fixation every initially marked vertex
+has been replaced. By conditional Jensen, stopping and $1+M_0\ge n/4$,
+\[
+ (1-\eps)z^F\le \E[z^T\ind_{\rm fix}]
+ \le \E\frac{z^T}{1+M_T}\le \E\frac{1}{1+M_0}\le 4/n .
+\]
+Now $\log(1+p)\le p$ and $A\ge(1-\eps)F$. Finitely many small orders
+can be absorbed in the constants.
+
+\section{A family at scale $K$}
+Fix an integer $t\ge4$ and set $K=4^t\ge256$ with $2K^2\le n$. We need two elementary existence statements.
+
+\begin{lem}\label{expand}
+For every positive multiple $m$ of five there is a simple loopless digraph with indegree and outdegree four in which every set of size $s\le m/5000$ has at least $2s$ outgoing arcs. On any $a$ labels there are 64 permutations such that for every set of $s\le a/2$ labels at least $8s$ permutation arcs leave it, counting multiplicities.
+\end{lem}
+\begin{proof}
+For the first assertion take independent uniform bijections between every ordered pair of distinct classes in a partition into five equal classes. For any $2s$ specified outgoing positions of a given set of size $s$, sampling without replacement within each bijection bounds the probability that all images lie in the set by $(5s/m)^{2s}$. The probability of a violation is at most
+\[
+ \sum_{1\le s\le m/5000}\binom ms 2^{4s}(5s/m)^{2s}
+ \le\sum_{1\le s\le m/5000}(400e\,s/m)^s<1.
+\]
+For independent uniform permutations a violation requires at least $56s$ internal images. The same argument gives the bound
+\[
+ \sum_{1\le s\le a/2}\binom as\binom{64s}{8s}(s/a)^{56s}
+ \le\sum_{s\ge1}\big[e(8e)^8 2^{-55}\big]^s<1 .
+\]
+Both auxiliary graphs have equal incoming and outgoing cut sizes.
+\end{proof}
+
+\paragraph{Blocks.}
+Divide the vertices as evenly as possible into $a=\lfloor n/(2K^2)\rfloor$ blocks, of sizes $2K^2\le n_j\le4K^2$. Each block has a hub and levels $i=0,\ldots,t$. At level $i$ put
+\[
+ g_i=K/4^i,\quad D_i=5\cdot2^i,\quad
+ m_i=g_iD_i,\quad d_i=D_i+\ind_{\{i<t\}} .
+\]
+There are $g_i$ gates and a core $C_i$ of $m_i$ vertices carrying the first graph of Lemma~\ref{expand}. Each core vertex also points to its hub. Partition the core equally among its gates, each gate pointing to its $D_i$ assigned vertices. Each gate below the top points also to a parent at the next level, with four children per parent. Write
+\[
+ g=\sum g_i=(4K-1)/3,\quad h=\tfrac15\sum m_i=2K-\sqrt K,\quad m=5h .
+\]
+Reserve $64K$ vertices for a path. The remaining $b_j=n_j-1-g-m-64K$ vertices form the outer set $B_j$. We have $K^2\le b_j\le4K^2$. The hub points precisely to $B_j$.
+
+\paragraph{Connections.}
+Correia~\cite[Section 9.2, p.~25, eq.~(9.5)]{C} uses permutations of gates with low-degree vertices joining the paired gates. Here the permutations act on block labels. Partition each $B_j$ as evenly as possible into $K$ numbered buckets, each of size $b'\in[K,4K]$. Number the bottom gates in each block the same way. Divide the numbers into 64 equal groups and assign to each group one permutation from Lemma~\ref{expand}. Every vertex in a bucket points to the correspondingly numbered bottom gate in the image block. In each source block subdivide one such arc by the entire reserved path. Call its original source exceptional.
+
+Every bottom gate receives one whole bucket, with a path endpoint replacing one source in a subdivided bucket. Changing the permutations preserves the indegree multiset, each outdegree and the arc count. A particular gate can receive a different bucket size. Even with repeated permutations or fixed labels the physical arcs are simple and loopless. Every block arc can be followed from hub to hub. The balanced permutation cuts ensure strong connectivity between hubs, also trivial for one block. Every vertex reaches a hub and is reachable from some hub.
+
+The maximum outdegree is at most $4K^2$ and maximum indegree at most $10K$. Counting by source block, the arc total $E_j$ and its deficit are
+\begin{equation}\label{count}
+ E_j=2b_j+64K+6m+g-1,\qquad
+ 2n_j-E_j=64K-4m+g+3>24K .
+\end{equation}
+In particular the deficit is of order $n/K$ over the whole graph. All choices can be made by finite search in a fixed order, independently of $r$.
+
+\section{Neutral weights and survival}
+A useful form of the neutral fixation equations \cite[eq.~(14), p.~20]{BNT} is
+\begin{equation}\label{neutral}
+ T_u w_u=\sum_v p_{uv}w_v,\qquad 0<w_u\le W .
+\end{equation}
+The arc capacities $p_{uv}w_v$ then have equal inflow and outflow across every cut. Both the directed balance equation and this cut identity are explicit in Correia~\cite[p.~3, eqs.~(2.1)--(2.2)]{CT}. For red set $S$ put $Z=w(S)$. Extinction from $S$ is at most $r^{-Z/W}$. Indeed, for $0\le x\le1$,
+\[
+ r(1-r^{-x})\ge(r-1)x\ge r^x-1.
+\]
+For the ordinary process from any red set $S$, the relative generator
+drift of $r^{-Z/W}$ is therefore at most
+\[
+ \frac{r-1}{W}\left(\sum_{u\notin S,\,v\in S}p_{uv}w_v
+                   -\sum_{u\in S,\,v\notin S}p_{uv}w_v\right)=0.
+\]
+Stop this bounded supermartingale at absorption, where it equals one
+on extinction. This adapts the undirected argument of
+\cite[Lemma 15, p.~10]{GLR} by balancing entire cuts.
+Here $W$ is an upper bound on the weights. Correia's product
+submartingale \cite[p.~3, eq.~(2.3)]{CT} uses minimum weight one and
+gives an upper bound on fixation. To see why the normalization matters,
+take the three-vertex graph in the footnote to Lemma~\ref{cold}.
+The weights at $u,v,w$ normalized to minimum one are $1,3/2,2$.
+For $r=16$ a lone red $w$ dies before reproducing with probability
+$1/33$, exceeding $16^{-2}$. Thus the extinction bound cannot in
+general use the minimum in place of $W$.
+
+\begin{lem}\label{weights}
+The constructed graph admits \eqref{neutral} with $W=2$ and $w_v\ge1/2$ on all outer sets.
+\end{lem}
+\begin{proof}
+Give each hub weight $1/h$ and each level-$i$ core vertex weight $d_i/(5h)$. The latter has incoming rate $4/5+1/d_i$, which verifies its equation. Define the common flow $F_i=T_u w_u$ at level-$i$ gates by
+\[
+ F_{t+1}=0,\qquad F_i=D_i/(5h)+F_{i+1}/4 .
+\]
+The parent has incoming rate $4/d_i$, giving exactly the second term. Thus $F_0=1/K$ and $F_i\le2D_i/(5h)$ by summing the geometric series. A gate at $i\ge1$ has weight $d_{i-1}F_i/4\le 3\cdot4^i/(2h)\le3/2$.
+
+A bottom gate served by a bucket of size $b'$ has weight $1/(Kb')$. Every path vertex has its terminal gate's weight. Each vertex of this bucket in block $j$ has weight $b_j/(Kb')\in[1/2,2]$, including the exceptional source. The bucket has total weight $b_j/K$, so the mean outer weight is one. The hub has incoming rate $h$, completing the verification.
+\end{proof}
+
+\begin{prop}\label{survival}
+Extinction under uniform initialization is $O_r(1/K)$, uniformly in the number of blocks.
+\end{prop}
+\begin{proof}
+It suffices to consider $K$ sufficiently large depending on $r$, and a nonexceptional outer start $x$ in block $j$. All omitted starts have total mass $O(1/K)$. Choose a fixed level $i$ with
+\[
+ \gamma=2(r-1)/5-1/D_i>0,\qquad
+ q=(2/5+1/D_i)/(2r/5)<1 .
+\]
+Eventually $i<t$. Only this choice in the analysis depends on fitness.
+
+\paragraph{Reaching the core.}
+Follow the bucket of $x$ to its target block. Let $X$ count red vertices in its $C_i$ and set $U=\lfloor m_i/5000\rfloor=\Theta_r(K)$. For $1\le X<U$ the internal cut has $e\ge2X$ arcs in each direction. The rates of increase and decrease satisfy
+\[
+ \lambda_+\ge re/5,\quad \lambda_-\le e/5+X/d_i,\quad
+ \lambda_+-\lambda_-\ge\gamma X,\quad \lambda_-\le q\lambda_+ .
+\]
+Thus $\gen q^X\le0$ there. These are full-state estimates.
+
+Let $J_0,\ldots,J_i$ indicate red gates on the ancestral path from the target gate. Until $x$ turns white, dropping the extra red copying rates gives
+\[
+ \gen J_0\ge1-b'J_0,\qquad
+ \gen J_l\ge(J_{l-1}-4J_l)/d_{l-1}\quad(1\le l\le i).
+\]
+Consequently
+\[
+ P=J_0/b'+\sum_{l=1}^i4^{l-1}d_{l-1}J_l
+ \quad\text{satisfies}\quad
+ 0\le P\le C_r,\qquad \gen P\ge1/b'-4^iJ_i .
+\]
+This telescoping sum replaces the single gate term in \cite[Section 9.4, Step 1, p.~27]{C}. Stop at time $\tau$ when $x$ turns white or $X$ reaches $U$. Use
+\[
+ V=X/K+1-q^X+\alpha\ind_{\{X=0\}}P,
+ \quad \alpha C_r\le(1-q)/2,\quad \alpha4^i\le(1-q)/4
+\]
+with $\alpha>0$ fixed. At positive $X$ the drift is at least $\gamma/K$, since a return to zero only adds a nonnegative term. At zero, entry to 1 has rate at least $rD_iJ_i/d_i\ge J_i/2$ and increases $V$ by at least $(1-q)/2$. Gate changes are separate jumps. Thus
+\[
+ \gen V\ge(1-q)J_i/4+\alpha(1/b'-4^iJ_i)\ge\alpha/(4K).
+\]
+Integrating to $\tau$ truncated at deterministic times and using boundedness of $V$ gives $\E\tau=O_r(K)$. The hazard of losing $x$ is at most $1/b_j$, so failure costs $O_r(1/K)$.
+
+\paragraph{Returning to an outer set.}
+In the target block write $J$ for the red hub indicator, $Y$ for the red outer count and $b$ for its outer size. Set $L=\lceil4\log K/\log r\rceil$. If $Y<L$ upon reaching $U$, stop after an additional time $\sigma$ when $Y=L$ or $X\le u=\lfloor U/2\rfloor$. Up to this stop,
+\[
+ \gen(Y+J/(2h))\ge
+ \begin{cases}
+ r(1-L/b)-1/2,&J=1,\\
+ -L/b+rX/(10h),&J=0 .
+ \end{cases}
+\]
+The hub loses red at rate at most $h$ and gains red at rate at least $rX/5$ when white. Both lower bounds are positive constants depending only on $r$ for large $K$, giving $\E\sigma=O_r(L)$.
+
+At $X\ge U$, the total downward rate is at most $m_i$ because $4/5+1/d_i\le1$. Together with the drift bound below $U$ this gives
+\[
+ \Prob(X_\sigma\le u)\le q^{U-u}+m_i q^{U-1-u}\E\sigma=O_r(1/K).
+\]
+Indeed, apply the stopped drift identity to $q^{X-u}$. Its drift is nonpositive for $u<X<U$ and at most $m_i q^{U-1-u}$ for $X\ge U$. No expansion for large sets is needed. At $Y\ge L$, Lemma~\ref{weights} bounds subsequent extinction by $r^{-L/4}\le1/K$. The estimates allow source and target blocks to coincide.
+\end{proof}
+
+\section{Time from an arbitrary initial state}
+For weights satisfying \eqref{neutral} with $W=2$, write
+\[
+ Q(S)=\sum_{u\in S,v\notin S}p_{uv}w_v,\quad Z_*=w(V),\quad y=\min(Z,Z_*-Z).
+\]
+We have $Q(S)=Q(V\setminus S)$. The following argument uses the exponential of the negative logarithmic potential of \cite[Section 9.3, Lemma 9.2, pp.~26--27]{C} to obtain a tail bound.
+
+\begin{lem}\label{tail}
+Suppose every nontrivial cut satisfies $Q(S)\ge\eta(1+y)$ with $\eta>0$. From every initial state, for constants $c_r,L_0>0$ and all integers $t\ge0$,
+\[
+ \Prob(T>t)\le(1+2n/L_0)^2\exp(-c_r\eta t/n),
+ \qquad \E T=O_r(n\log n/\eta).
+\]
+\end{lem}
+\begin{proof}
+Choose $L_0>2$ so $c'=r/(1+2/L_0)^2-(1+2/L_0)^2>0$. For
+\[
+ R(z)=\frac{L_0+Z_*-z}{L_0+z},\qquad
+ -R'(z)=\frac{2L_0+Z_*}{(L_0+z)^2},
+\]
+the magnitude of the derivative along a jump differs from its starting magnitude by a factor between $(1+2/L_0)^{-2}$ and $(1+2/L_0)^2$. The expected positive and negative parts of the change in $Z$ are respectively $rQ(S)$ and $Q(S)$ divided by $n+(r-1)|S|$. Hence the expected decrease of $R$ before absorption is at least
+\[
+ \frac{c'|R'(Z)|Q(S)}{rn}\ge\frac{c_r\eta}n R(Z),
+\]
+since $|R'|/R=1/(L_0+Z)+1/(L_0+Z_*-Z)\ge1/(L_0+y)$. Set $R$ to zero upon absorption, which only increases the decrease. Iterate and use $(1+2n/L_0)^{-1}\le R\le1+2n/L_0$ before absorption. Summing the minimum of the tail bound and one proves the mean estimate.
+\end{proof}
+
+\begin{lem}
+For the graphs of Section 3, one may take $\eta=1/(652K^2)$.
+\end{lem}
+\begin{proof}
+Let $s$ be the smaller number of hubs of either colour. We prove
+\[
+ s\le80Q(S),\qquad y\le 8K^2(s+Q(S)).
+\]
+We bound the congestion of two routings separately, using the same arc capacities for each. First send $1/K$ per bucket from the source hub to the target hub. Split equally among the $b'$ outer vertices, then follow their paths to the gate. All these arcs carry exactly their capacity $1/(Kb')$. Send the combined flow through one assigned core vertex to the target hub. Both remaining arcs have capacity $1/(5h)\ge1/(10K)$. Different buckets use distinct gates and distinct chosen vertices. The congestion is at most ten. Each permutation arc represents $K/64$ buckets and hence carries $1/64$, and at least $8s$ such arcs lead from red to white by expansion and balance. Thus $10Q(S)\ge s/8$.
+
+For the second routing, give each nonhub a demand equal to its weight. Route from the local hub to each outer vertex directly and to each path vertex via the exceptional vertex. The ratio of load to capacity on the exceptional first arc is $b_j+64K$, on other first arcs $b_j$, and on the path at most $64K$, all at most $4K^2$. Core vertices send their demands directly to the hub, and gates send theirs via one assigned core vertex each. On these arcs capacity is $1/(5h)$ and at most two demands of at most two use any arc, giving congestion at most $40K\le4K^2$. Each demand between unlike colours crosses the cut.
+
+Counting both directions, the total weight of vertices differing in colour from their hub is at most $4K^2(Q(S)+Q(V\setminus S))=8K^2Q(S)$. Blocks whose hubs have the minority hub colour weigh at most $8K^2s$ in total. Adding the two bounds controls the weight of that colour and hence $y$.
+
+Finally every arc has capacity at least $1/(4K^2)$. For parent arcs use $F_{i+1}/4\ge D_{i+1}/(20h)$, and for internal core arcs use $d_i/(25h)\ge1/(5h)$. Strong connectivity gives $1\le4K^2Q(S)$. Adding to $y\le648K^2Q(S)$ proves the claim.
+\end{proof}
+
+\paragraph{Conditioning from any nonempty start.}
+In fact the constructed graphs satisfy $\E[T\mid\text{fixation}]=O_r(nK^2\log n)$ from \emph{every} nonempty red set. Each vertex has an incoming arc of capacity at least $1/(4K^2)$, so its weight is at least that large. The supermartingale of Section 4 gives fixation probability at least $1-r^{-1/(8K^2)}\ge c_r/K^2$. Dividing the tail bound of Lemma~\ref{tail} by this lower bound costs only a polynomial factor since $K^2\le n$. Summing as before proves the assertion.
+
+\paragraph{Why permutations matter.}
+If every bucket went to the next block on a cycle, the survival proof would still work. For an even number of equal blocks, colouring half the consecutive blocks red would give $Q=1$ but $y\ge aK^2/2$. Thus this simpler connection cannot give the same cut bound uniformly in $a$.
+
+\section{Choosing the scale}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Set
+\[
+ R_0=\min\{\sqrt D/2,\ I/10,\ n/(2n-M)_+\},
+\]
+interpreting the last quotient as infinity for zero denominator. Then $f\le1/R_0\le10f$. For $R_0<256$ take a directed cycle, since $f>1/2560$. Otherwise take the largest power of four at most $R_0$. It satisfies $1/K\le40f$ and $2K^2\le n$. Degrees fit and \eqref{count} gives $2n-\abs{E(G)}>24Ka\ge6n/K\ge(2n-M)_+$. Proposition~\ref{survival} gives the upper bound, increasing the constant for bounded $K$. With no constraints beyond simplicity $K=\Theta(\sqrt n)$.
+
+For any prescribed $f\le x=o(1)$ take the largest power of four at most $1/(10x)$. Eventually $K\ge256$, $K\le R_0$ and $K=\Theta(1/x)$. The actual outdegree bound $4K^2$ gives $\eps=\Omega_r(1/K)$, matching Proposition~\ref{survival}. The tail and cut estimates give $A=O_r(nK^2\log n)$, and $F\le A/(1-\eps)$. The lower bounds of Section 2 finish the proof.
+\end{proof}
+
+\paragraph{Finite checks.}
+For example, at $K=256$ each block has $g=341$ gates and $m=2480$
+core vertices. Equation~\eqref{count} gives $2n_j-E_j=6808$, independent
+of the block size. Summing the recursion for the gate flows gives
+$F_0=(1+1/2+1/4+1/8+1/16)/496=1/256$. The constants in the theorem concern fixed fitness, and the proof gives no uniform estimate as $r$ decreases to one.
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BNT} D. A. Brewster, M. A. Nowak and J. Tkadlec.
+Fixation times on directed graphs. \emph{arXiv:2308.02762v2} (2024).
+\url{https://arxiv.org/abs/2308.02762v2}. Journal version \url{https://doi.org/10.1371/journal.pcbi.1012299}. Citations use the preprint numbering.
+\bibitem{C} T. Correia. Sharp asymptotics of minimum fixation probability and optimal amplification speed in evolutionary graph theory. Preprint, v2.0 (15 December 2026).
+\url{https://doi.org/10.5281/zenodo.25260294}. The equation numbers (9.4) and (9.5) refer to this version. They correspond to (39) and (40) in the source dated 12 December 2026 at
+\url{https://raw.githubusercontent.com/Toolbloxindex/solved-problems/d8e7320/research/evo-moran-sharp-asymptotics/paper.tex}.
+\bibitem{CT} T. Correia. Temperature amplification, worst starting sites, and conditional fixation time in the Moran birth--death process. Preprint, v1.0 (16 December 2026).
+\url{https://doi.org/10.5281/zenodo.25288343}.
+\bibitem{Diaz} J. D\'iaz, L. A. Goldberg, D. Richerby and M. Serna.
+Absorption time of the Moran process. \emph{arXiv:1311.7631v3} (2014).
+\url{https://arxiv.org/abs/1311.7631v3}.
+\bibitem{G} A. Galanis, A. G\"obel, L. A. Goldberg, J. Lapinskas and D. Richerby.
+Amplifiers for the Moran process. \emph{J. ACM} \textbf{64}(1), Article 5 (2017).
+\url{https://doi.org/10.1145/3019609}. Preprint \url{https://arxiv.org/abs/1512.05632v2}. Numbering follows the journal article.
+\bibitem{O} L. A. Goldberg, J. Lapinskas, J. Lengler, F. Meier, K. Panagiotou and P. Pfister.
+Asymptotically optimal amplifiers for the Moran process.
+\emph{arXiv:1611.04209v4} (2018).
+\url{https://arxiv.org/abs/1611.04209v4}. Journal version \url{https://doi.org/10.1016/j.tcs.2018.08.005}. Citations use the preprint numbering.
+\bibitem{GLR} L. A. Goldberg, J. Lapinskas and D. Richerby.
+Phase transitions of the Moran process and algorithmic consequences.
+\emph{arXiv:1804.02293v4} (2019).
+\url{https://arxiv.org/abs/1804.02293v4}. Journal version \url{https://doi.org/10.1002/rsa.20890}. Citations use the preprint numbering.
+\bibitem{T} J. Tkadlec, A. Pavlogiannis, K. Chatterjee and M. A. Nowak.
+Fast and strong amplifiers of natural selection. \emph{Nature Communications} 12 (2021), 4009. Supplementary information, pp.~2--8. \url{https://doi.org/10.1038/s41467-021-24271-w}.
+\url{https://cs.au.dk/~pavlogiannis/publications/papers/nat_comm21_SI.pdf}.
+\end{thebibliography}
+\end{document}

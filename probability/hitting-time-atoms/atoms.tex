@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\evensidemargin}{0.1in}
+\setlength{\textheight}{8.85in}
+\setlength{\topmargin}{-0.36in}
+\usepackage{amsmath,amssymb,amsthm}
+\ifdefined\pdfstartlink
+\pdfinfo{/Title (Atoms of hitting times in reversible chains and the role of the target degree)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]} user {/Subtype /Link /A << /S /URI /URI (#1) >>}#2\pdfendlink}
+\else
+\newcommand{\href}[2]{#2}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\Phi}
+\newcommand{\mnorm}[2]{\|#1\|_{#2}}
+\newcommand{\lp}{\log^+}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Atoms of hitting times in reversible chains\\[5pt]
+and the role of the target degree\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\medskip
+\begin{abstract}
+Zixuan He established the square-root logarithmic upper bound for
+the atoms of hitting times on graphs of fixed maximum degree. We
+determine the dependence on the degree uniformly and need to bound
+only the degree of the target. For simple random walk on connected
+simple graphs with $n$ vertices and target degree at most $D$, the
+largest value of $t\PP_x(\tau_y=t)$ has order
+$\sqrt{\log n}+(1+\log D)/\log(e(1+\log D))$ for $3\le D<n$.
+The same order holds under a maximum degree constraint.
+Chiclana's tree gives the degree term. We realize the square-root term on simple cubic graphs of every sufficiently large even order.
+We prove a localized $L^p$ bound for the hitting distribution of a set in a finite reversible chain. A conditional path estimate selects edges on which two martingale differences compare hitting probabilities two steps apart. This recovers discrete atoms from a Poisson average without a holding assumption.
+On simple graphs we also determine the extremal orders for visits to new vertices and for hitting in an interval of length $n$.
+\end{abstract}
+
+\section{Questions and results}
+Write $\tau_B=\inf\{j\ge0:X_j\in B\}$, with $\inf\varnothing=\infty$, and $\tau_y=\tau_{\{y\}}$. All discrete times in bounds on atoms are positive integers. Logarithms are natural. Write $\lp u=\max(0,\log u)$ for $u>0$ and
+\[
+ \ph(u)=\frac{u}{\log(eu)}\qquad(u\ge1).
+\]
+All comparison constants are absolute. Our graphs are finite, connected, simple and undirected, and the walk chooses a neighbor uniformly. Write $d$ for degree and $\Delta$ for maximum degree.
+
+Norris, Peres and Zhai \cite[Theorem 1.2 and Conjecture 7.1]{NPZ} bounded $t\PP_x(\tau_y=t)$ by $4e\log n$ on graphs of order $n$. They asked for a square-root improvement in terms of the stationary mass of the starting state in reversible chains. Chiclana \cite[Proposition 1.4 and Remark 7.2]{Ch} gave a counterexample and asked whether the graph bound of order $\sqrt{1+\log n}$ holds at bounded degree. For ordinary simple random walk with maximum degree $D$, Zixuan He \cite[Theorem 1, (1)]{He} proved
+\[
+ t\PP_x(\tau_y=t)\lesssim D\sqrt{\max\{2,\log(1/\pi(x))\}}.
+\]
+This answers the fixed-maximum-degree question at exact integer times, including on bipartite graphs. We study how the optimum depends jointly on $n$ and $D$, and what changes if only the target degree is constrained.
+
+\begin{theorem}\label{graph}
+Let $n\ge2$, $x\ne y$, and $H=1+\lp(d(y)/d(x))$. Then
+\begin{equation}\label{eq:graph}
+ t\PP_x(\tau_y=t)\lesssim
+ \sqrt{1+\log\min(n,t)}+\ph(H).
+\end{equation}
+For $t\ge n$ the first term alone suffices.
+\end{theorem}
+
+\begin{theorem}\label{extreme}
+For integers $3\le D\le n-1$, let $M_\Delta(n,D)$ and $M_y(n,D)$ be the suprema of $t\PP_x(\tau_y=t)$ over all graphs of order exactly $n$, distinct vertices $x,y$, and times $t$, subject respectively to $\Delta\le D$ and $d(y)\le D$. Then
+\[
+ M_\Delta(n,D)\asymp M_y(n,D)\asymp
+       \sqrt{\log n}+\ph(1+\log D).
+\]
+Restricting the supremum to cubic graphs gives order $\sqrt{\log n}$ for all sufficiently large even $n$.
+\end{theorem}
+In particular the unrestricted graph extremum has order $\log n/\log\log n$ as $n\to\infty$. Theorem~\ref{graph} also gives an absolute square-root logarithmic bound on all regular graphs, irrespective of their degree.
+
+For the next result let $P$ be a finite transition matrix reversible with respect to a strictly positive stationary probability $\pi$. We allow reducibility, periodicity and self-loops. Take a nonempty set $B$ and $x\in S=B^c$. Define
+\[
+ b=\sum_{z\in S}\pi(z)P(z,B),\qquad V_s=\min\{\pi(S),sb\}\quad(s>0).
+\]
+If $b=0$, every row from $S$ assigns zero mass to $B$, so hitting is impossible. Assume $b>0$ below. The norm $\|\cdot\|_{p,\pi}$ uses the restriction of $\pi$ to $S$, with no renormalization.
+
+\begin{theorem}\label{core}
+Set $f_t(z)=\PP_z(\tau_B=t)$ on $S$. For every real $2\le p<\infty$,
+\begin{equation}\label{eq:core}
+ t\|f_t\|_{p,\pi}\le C V_t^{1/p} G(p,t),\qquad
+ G(p,t)=\sqrt p+\ph(p)\min\{1,p/t\}.
+\end{equation}
+Consequently, with $L=2+\lp(V_t/\pi(x))$,
+\begin{equation}\label{eq:point}
+ t\PP_x(\tau_B=t)\lesssim \sqrt L+\ph(L)\min\{1,L/t\}.
+\end{equation}
+\end{theorem}
+
+The two terms in \eqref{eq:point} are needed in different regimes. Section~\ref{examples} gives weighted paths realizing the order of the second at the earliest possible hit and of the first for times much larger than $L^2$. We do not claim a matching example for each pair $(L,t)$.
+
+\begin{theorem}\label{window}
+On graphs of order exactly $n$, write $S_t=\{X_t\notin\{X_0,\ldots,X_{t-1}\}\}$. For all sufficiently large $n$,
+\[
+ \sup_{G,x,t\ge1}\frac tn\PP_x(S_t)\asymp\sqrt{\log n},
+ \qquad
+ \sup_{G,x\ne y,t>n}\frac tn\PP_x(t\le\tau_y\le t+n)
+ \asymp\sqrt{\log n}.
+\]
+The suprema are taken separately.
+\end{theorem}
+
+\subsection*{Relation to the original questions}
+We use the preprint numbering. Chiclana \cite[pp.~3 and 13]{Ch} refers to Conjectures 7.1 and 7.2 of \cite{NPZ} as Conjectures 6.1 and 6.2 of the published paper.
+\begin{itemize}
+\item The first conjecture asks for a uniform upper bound of order $\sqrt{\max(1,\log(1/\pi(x)))}$ on the normalized atom in every finite reversible chain. Theorem~\ref{core} gives a time-dependent replacement. In particular $V_t\le1$, and the short-time correction allows the known counterexamples. The state-count estimate $\sqrt{2n}$ for $t\ge4n+4$ in \cite[Theorem 1.3]{NPZ} can still be stronger when $\pi(x)$ is very small. A set target alone is a routine extension by identifying its states and using stationary conditional weights for the outgoing row.
+\item Chiclana's question \cite[pp.~2, 13--14, (7.2)]{Ch} concerns a single atom. A lower bound on variance still allows a large atom and a long tail. He \cite[pp.~1--2]{He} resolves the bounded-degree question and notes that the degree-four examples of \cite{NPZ} give the matching order in $n$ when degree four is allowed. The dependence on $D$ is left undetermined there. Section~\ref{other} compares the operator estimate of He with a bound for the positive vector that occurs in the hitting problem.
+\item Holroyd's conjecture \cite[Conjecture 7.2]{NPZ} asks for $O(n/t)$ on $[t,t+n]$ for $t>n$ in arbitrary $n$-state chains. On bounded-degree trees, Chiclana \cite[Proposition B.1]{Ch} obtains mass $\gtrsim1/\sqrt{\log n}$ at $t\asymp n\log n$ along a sequence. This disproves the conjecture and already gives the normalized lower order in Theorem~\ref{window}. Our interval result concerns simple graphs. The optimum over arbitrary chains is outside its scope.
+\item For new vertices, Norris, Peres and Zhai \cite[Theorem 1.2 and Claim 5.2]{NPZ} give a logarithmic upper bound after normalization and a square-root logarithmic lower bound along a sequence. For both parts of Theorem~\ref{window}, we give the lower bounds at every sufficiently large order. The upper bounds follow by summing the long-time spectral estimate in Proposition~\ref{spectral}.
+\end{itemize}
+
+\subsection*{Strategy}
+Analyticity bounds a Poisson average of the hitting distribution. A single coefficient near the mean has weight of order $t^{-1/2}$. To avoid paying that loss, we show that in the persistence argument at least $\sqrt{m/R}/128$ same-parity indices contribute under a common initial measure, counting the original time. We first compare a norm at time $t$ to a higher norm at half the time. Either induction suffices, or a bound on that higher norm pays for a change of measure on paths. On the paths conditioned to hit at time $t$, a logarithm of edge-mass ratios telescopes. The resulting set of comparable edges works for every later time. Two martingales then yield the required persistence.
+
+\section{A localized Poisson average}\label{analytic}
+Write $K=P|_{S\times S}$, $A=I-K$, $q=A\one$, so $q(z)=P(z,B)$ and $f_s=K^{s-1}q$ for integer $s\ge1$. The kernel $K$ is substochastic and reversible on $S$. In particular $\pi|_S K\le\pi|_S$. Jensen's inequality, assigning the missing mass value zero, gives contraction in every $L^r$, $1\le r\le\infty$. Positive rescaling of the measure preserves these properties.
+
+\begin{lemma}\label{heat}
+Let $T_z=\exp(-zA)$ and $g_s=T_sq$ for $s>0$. For $2\le p<\infty$,
+\[
+ \|AT_s\|_{p\to p}\le 2\sqrt p/s,\qquad
+ g_s=\sum_{j\ge0}e^{-s}\frac{s^j}{j!}f_{j+1},\qquad
+ \|g_s\|_{p,\pi}\le 7\sqrt p\,V_s^{1/p}/s.
+\]
+\end{lemma}
+\begin{proof}
+The operator estimate follows from the classical contractive sector theorem. The scalar sector inequality below is due to Liskevich and Perelmuter \cite[Lemma 2.2]{LP}. We follow the segment and derivative proof of Haase, Kunstmann and Vogt \cite[Theorem 1 and Lemmas 2--3]{HKV}, including the killing term as in the finite-matrix argument of He \cite[Section 2, (2)]{He}. We include the details to keep track of constants before localizing to $V_s$. For $F(w)=|w|^{p-2}w$ on $\mathbb C$, put $D=(u-v)\overline{F(u)-F(v)}$. Then
+\[
+ \Re D\ge0,\qquad |\Im D|\le\frac{p-2}{2\sqrt{p-1}}\Re D .
+\]
+Indeed, integrate the derivative on the segment from $v$ to $u$. In radial and tangential coordinates at a nonzero point $w$, write the increment as $(r,h)$. The derivative is $|w|^{p-2}\operatorname{diag}(p-1,1)$. Removing the common factor, the real part is $(p-1)r^2+h^2$ and the absolute imaginary part is $(p-2)|rh|$. The claimed sector is convex. At zero use the zero derivative for $p>2$ and the identity for $p=2$.
+
+By detailed balance the form $\sum_i\pi_i(Aw)_i\overline{F(w_i)}$ is the sum of these edge terms with weights $\pi_i K_{ij}/2$ and the nonnegative number $\sum_i\pi_i q_i|w_i|^p$. Thus for $|\Im z|\le\Re z/\sqrt p$, the real part of $z$ times the form is nonnegative. Along $w=T_{uz}w_0$ the derivative of $\|w\|_{p,\pi}^p$ in real $u$ is $-p$ times that real part. Hence $T_z$ is contractive in this sector. The disk centered at $s$ of radius $s/(2\sqrt p)$ lies inside it. Cauchy's derivative estimate gives the first assertion.
+
+Expanding $T_s=e^{-s}\exp(sK)$ proves the positive series and shows that $T_s$ is substochastic. The function
+\[
+ 0\le\one-T_s\one=\int_0^s T_uq\dd u\le1
+\]
+has integral at most $V_s$, since $\pi|_S T_u\le\pi|_S$. Its norm is at most $V_s^{1/p}$. Now $g_s-g_{2s}=AT_s(\one-T_s\one)$ and $\|g_{2^js}\|_{p,\pi}\to0$ by the derivative bound applied to $\one$. Summing the differences and using $V_{2^js}\le2^j V_s$ gives a constant at most $2/(1-2^{-1/2})<7$. This argument also covers closed components on which survival never decays.
+\end{proof}
+
+\section{From the average to an atom}\label{depoisson}
+We prove \eqref{eq:core} by strong induction on $t$, simultaneously for all $p\ge2$ finite. Throughout this section use
+\[
+ \mu=\pi|_S/V_t,\quad a=\|f_t\|_{p,\mu},\quad
+ m=\lfloor t/2\rfloor,\quad \ell=t-m.
+\]
+Either $\mu(S)=1$ or $\int f_s\dd\mu\le b/V_t=1/t$ for every integer $s\ge1$. In both cases $a\le1$, since $0\le f_t\le1$. The assertion is immediate for $t<4$ or $ta\le1$. Henceforth $t\ge4$ and $ta>1$.
+
+If $\|f_\ell\|_{2p,\mu}>16a$, the induction hypothesis gives
+\[
+ ta<\frac{t}{16\ell}\left(\frac{V_\ell}{V_t}\right)^{1/(2p)}
+             C G(2p,\ell)\le C G(p,t).
+\]
+Here $\ph(2p)\le2\ph(p)$ and $\min(1,2p/\ell)\le4\min(1,p/t)$. In the remaining case contraction gives
+\begin{equation}\label{eq:twop}
+ \|f_s\|_{2p,\mu}\le16a\qquad(s\ge\ell).
+\end{equation}
+In particular this holds for every future time used below.
+
+\subsection{The initial measure and the edge comparison}
+Put $p'=p/(p-1)$, $h_0=(f_t/a)^{p-1}$, $\rho_0(i)=\mu_i h_0(i)$ and
+\[
+ \rho_j=\rho_0 K^j,\qquad h_j=K^j h_0.
+\]
+Then $h_j$ is the density of $\rho_j$ with respect to $\mu$ by reversibility, $\|h_j\|_{p',\mu}\le1$, and $\rho_0 f_t=a$. Also $\rho_0\one\le1$. For $\mu(S)=1$ this is H\"older's inequality. Otherwise $\int f_t/a\dd\mu\le1/(ta)<1$ and $\int(f_t/a)^p\dd\mu=1$, so interpolation gives the claim for the power $p-1$, including $p=2$.
+
+For $1\le j\le m$ and $u,v\in S$ set
+\[
+ M_j(u,v)=\rho_{j-1}(u)K(u,v),\qquad N_j(u,v)=\rho_j(v)K(v,u).
+\]
+Where $M_j>0$ we have $N_j>0$ and $M_j/N_j=h_{j-1}(u)/h_j(v)$. For each $j$,
+\begin{equation}\label{eq:edge}
+ \sum_{u,v}M_j(u,v) f_{t-j}(v)=\rho_j f_{t-j}=a.
+\end{equation}
+The identity is asserted for the forward mass. With $N_j$ in its place the sum is $a-\rho_j(q f_{t-j})$.
+
+\begin{lemma}\label{keep}
+Under \eqref{eq:twop}, put $R=\exp(1+28p/t)$. There is a set $\mathcal E$ of triples $(j,u,v)$ such that
+\[
+ M_j\le R N_j\quad\text{on }\mathcal E,\qquad
+ \sum_{\mathcal E}M_j(u,v) f_{t-j}(v)\ge ma/2 .
+\]
+\end{lemma}
+\begin{proof}
+Start with mass $\rho_0$ on $S$ and put the missing mass $1-\rho_0{\bf1}$ at an absorbing cemetery state $\partial$ at time zero. Send each lost transition to $\partial$. Let $\mathbb Q$ be the law conditioned on first entering $\partial$ at step $t$, that is, on $\inf\{j\ge0:X_j=\partial\}=t$. This event excludes paths started at $\partial$ and has probability $\rho_0 K^{t-1}q=a$. The mass of edge $(u,v)$ at step $j$ under $\mathbb Q$ is $M_j(u,v)f_{t-j}(v)/a$. On this support put $r_j=\log(M_j/N_j)$. Pathwise,
+\[
+ \sum_{j=1}^m r_j=\log h_0(X_0)-\log h_m(X_m).
+\]
+The initial density under $\mathbb Q$ is $(f_t/a)^p$. Applying Jensen to $\log((f_t/a)^p)$ yields
+\[
+ \EE_{\mathbb Q}\log h_0(X_0)
+ \le\frac{p-1}{p}\log\int(f_t/a)^{2p}\dd\mu
+ \le 2(p-1)\log16.
+\]
+The density at $m$ is $h_m f_\ell/a$. Hence
+\[
+ -\EE_{\mathbb Q}\log h_m(X_m)
+ \le\log\EE_{\mathbb Q}\frac1{h_m(X_m)}
+ \le\log\int f_\ell/a\dd\mu\le\log16.
+\]
+The last step uses \eqref{eq:twop} if $\mu$ is a probability and $1/(ta)<1$ otherwise. For the negative part use $M_j(r_j)_-\le N_j/e$ and $\sum_u N_j(u,v)\le\rho_j(v)$. Thus $\EE_{\mathbb Q}(r_j)_-\le1/e$ by \eqref{eq:edge}. Since $m\ge 2t/5$,
+\[
+ \EE_{\mathbb Q}\sum_{j=1}^m(r_j)_+
+ \le (2p-1)\log16+m/e\le (m/2)\log R .
+\]
+On average at most $m/2$ steps have $r_j>\log R$. Taking $\mathcal E=\{(j,u,v):M_j(u,v)f_{t-j}(v)>0,\ M_j(u,v)\le RN_j(u,v)\}$ gives the result.
+\end{proof}
+
+\subsection{Two time horizons}
+\begin{lemma}\label{persistence}
+Suppose \eqref{eq:twop} holds and a fixed set $\mathcal E$ of triples satisfies the two inequalities in the conclusion of Lemma~\ref{keep} for some $R\ge1$. Then
+\begin{equation}\label{eq:persist}
+ \rho_0 f_{t+2k}\ge a/4
+ \quad\left(0\le k\le\left\lfloor\frac1{128}\sqrt{m/R}\right\rfloor\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Return to the unconditioned killed walk from $\rho_0$, including the cemetery where all $f_i$ vanish. Fix any integer $s\ge t$. For horizon $s$ the variables $f_{s-j}(X_j)$ form a martingale up to $j=m$, since $K f_i=f_{i+1}$. Orthogonality of the increments, with the nonnegative contributions of killing omitted, gives
+\begin{align}
+ \sum_{j=1}^m\sum_{u,v} M_j(u,v)
+ [f_{s-j+1}(u)-f_{s-j}(v)]^2
+ &\le \rho_m f_{s-m}^2\le256a^2. \label{eq:first}
+\end{align}
+Indeed $s-m\ge\ell$ and $\rho_m f_{s-m}^2\le
+\|h_m\|_{p',\mu}\|f_{s-m}\|_{2p,\mu}^2$.
+For horizon $s+2$ stop at $m+1$, retaining increments at steps $j+1$ for $1\le j\le m$. This time the mass of a step from $v$ to $u$ is $N_j(u,v)$, whence
+\begin{align}
+ \sum_{j=1}^m\sum_{u,v} N_j(u,v)
+ [f_{s-j+2}(v)-f_{s-j+1}(u)]^2
+ &\le\rho_{m+1} f_{s+1-m}^2\le256a^2. \label{eq:second}
+\end{align}
+One can check both estimates directly. For any function $w$ on $S$,
+\[
+ \sum_{u,v}\rho_{j-1}(u)K(u,v)[w(v)-Kw(u)]^2
+ +\rho_{j-1}\big(q(Kw)^2\big)
+ =\rho_j(w^2)-\rho_{j-1}\big((Kw)^2\big).
+\]
+Expand the square and use $K\one=\one-q$. Substituting $w=f_{s-j}$ and summing over steps $1,\ldots,m$ gives \eqref{eq:first}. Substituting $w=f_{s+2-i}$ at steps $i=2,\ldots,m+1$ gives \eqref{eq:second}, with the initial second moment at step one subtracted. The second walk calculation uses the next-step marginal. There is no requirement that a realized path immediately retrace its previous edge.
+
+On the fixed set $\mathcal E$ add the differences in \eqref{eq:first} and \eqref{eq:second}. The common value cancels. Changing weight in the second sum costs at most $R$, so
+\[
+ \sum_{\mathcal E} M_j(u,v)[f_{s-j+2}(v)-f_{s-j}(v)]^2
+ \le512(1+R)a^2 .
+\]
+Write $B_s=m^{-1}\sum_{\mathcal E} M_j(u,v)f_{s-j}(v)$. Summing without deletion gives $\rho_0 f_s$ after division by $m$, and $\sum_{\mathcal E}M_j\le m$. Thus
+\[
+ 0\le B_s\le\rho_0 f_s,\qquad B_t\ge a/2,\qquad
+ |B_{s+2}-B_s|\le32a\sqrt{R/m}
+\]
+by Cauchy--Schwarz. Iteration yields \eqref{eq:persist}.
+\end{proof}
+
+\subsection{Closing the induction}
+A Poisson variable of integer mean $t$ has mass at least $1/(6\sqrt t)$ at its modes $t-1,t$. Indeed the interval of radius $2\sqrt t$ has probability at least $3/4$ by Chebyshev's inequality. For $0\le r\le\sqrt t$ the mass at $t+r$ relative to the mode is at least $\exp(-r(r+1)/(2t))\ge e^{-1}$. The indices in Lemma~\ref{heat} corresponding to \eqref{eq:persist} are $t+2k-1$. Their number is at least $\sqrt{m/R}/128$, even if only $k=0$ occurs. Positivity and H\"older's inequality give
+\[
+ c\,a/\sqrt R\le \rho_0 g_t
+       \le\|g_t\|_{p,\mu}\le7\sqrt p/t .
+\]
+Thus in the branch \eqref{eq:twop},
+\begin{equation}\label{eq:branch}
+ ta\le\min\{t,C_1\sqrt p\,e^{14p/t}\}.
+\end{equation}
+For $t\ge p$ the second bound is $O(\sqrt p)$. For $t<p$ use the first if $t\le56\ph(p)$. Otherwise $e^{14p/t}\le(ep)^{1/4}$ and $p^{3/4}\lesssim\ph(p)$. This proves the induction step with an absolute constant. The other branch already had the same induction constant, so \eqref{eq:core} follows. We use \eqref{eq:branch} only under \eqref{eq:twop}.
+
+Finally $\pi(x)^{1/p}f_t(x)\le\|f_t\|_{p,\pi}$. With $p=L$ the remaining factor $(V_t/\pi(x))^{1/p}$ is at most $e$, even if $V_t<\pi(x)$. This proves Theorem~\ref{core}.
+
+\section{Comparisons with other estimates}\label{short}
+\subsection{Spectral comparison for long times}
+We record a short consequence of classical analyticity and the spectral theorem. It bypasses Lemmas~\ref{keep} and~\ref{persistence}.
+
+\begin{proposition}\label{spectral}
+In the setting of Theorem~\ref{core},
+\[
+ t f_t(x)\lesssim\sqrt L+\frac1t\sqrt{V_t/\pi(x)} .
+\]
+\end{proposition}
+\begin{proof}
+For $t\ge5$ write $Q=K^2$, $C=I-Q$ and $j=\lfloor(t-1)/2\rfloor\asymp t$. We kill before squaring and use the two parities as in He \cite[Section 4, (10)--(11)]{He}. For a set target this gives
+\[
+ f_{2j+1}+f_{2j+2}=Q^j C\one,\qquad
+ \langle\one,C\one\rangle_\pi\le2b.
+\]
+Both summands are nonnegative. The proof of Lemma~\ref{heat} applies to $Q$ with loss vector $(I+K)q$. Taking $s=j$, $p=L$ and using $2j\le t$ gives $t|(Ce^{-jC}\one)(x)|\lesssim\sqrt L$.
+
+The spectrum of $C$ lies in $[0,1]$. There $r_j(u)=e^{-ju}-(1-u)^j$ is nonnegative, bounded by $2ju^2e^{-ju}$ for $u\le1/2$ by expanding $-\log(1-u)$, and by $e^{-ju}$ elsewhere. Thus $\sup u^\alpha r_j(u)\lesssim j^{-1-\alpha}$ for $\alpha=1,1/2$. Applying these two estimates to $\one$ and $C^{1/2}\one$, respectively, gives
+\[
+ \|(Q^j-e^{-jC})C\one\|_{2,\pi}
+ \lesssim\min\{j^{-2}\sqrt{\pi(S)},j^{-3/2}\sqrt{2b}\}.
+\]
+Divide by $\sqrt{\pi(x)}$ and multiply by $t$. The four smaller times are immediate.
+\end{proof}
+In particular $V_t/\pi(x)\le t^2 L$ suffices for the square-root bound. This spectral error can be exponentially large in $L$. Dungey's Ritt criterion \cite[Theorem 1.5]{Dun} relates discrete analyticity to bounded analyticity of the continuous semigroup together with a spectral condition. See also Feneuil \cite{Fen} for Markov operators and Le Merdy and Xu \cite[Theorem 4.1]{LMX} for maximal estimates for analytic, contractively regular operators. These fixed-exponent statements do not by themselves specify the simultaneous dependence on $p$ and $t$ in \eqref{eq:core}. In fact a universal estimate $j\|Q^j(I-Q)\|_{p\to p}\lesssim\sqrt p$ would contradict the high-degree examples below, by applying it to $\one$ with $p=2+2\log n$.
+
+
+\subsection{What follows from maximal inequalities and holding}\label{other}
+We compare the cost of the exponent, the boundary flow and the maximum degree. These estimates bypass the path selection and persistence arguments of Section~\ref{depoisson}. The positive-vector estimate also uses Lemma~\ref{heat}.
+
+\paragraph{Localization with a linear cost in the exponent.}
+Starr's maximal inequality in the form of \cite[Theorem 2.2]{NPZ} already yields the volume $V_t$. Indeed, extend a nonnegative $h$ of $L^{p'}(\pi|_S)$ norm one by zero on $B$. By reversibility and $K^jh\le P^jh$ on $S$,
+\[
+ t\langle h,f_t\rangle_\pi
+ =\sum_{j=0}^{t-1}\langle K^jh,f_{t-j}\rangle_\pi
+ \le\left\langle\sup_{j\ge0}P^jh,\sum_{s=1}^{t} f_s\right\rangle_\pi
+ \le 2p\,V_t^{1/p}.
+\]
+The even and odd powers each cost at most $p$ in $L^{p'}$, by applying the maximal inequality to $h$ and $Ph$. The other factor is bounded by one and has integral at most $tb$. This gives $O(L)$ pointwise after multiplication by $t$. The issue in \eqref{eq:core} is the smaller cost $G(p,t)$.
+
+\paragraph{An operator bound with holding.}
+Let $U=\delta I+rR$ with $0<\delta<1$, $r=1-\delta$, and $R$ a finite substochastic kernel reversible with respect to positive weights. He \cite[Theorem 2, (3)]{He} proved that
+\begin{equation}\label{heldoperator}
+ k\|(I-U)U^k\|_{p\to p}\lesssim\delta^{-1}\sqrt p
+ \qquad(k\ge1,\ 2\le p<\infty).
+\end{equation}
+The proof in \cite[pp.~3--4, (4)--(8)]{He} factors $U^k$ using
+\[
+ F_k(z)=(\delta+rz)^k e^{k\beta(1-z)},\qquad
+ \beta=\delta r/2,\qquad U^k=F_k(R)e^{-k\beta(I-R)} .
+\]
+He bounds the absolute sum of the Taylor coefficients uniformly in $\delta,k$ by a centred derivative estimate, Parseval's identity and weighted Cauchy--Schwarz. The resulting bound for $F_k(R)$ and the continuous derivative estimate yield \eqref{heldoperator}. We use \eqref{heldoperator} only for comparison.
+
+\paragraph{A positive vector with a smaller holding cost.}
+For the hitting problem one may combine the binomial-to-Poisson comparison of D\"umbgen, Samworth and Wellner \cite[Theorem 3, (11)]{DSW} with Lemma~\ref{heat}. For $a_U=(I-U)\one\ge0$ and $b_U=\int a_U\dd\pi$, the resulting bounds are
+\begin{align}
+ U^k a_U&\le C\delta^{-1/2}e^{-k(I-U)}a_U
+                   \quad\text{coordinatewise},\label{positive}\\
+ k\|U^k a_U\|_{p,\pi}&\lesssim
+ \delta^{-1/2}\sqrt p\,\min\{\pi(S),kb_U\}^{1/p}.\label{heldhit}
+\end{align}
+Here $U$ acts on $S$ with reversible weights $\pi|_S$. To see the first inequality directly, take independent Poisson variables $J,H$ of means $kr,k\delta$. Conditional on $J+H=k$, $J$ has distribution $\mathrm{Bin}(k,r)$. For $0\le i\le k$, the ratio of this binomial mass at $i$ to the Poisson mass of $J$ there is
+\[
+ \frac{\PP(H=k-i)}{\PP(J+H=k)}
+ \lesssim\sqrt{k/(1+k\delta)}\le\delta^{-1/2},
+\]
+by Stirling's bounds at the modes. Sum against $R^i a_U\ge0$ to obtain \eqref{positive}. The argument does not give a $\delta^{-1/2}$ operator estimate on arbitrary signed inputs in \eqref{heldoperator}.
+
+For a simple graph of maximum degree $D$ killed at $y$, we use the reduction of He \cite[Section 4, (9)--(11)]{He}. Delete the zero rows of $K$ and their zero columns. These states hit at time one and cannot be entered from the remaining states before killing. For every remaining vertex $z$,
+\[
+ (K^2)_{zz}=\sum_{w\sim z,\,w\ne y}\frac1{d(z)d(w)}\ge\frac1{2D}.
+\]
+Indeed at least half the neighbors survive. Use $U=K^2$ on this restriction and $\delta=1/(2D)$. We have $a_U=q+Kq$ there and $b_U\le2b$. With $k=\lfloor(t-1)/2\rfloor\ge1$, either parity is bounded by $U^k a_U$. Hence \eqref{heldhit} with $p=L$, and a trivial estimate at $t=1,2$, give
+\begin{equation}\label{heldgraph}
+ t\PP_x(\tau_y=t)\lesssim\sqrt{D L}.
+\end{equation}
+Using \eqref{heldoperator} on $\one$ instead, with $p=\max(2,\log(1/\pi(x)))$, recovers the linear dependence on $D$ in \cite[Theorem 1]{He}. The smaller cost in \eqref{heldgraph} follows from positivity and the density ratio bound. Both arguments use a lower bound on surviving two-step returns. On the complete graph the diagonal of $K^2$ is $(n-2)/(n-1)^2$, despite regularity. Joining a leaf $y$ to a large clique shows that bounding $d(y)$ alone also gives no uniform lower bound.
+
+\section{From boundary flow to degree}
+\begin{proof}[Proof of Theorem~\ref{graph}]
+For $B=\{y\}$, detailed balance gives $b=\pi(y)(1-P(y,y))$. On a simple graph $\pi(z)=d(z)/(2|E|)$ and $b=\pi(y)$. Therefore
+\[
+ L\le 2+2\log n,\qquad L\le 1+H+\log t .
+\]
+The first term of \eqref{eq:point} is $O(\sqrt{1+\log\min(n,t)}+\sqrt H)$, and $\sqrt H\lesssim\ph(H)$. If $t\ge L^2$ the correction is at most $L^2/t\le1$. Otherwise $L\le1+H+2\log L$ implies $L\lesssim H$ (use $2\log L\le L/2$ for $L\ge9$). Since $\ph$ is nondecreasing on $[1,\infty)$ and $\ph(cH)\le c\ph(H)$ for $c\ge1$, the correction is $O(\ph(H))$. For $t\ge n$ use $L^2/t\le(2+2\log n)^2/n=O(1)$ directly.
+\end{proof}
+Proposition~\ref{spectral} also proves the last assertion directly, since $\pi(S)/\pi(x)\le n(n-1)$. If $d(y)/d(x)\le t$, its error is at most one by $b/\pi(x)=d(y)/d(x)$, and $L\le2+2\log\min(n,t)$. More generally, with $\rho=d(y)/d(x)$, combining this spectral comparison with the trivial bound gives
+\[
+ t f_t(x)\lesssim\sqrt L+\min\{t,\sqrt{\rho/t}\}
+ \le \sqrt L+\rho^{1/3}.
+\]
+Thus even the shorter argument gives a fixed-degree bound. The power loss at large $\rho$ makes it insufficient for the uniform interpolation in Theorem~\ref{extreme}. For Theorem~\ref{window} the long-time spectral comparison already suffices.
+
+\section{Sharpness on graphs of prescribed order}
+The upper bounds in Theorem~\ref{extreme} follow from Theorem~\ref{graph} since $d(x)\ge1$. We construct two lower bounds under the stronger maximum degree restriction.
+
+\subsection{The earliest hit}
+The degree lower bound is a direct consequence of Chiclana's example \cite[Section 7 and Remark 7.2]{Ch}. In a rooted tree of depth $h$ and branching factor $B$, join every leaf to a single new target $y$. For $B=h^4$, Chiclana's original choice, the shortest hit from the root has probability $\frac12(B/(B+1))^{h-1}$ and $d(y)=h^{4h}$. Thus $h\asymp\ph(1+\log d(y))$ already in that example. For the size adjustment we use the same calculation with $B=h\ge2$. From the root $x$,
+\[
+ \PP_x(\tau_y=h+1)=\frac12\left(\frac h{h+1}\right)^{h-1}\ge\frac1{2e}.
+\]
+Indeed the first step is forced outward and the last step has two choices. There are at most $3h^h$ vertices, $d(y)=h^h$, and all other degrees are at most $h+1$. For sufficiently large $D$ take the largest integer $h$ with $4h^h\le D$. Then $h\log h\le\log(D/4)<(h+1)\log(h+1)$, so $h\asymp\ph(1+\log D)$. Attach a path at $y$ to reach order $n$. The degree cap holds even after this addition, and the first hit is unaffected.
+
+\subsection{A tree and its cubic completion}
+Peres and Sousi \cite[p.~2, Figure 1]{PS} used a path with binary trees of sizes inversely proportional to their distances along it. We adapt the dyadic spacing of Norris, Peres and Zhai \cite[Claim 2.2, Remark 2.4 and Lemma 2.5]{NPZ}. Their graphs give the square-root lower bound along a sequence at maximum degree four, with self-loops proposed for regularization. We attach each tree by one edge to keep the maximum degree at three, then complete the graph to a simple cubic graph of prescribed even order. For $m\ge2$ put $r=2^m$, $U=4^m$. On a path $v_0,\ldots,v_r$ take $y=v_0$, $x=v_r$. For $i=2^j$ with $0\le j<m$, add one edge from $v_i$ to the root of a complete binary tree with $2m-j$ levels, counting the root as level one. The number of added vertices there is $U/i-1$. The resulting tree has maximum degree three and order
+\[
+ T_m=r+1+\sum_{j=0}^{m-1}(U/2^j-1)=2U-r+1-m .
+\]
+For every unit of missing degree at each tree vertex, attach by a bridge a separate copy of $K_4$ with one edge subdivided, using the new vertex as bridge endpoint. There are $T_m+2$ units, hence $6T_m+10$ vertices in the cubic graph.
+
+To reach any sufficiently large even $n$, take the largest $m$ with $6T_m+10\le n$. Let $\delta$ be the unused even number of vertices. Replace one five-vertex piece at $y$ by a cycle of order $4+\delta$ with the antipodal perfect matching added and one edge subdivided. Attach the bridge at the subdivision vertex. This is a simple cubic completion even for $\delta=0$. The larger piece cannot be entered before hitting $y$. For an unrestricted order $n$ and maximum degree three, use the largest $T_m\le n$ and add a path at $y$. In either case $U\asymp n$ and $m\asymp\log n$, since successive orders have bounded ratio.
+
+\begin{lemma}\label{moments}
+For both constructions, with or without the indicated padding,
+\[
+ \EE_x\tau_y\asymp mU,\qquad \Var_x\tau_y\lesssim mU^2.
+\]
+\end{lemma}
+\begin{proof}
+Orient the original tree toward $y$. For a nonroot vertex $v$ let $H_v,J_v$ be the mean and variance of the first passage from $v$ to its parent. For each neighbor $w$ other than the parent use $H_w,J_w$ for the passage back to $v$, including any attached piece. With $k$ such neighbors the number of failed choices at $v$ before the parent is selected is geometric on $\{0,1,\ldots\}$ with mean $k$ and variance $k(k+1)$. Given the number of failures their branches are independent uniform choices. Each failure costs one step plus its return excursion. By the strong Markov property and conditional variance,
+\begin{equation}\label{eq:bridge}
+ H_v=1+\sum_w(1+H_w),\qquad
+ J_v=\sum_w[J_w+(1+H_w)^2]+\left(\sum_w(1+H_w)\right)^2 .
+\end{equation}
+This includes $k=0$. All moments are finite by a uniform positive chance of hitting the parent within a fixed number of steps on each finite graph.
+
+For a five-vertex piece the return from the bridge endpoint has mean $15$ and variance $372$. In fact, the subdivision vertex, the two ends of the subdivided edge and the other two vertices have mean hitting times $A,B,C$ to the attachment point satisfying
+\[
+ 3A=3+2B,\qquad 3B=3+A+2C,\qquad 3C=3+2B+C.
+\]
+Their solution is $(15,21,45/2)$. The second moments solve the same system with constants $3$ replaced rowwise by $3(2H-1)$ for the respective means $H$. They are $(597,852,918)$.
+
+Let $s_v$ count original vertices on the far side of the parent edge, including $v$. Formula~\eqref{eq:bridge} gives $H_v=2s_v-1$ in the tree and $H_v=18s_v+15$ in the cubic graph by induction, since an original vertex with $k_0$ original children gets $2-k_0$ pieces in the latter. At $v_i$,
+\[
+ s_{v_i}=r+1-i+\sum_{i\le2^j<r}(U/2^j-1)\lesssim U/i.
+\]
+For $i\le r/2$ the nearest power of two at least $i$ supplies the reverse bound. The front half alone suffices. Successive passages on the path from $x$ to $y$ are independent by the strong Markov property, so summing the means yields the first assertion. In fact the two means are $E_m=(2m+1)U-2r+2$ and $9E_m+24r$.
+
+For either graph \eqref{eq:bridge} gives $J_v\le\sum_{w\text{ original child}}J_w+C s_v^2$, since each small piece has bounded moments. The enlarged piece at $y$ never enters this recursion. Expand and sum over the path. A vertex in the tree attached at $v_i$, or $v_i$ itself, occurs in $i$ of the sums. Thus the path costs at most $C\sum_{i=1}^r i(U/i)^2\lesssim mU^2$. In the tree at $i=2^j$, depth $k$ from the attached root contains $2^k$ vertices of subtree size at most $U/(i2^k)$. Its total cost is at most $Ci\sum_{k\ge0}2^k(U/(i2^k))^2\lesssim U^2/i$. Summing over dyadic $i$ proves the variance bound.
+\end{proof}
+
+By Chebyshev's inequality, at least half the probability lies in an interval of $O(\sqrt m\,U)$ integers, each of order $mU$ for large $m$. Some time $t$ there satisfies $t\PP_x(\tau_y=t)\gtrsim\sqrt m$. This proves the cubic assertion and the square-root lower bound for every $D\ge3$. Taking the larger of the two examples gives at least a constant times the sum. Bounded $D$ is covered by the square-root term, and finitely many small $n$ by starting at a path endpoint and targeting its neighbor at time one. This completes Theorem~\ref{extreme}.
+
+\section{New vertices and a hitting interval}
+\begin{proof}[Proof of Theorem~\ref{window}]
+For $t\ge n$, Proposition~\ref{spectral} and $V_t/\pi(x)\le n(n-1)$ give $t\PP_x(\tau_y=t)\lesssim\sqrt{1+\log n}$. Sum over $y\ne x$, since the events $\{\tau_y=t\}$ are disjoint and their union is $S_t$. For $t<n$, use $t/n<1$. For the interval, sum the same estimate over $n+1$ integer times, using $t/s\le1$ on that interval.
+
+For the interval lower bound we use Chiclana's partition argument \cite[Proposition B.1]{Ch} on the tree of Lemma~\ref{moments} padded to order $n$. Split the half-probability interval into $O(\sqrt m)$ intervals of at most $n+1$ integers. All begin after $n$ for large $m$, since $U\asymp n$. One, extended to the right if necessary, has probability $\gtrsim1/\sqrt m$ and begins at $t\asymp mn$.
+
+\newpage
+For new vertices we use the first-visit counting argument of Norris, Peres and Zhai \cite[Lemma 5.1 and Claim 5.2]{NPZ}. Leaves allow us to prescribe the order. Take the largest tree with $T_m\le n/2$ and add $k=n-T_m$ new leaves at $y$. Again $k\asymp U\asymp n$ and $m\asymp\log n$. Start afresh at the first hit of $y$. The probability of choosing a specified leaf within the first $k$ departures from $y$, before returning to the path, is
+\[
+ \sum_{i=0}^{k-1}\left(\frac{k-1}{k+1}\right)^i\frac1{k+1}
+ =\frac{1-((k-1)/(k+1))^k}{2}\ge\frac{1-e^{-1}}2 .
+\]
+Each failed leaf visit takes two steps. Extend the half-probability interval on the right by $2k$. The expected number of first visits to new leaves in this interval is $\gtrsim n$, by the strong Markov property and linearity of expectation. Among these $O(n\sqrt m)$ times, at least one has new-vertex probability $\gtrsim1/\sqrt m$, at time of order $mn$.
+\end{proof}
+
+\section{Two regimes for reversible chains}\label{examples}
+The following paths use symmetric edge conductances, with transition probabilities proportional to incident conductances. We calculate stationary masses using unnormalized weighted degrees, which leaves $V_t/\pi(x)$ unchanged.
+
+\paragraph{Short times.}
+On $0,\ldots,t$ give edge $(i,i+1)$ conductance $t^i$. Start at $0$ and target $t$, with $t\ge4$. The only possible path for a hit at step $t$ moves right at every step. Hence
+\[
+ f_t(0)=(1+1/t)^{-(t-1)},\qquad
+ V_t/\pi(0)=t^{t-1}+2(t^{t-1}-1)/(t-1).
+\]
+Here the complement volume is smaller than $tb$. Thus $L\sim t\log t$, and $t f_t(0)\asymp \ph(L)\asymp t$.
+
+\paragraph{Long times.}
+Let $h\ge2$ be an integer, $Q=2^h$, $d=hQ$, $t=hQ^2$, and $r=(Q+1)/(Q-1)$. Use the path $-t,\ldots,d$ with edge conductances $r^i$ between $i$ and $i+1$. From $0$ target $d$. Up to time $t$ the left boundary does not affect the hit. Write $a=(t+d)/2$. A right step has probability $a/t$. Reversing the increments of a first-hit path gives a path whose every nonempty partial sum is positive. After deleting its first up-step, reflection at the first negative partial sum counts the allowed paths as
+\[
+ \binom{t-1}{a-1}-\binom{t-1}a=\frac dt\binom ta .
+\]
+Consequently $t f_t(0)=d\,\PP(\mathrm{Bin}(t,a/t)=a)\gtrsim d/\sqrt t=\sqrt h$, by the mode and variance bound $t/4$. The complement volume is comparable to $Qr^d$ by geometric summation, the initial degree to one, and the flow to $r^{d-1}$. Thus $L=(2+\log2)h+O(1)$ and $t/L^2\to\infty$. Adding a disjoint closed component of sufficiently large weight changes the smaller volume to $tb$ while keeping the hit law. Then $L=(2+2\log2)h+\log h+O(1)$. Both cases attain the square-root order.
+
+\clearpage
+\appendix
+\section{A second selection argument}\label{alt}
+We give an alternative to the conditional path estimate and induction. It also identifies the two inputs common to the arguments, Lemmas~\ref{heat} and~\ref{persistence}.
+
+Fix $N$ and maximize $s\|f_s\|_{r,\pi}/(V_s^{1/r}G(r,s))$ over $1\le s\le N$ and $2\le r<\infty$. For each time the ratio is continuous and tends to zero at infinity. A positive maximum exists since $b>0$. Denote the maximizing pair by $(t,p)$ and use the notation of Section~\ref{depoisson}. Again assume $t\ge4$, $ta>1$. For $\ell\le s\le t$ and $r=p,2p$ we have
+\[
+ \|f_s\|_{r,\mu}\le a\frac ts(V_s/V_t)^{1/r}G(r,s)/G(p,t).
+\]
+Thus $\|f_s\|_{p,\mu}\le4a$ and $\|f_s\|_{2p,\mu}\le16a$ for every $s\ge\ell$, extending past $t$ by contraction alone.
+
+Set $F(u)=\lp(16u)$ for $u>0$, $F(0)=0$, and $D_j=F(h_{j-1}(u))-F(h_j(v))$. The terminal marginal of $M_j$ is $\rho_j$, and the initial marginal is bounded by $\rho_{j-1}$. Since $F\ge0$, summing over all triples gives
+\[
+ \sum M_jD_j\le\int h_0 F(h_0)\dd\mu\le\log16+p-1
+\]
+by $\rho_0\one\le1$, $\int h_0^{p'}\dd\mu=1$ and $\lp u\le(p-1)u^{1/(p-1)}$. On positive forward mass, truncation gives $M_j(D_j)_-\le N_j/e$. Therefore $\sum M_j(D_j)_+\le\log16+p-1+m/e$.
+
+Delete triples with $h_j(v)<1/16$. Their loss in \eqref{eq:edge} is at most $4a/16$ per layer for $\mu(S)=1$, and at most $1/(16t)$ otherwise. Of the remaining triples delete those with $M_j>RN_j$, taking $\log R=32768(1+p/t)$. These have $D_j>\log R$ and total forward mass at most $m/4096$ by the preceding estimate and $m\ge 2t/5$. Since
+$\sum M_j f_{t-j}(v)^2=\sum_j\rho_j f_{t-j}^2\le256ma^2$,
+the second deletion costs at most $ma/4$ by Cauchy--Schwarz. This gives the hypotheses of Lemma~\ref{persistence}. The Poisson comparison now yields $ta\le\min(t,C\sqrt p\exp(C_2p/t))$ at the maximizing pair. Splitting at $t=p$ and $t=4C_2\ph(p)$ as in Section~\ref{depoisson} bounds the maximum by an absolute constant. Letting $N$ increase proves \eqref{eq:core}.
+
+\clearpage
+\section{A second calculation of graph moments}
+An independent check of the recursion \eqref{eq:bridge} uses the edge identity of Chiclana \cite[Lemma 3.2, (3.3)]{Ch}. For $H(z)=\EE_z\tau_y$ let $g(z)$ be the expected number of visits to $z$ from $x$ before hitting $y$, divided by $d(z)$, with $g(y)=0$. The identity is
+\[
+ \Var_x\tau_y+\EE_x\tau_y
+  =\sum_{\{u,v\}\in E}(g(u)+g(v))(H(u)-H(v))^2.
+\]
+Indeed $H(X_{j\wedge\tau_y})+j\wedge\tau_y$ is a square-integrable stopped martingale. Before stopping its conditional increment variance is the conditional second moment of the change in $H$ minus one. The expected count of a directed edge from $u$ is $g(u)$. In the tree constructions $g(v_i)=i$, constant on each attached branch by the unit current equation. Across each original bridge the mean drop is the far-side degree sum, by summing the hitting equations there. Thus the drop across the parent edge of $v$ is $2s_v-1$ in the tree. In the cubic completion the $s_v$ original vertices carry $2s_v-(s_v-1)=s_v+1$ small pieces, giving degree sum $3(s_v+5(s_v+1))=18s_v+15$. Summation along the path, using $s_{v_i}\lesssim U/i$ and the reverse bound for $i\le r/2$, yields $\EE_x\tau_y\asymp mU$.
+
+For each nonroot original vertex $v$ put $i(v)=i$ if $v=v_i$ or $v$ belongs to the tree attached there. The endpoint sum of $g$ on its parent edge is at most $2i$, so this edge costs $O(i s_v^2)$. Each small piece at $v$, including its bridge, costs $O(i)$ since $g=i$ there and the mean time to return to $v$ is bounded throughout the piece. All additions at $y$ have $g=0$. Grouping the path and the binary levels separately gives
+\[
+ \Var_x\tau_y+\EE_x\tau_y
+ \lesssim \sum_{v\ne y\ \mathrm{original}}i(v)s_v^2
+ \lesssim U^2\sum_{i=1}^r\frac1i+
+ U^2\sum_{j=0}^{m-1}2^{-j}\sum_{k\ge0}2^{-k}
+ \lesssim mU^2,
+\]
+since level $k$ of the tree at $i=2^j$ has $2^k$ vertices with $s_v\le U/(i2^k)$.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{Ch} R. Chiclana.
+Nonconcentration of hitting times for random walks on graphs.
+\arx{2605.17513v1} (2026).
+\bibitem{DSW} L. D\"umbgen, R. Samworth and J. Wellner.
+Bounding distributional errors via density ratios.
+\href{https://doi.org/10.3150/20-BEJ1256}{doi:10.3150/20-BEJ1256}.
+Equation numbering from \arx{1905.03009v6}.
+\bibitem{Dun} N. Dungey.
+Subordinated discrete semigroups of operators. \arx{0801.4557v1}.
+\bibitem{Fen} J. Feneuil.
+About the $L^2$ analyticity of Markov operators on graphs.
+\arx{1508.02447v2} (2017).
+\bibitem{HKV} M. Haase, P. C. Kunstmann and H. Vogt.
+On the numerical range of generators of symmetric $L_\infty$-contractive semigroups.
+\arx{1603.08862v2} (2016).
+\bibitem{He} Z. He.
+Sharp graph-size order for local hitting probabilities at bounded degree.
+\href{https://worldresearchstate.com/research/papers/WRS-P004543/v/1/}{WRS-P004543-v1}, preprint, 10 December 2026.
+\href{https://worldresearchstate.com/research/papers/WRS-P004543/v/1/paper.pdf}{Full text, pp.~1--5}.
+See also the \href{https://api.datacite.org/dois/10.5281/zenodo.25025370}{DataCite record, DOI 10.5281/zenodo.25025370}.
+\bibitem{LMX} C. Le Merdy and Q. Xu.
+Maximal theorems and square functions for analytic operators on $L^p$-spaces.
+\arx{1011.1360v1}.
+\bibitem{LP} V. A. Liskevich and M. A. Perelmuter.
+Analyticity of submarkovian semigroups.
+\emph{Proc. Amer. Math. Soc.} \textbf{123} (1995), 1097--1104.
+\href{https://doi.org/10.1090/S0002-9939-1995-1224619-1}{doi:10.1090/S0002-9939-1995-1224619-1}.
+\bibitem{NPZ} J. Norris, Y. Peres and A. Zhai.
+Surprise probabilities in Markov chains.
+\emph{Combinatorics, Probability and Computing} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{doi:10.1017/S0963548317000074}.
+Numbering from \arx{1408.0822v1}.
+\bibitem{PS} Y. Peres and P. Sousi.
+Total variation cutoff in a tree. \arx{1307.2887}.
+\end{thebibliography}
+\end{document}

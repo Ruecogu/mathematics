@@ -1,0 +1,856 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,url}
+\setlength\textwidth{154mm}
+\setlength\oddsidemargin{2.6mm}
+\setlength\evensidemargin{2.6mm}
+\setlength\textheight{237mm}
+\setlength\topmargin{-10mm}
+\setlength\headheight{14pt}
+\setlength\headsep{16pt}
+\setlength\footskip{26pt}
+\setlength\parindent{14pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gen}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\front}[2]{\pagestyle{myheadings}\markright{\small\scshape #1}
+\begin{center}\vspace*{4mm}{\LARGE\bfseries #2\par}
+\vspace{10pt}{\small Version 3.4}\end{center}\thispagestyle{plain}}
+\begin{document}
+\front{Extinction on megastars}{Sharp extinction asymptotics for the\\[3pt] Moran process on megastars}
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+
+
+\begin{abstract}
+A megastar has $a$ branches, each with $b$ reservoir vertices and a clique of size $k$. For fixed fitness $r>1$, extinction from a uniformly placed mutant has order $\min\{1,k/b+1/a+k/r^k\}$. We give a relative asymptotic formula along every sequence on which extinction vanishes, including the transition where $ak/r^k$ is of constant order. Loss of the last reservoir mutant need not cause extinction. Accounting for recovery gives a correction that can dominate the extinction probability from a reservoir start while remaining negligible in the population average. We determine the optimal lower-limit constant at scale $\sqrt{\log n/n}$ and show that no one sequence of megastars attains this order for every fixed $r>1$.
+\end{abstract}
+
+\section{The graph and the results}
+For positive integers $a,b,k$, take a hub, $a$ disjoint reservoirs of $b$ vertices each, one feeder per reservoir and one clique of $k$ vertices per feeder. The hub points to every reservoir vertex. Each reservoir vertex points only to its feeder, which points to every vertex of its own clique. Each clique vertex points to all other vertices of the same clique and to the hub. There are no other arcs. The order is
+\[
+ n=1+a(b+k+1).
+\]
+This is $M_{k,a,b}$ of Galanis et al.~\cite[Section 1.1.3]{G}. The birth--death Moran process chooses a source with weight $r$ for red and 1 for white, then copies its colour to a uniform outneighbour. We fix $r>1$ throughout. Let $\ell$ denote the probability of eventual extinction of red from a single uniformly chosen red vertex. Let $e_B,e_C$ denote the corresponding probabilities from one specified reservoir vertex and one specified clique vertex. Constants in $O_r,\Theta_r,\asymp_r$ depend only on $r$. All logarithms are natural.
+
+\begin{thm}\label{order}
+Uniformly over all positive integer triples,
+\[
+ \ell\asymp_r \min\{1,\xi\},\qquad
+ \xi=\frac1a+\frac{k}{b}+\frac{k}{r^k}.
+\]
+Thus $\ell\to0$ exactly when $a,k\to\infty$ and $k/b\to0$.
+\end{thm}
+
+In this regime define
+\begin{align*}
+ R&=\frac r{r-1},& A&=\frac{r^k-1}{(r-1)k},&
+ D&=\frac1{r(r-1)}+\frac{a}{r^4A},\\
+ q_*&=\frac{a}{a+r^2RA},& E&=\frac Da,& B&=E+\frac{q_*}{r^2 b}.
+\end{align*}
+Write $m=\log(2k)$, $\eta_0=1/a+1/k$ and $\eta=\eta_0+m/b$.
+
+\begin{thm}\label{sharp}
+Along every sequence with $\ell\to0$,
+\begin{align}
+ e_B&=B(1+O_r(\eta)),&
+ 1-e_C&=\frac{1+O_r(\eta_0)}{r^2D},\label{local}\\
+ \ell&=E+\frac kb\left(1-\frac1{r^2D}\right)
+       +O_r\big((\eta_0+k/b)\xi\big).\label{total}
+\end{align}
+The last line gives relative accuracy for the sum. It need not estimate the smaller summand to relative accuracy. The ratio $a/A$ need not converge. Moreover, $e_B\sim E$ if and only if $\min\{a^2/A,A\}=o(b)$.
+\end{thm}
+
+\begin{thm}\label{opt}
+Over all triples,
+\[
+ \liminf_{a(b+k+1)\to\infty}\sqrt{\frac n{\log n}}\,\ell
+ =\sqrt{\frac{2}{r^2(r-1)\log r}} .
+\]
+No single sequence with $n\to\infty$ achieves $\ell=O_r(\sqrt{\log n/n})$ for every fixed $r>1$.
+\end{thm}
+
+\paragraph{Comparison with earlier estimates.}
+Galanis et al.~\cite[Definition 1.5, Theorems 1.6 and 6.1, Corollary 1.7]{G} prove strong amplification for the particular family $\Upsilon$ given by $b=a\ge2$ and $k=\lceil(\log a)^{23}\rceil$. Independently of this choice, their Theorem 7.3 gives $\ell\ge1/(52r^2\sqrt n)$ for every triple. Goldberg et al.~\cite[pp.~2--4 and Theorem 1]{O} ask whether $\Upsilon$ is optimal among strongly connected digraphs and establish optimality up to logarithmic factors via the general bound $\ell>1/(5r\sqrt n)$. They take a maximum within a family at each represented order and assign zero to missing orders. Here we vary all three parameters within the original graph structure. Theorem~\ref{opt} concerns a lower limit over triples.
+
+On $\Upsilon$, Lemma 6.3 and the coupling on p.~5:54 of \cite{G} yield $e_B\le42(\log n)^2/\sqrt n$. Together with their Lemma 7.1, this already gives $\ell=\Theta_r(k/a)$, with the main loss coming from clique starts. Appendix~\ref{app:retry} refines the first filling argument and obtains $e_B=\Theta_r(1/a)$ for $b=a$, $(\log n)^3=o(k)$ and $k=o(a)$. Appendix~\ref{app:phase} also treats fixation of their auxiliary process by a prescribed time. This order estimate does not supply the coefficient of $1/a$ or the behaviour at other parameter ratios. Theorem~\ref{sharp} gives relative estimates at both starting locations throughout the regime of vanishing extinction.
+
+Starting with a single reservoir mutant, consider the first change in the number of red reservoir vertices. The probability of a decrease, with the clique either empty or occupied, is asymptotic to $E+1/(r^2 b)$. In the occupied case the clique can repopulate the reservoirs. Sections 4 and 5 give $q_*/(r^2 b)+O_r(\eta B)$ for the probability of a first decrease with an occupied clique followed by extinction before recovery. The error is measured against the total reservoir-start loss and may exceed this individual term.
+
+\section{Clocks and the lower bounds}
+Give each arc from $u$ rate $p_{uv}=1/d^+(u)$ and a second clock of rate $(r-1)p_{uv}$ active only for a red source, independently. Take $p_{uv}=0$ off the arcs. Executed copies in order give the discrete process, and the common clocks preserve inclusion of red sets as in \cite[Lemma 5]{Diaz}. The graph is strongly connected. Copying along a directed spanning tree gives a positive chance to reach a monochromatic state in boundedly many steps from every mixed state. Thus absorption has finite mean. We use the full generator $\gen$. Stopped drift identities follow first at bounded times and then by truncation. We count an exit by integrating its rate over the pre-exit states.
+
+Write $Y$ for the total red reservoir count. The neutral weights, in order reservoir, feeder, clique, hub, are
+\[
+ 1,\quad 1/(ab),\quad 1/a,\quad 1/a .
+\]
+These are the weights of \cite[Claim 6, p.~21]{BNT} normalized at the reservoir. Indeed they satisfy $w_u\sum_v p_{vu}=\sum_v p_{uv}w_v$. Therefore $p_{uv}w_v$ has equal flow in both directions across any cut. For these directed balance and cut identities see Correia~\cite[p.~3, eqs.~(2.1)--(2.2)]{CT}.
+For the ordinary process let $Z$ denote the total red weight. Since
+$r(1-r^{-w})\ge(r-1)w\ge r^w-1$ for $0\le w\le1$, the relative generator
+drift of $r^{-Z}$ is at most $(r-1)(Q_{\rm in}-Q_{\rm out})=0$,
+where the two capacities sum $p_{uv}w_v$ into and out of the red set. This adapts the undirected
+exponential argument of \cite[Lemma 15, p.~10]{GLR}. Stopping at
+absorption gives $\Prob(\text{extinction})\le r^{-Z_0}\le r^{-Y_0}$ for
+any initial red set. Here the maximum weight is one. The product
+submartingale in \cite[p.~3, eq.~(2.3)]{CT} uses minimum weight one
+and bounds fixation from above. We use only cut balance, and do not
+apply this extinction estimate to the modified dynamics of Appendix~\ref{app:retry}.
+
+\paragraph{Two elementary costs.}
+A nonreservoir start has incoming white rate at least one. Hence
+\[
+ \ell\ge\frac{k+1}{(r+1)(b+k+1)} .
+\]
+For a reservoir start, wait until the original vertex is overwritten or its feeder first copies red into the clique. The hub is white until then. If the mean wait is $T'$, the mean time with red feeder is at most $rT'/(b-1+r)$ by its two-state drift. Thus overwriting occurs first with probability at least $1/(1+r^2a)$ by comparing the two integrated rates. Even if the feeder remains red it turns white before reproducing with probability $b/(b+r)$. Hence $e_B\ge c_r/a$. The preceding argument applies to every $b$. For comparison, \cite[Lemma 7.1]{G} bounds the uniform loss below by $k/[2r(b+k)]$, and their Lemma 7.2 gives $e_B\ge1/(26r^2a)$ for $b\ge12r$. For $b<12r$ the former already gives a constant lower bound on $\ell$ alone. It gives no such inference for a specified reservoir start.
+
+\paragraph{A third cost from the lifetime of a clique.}
+Start in a reservoir. Track its feeder indicator $J$, clique red count $X$, and hub indicator $I$. Stop when the red hub copies to \emph{any} reservoir vertex (including the original red one), or the white hub overwrites the original vertex. Denote expected occupation integrals up to the stop by $[f]$, and put $T=[1]$. The exit rate is at least $1/(ab)$. With $z=X/k$ the hub drift is $rz-aI-(r-1)zI$ and the feeder drift is $r-(b-1+r)J$. In particular
+\begin{equation}\label{early}
+ [J]\le rT/(b-1+r),\quad a[I]\le r[\ind_{\{X>0\}}],\quad
+ 1=r[I]+(T-[I])/(ab).
+\end{equation}
+
+With white feeder, the up and down rates at $1\le x\le k$ are
+\begin{equation}\label{rates}
+ \lambda_x=rx(k-x)/k,\qquad \mu_x=x(k-x+1)/k .
+\end{equation}
+The proof of \cite[Lemma 6.8, pp.~5:57--58]{G} gives both continuous-time rates at interior states in the auxiliary process (Lemma 82, p.~62 in the preprint). Its jump chain for a mixed clique stops at either endpoint. We retain departures from a full clique, with $\mu_k=1$ for a white feeder, and correct for changes of the feeder. We use two occupation integrals, first for the time occupied and later for the red fraction.
+
+Let $f(0)=0$ and take successive increments
+\[
+ f(x)-f(x-1)=\sum_{j=x}^k\frac1{\mu_j}
+ \prod_{l=x}^{j-1}\frac{\lambda_l}{\mu_l}
+ =\frac{k}{k-x+1}\sum_{j=x}^k\frac{r^{j-x}}j .
+\]
+They solve $\gen f=-1$ at positive $x$ with white feeder. The first increment
+$B_k=\sum_{j=1}^k r^{j-1}/j\sim r^k/((r-1)k)$ by the ratio of successive differences. The $x$th increment is at most $xr^{1-x}B_k$. A red feeder increases the upward rate by $r(1-z)$ and removes downward rate $z$. Its drift correction is at most $C_r B_k$ including at zero. Since $X$ starts at zero, integration and \eqref{early} give, with $U=\ind_{\{X>0\}}$,
+\[
+ [U]\le C_r B_k T/b,\qquad 1\le (1+C_r B_k)T/(ab).
+\]
+An overwrite with white feeder and empty clique gives immediate extinction, so
+\[
+ e_B\ge\frac{T-[I]-[J]-[U]}{ab}
+ \ge \frac{T}{ab}(1-C'_r B_k/b).
+\]
+If $b\ge2C'_r B_k$ this gives $e_B\ge c_r/B_k$. Otherwise the nonreservoir term alone gives $\ell\ge c_r/B_k$. Whenever the reservoir fraction is below one half there is already a constant lower bound. Combining proves the lower half of Theorem~\ref{order}.
+
+\section{Repeated attempts and a second reservoir mutant}
+For the upper bound it suffices to take $\xi$ small, so $a,b,k$ are large and $k/b$ is small. Put
+\[
+ \sigma=1/a+1/A+1/b,\qquad L=\lceil3\log(1/E)/\log r\rceil.
+\]
+Then $L=O_r(\log a)$ and $L=O_r(k)$, whence $L\sigma=o(1)$ and $L<ab$. For $1\le j<L$ let $p_j$ be the supremum over states with $Y=j$ of the probability that the next change of $Y$ is a decrease.
+
+\begin{lem}\label{attempt}
+For $1\le j<L$ we have $p_j\le C_r j\sigma$.
+\end{lem}
+\begin{proof}
+Choose one red reservoir vertex and follow its branch up to the next change of $Y$.
+
+\paragraph{Waiting for a full clique.}
+For a white feeder the products of down-to-up ratios and their sum are
+\[
+ \rho_l=\prod_{x=1}^l\frac{\mu_x}{\lambda_x}
+ =\frac{k}{k-l}r^{-l}\quad(0\le l<k),\qquad
+ S_k=\sum_{l=0}^{k-1}\rho_l\longrightarrow R .
+\]
+Indeed $\rho_l\le(1+l)r^{-l}$. The probability from 1 to reach $k$ before zero is $1/S_k$ by taking differences in the harmonic equation. The mean time to either endpoint is $O_r(k)$. To see this, let $a_1=1/\lambda_1$ and $a_j=(1+\mu_j a_{j-1})/\lambda_j$ for $2\le j<k$. Then
+$a_j=\sum_{i=1}^j\lambda_i^{-1}\rho_j/\rho_i=O_r(1)$ since $\lambda_i\ge r/2$ and $\rho_j/\rho_i\le(1+j-i)r^{i-j}$. The function $\sum_{j=x}^{k-1}a_j$ extended from 1 to 0 by equality has drift $-1$ in the interior and is nonnegative.
+
+For comparison freeze just the chosen reservoir vertex red and the others white. Start feeder and clique white. Wait for the feeder to introduce red. The mean wait from a white feeder is $(b-1+2r)/r^2$, by first-step analysis with rates $r$ to turn red and $b-1,r$ to lose red or introduce it. Force the feeder white during the ensuing clique excursion. Restart on failure. This only removes red under the common clocks up to the actual first change of $Y$. There is no conditioning on future constancy of $Y$. The expected time to a full clique or a change of $Y$ is at most
+\[
+ B'=S_k\big((b-1+2r)/r^2+C_r k\big)=O_r(b).
+\]
+The chance of a decrease during this wait is at most $j B'/(ab)$.
+
+\paragraph{From a full clique.}
+Stop at the first change of $Y$ or emptying of this clique. Write $p$ for the probability that $Y$ changes first, using brackets for occupations during this stage. The function $\sum_{l=x}^{k-1}\rho_l$ has nonpositive drift in the interior even if the feeder is red. Only at $k$ can its drift be positive, at most $\rho_{k-1}$. Therefore
+\[
+ 1-p\le kr^{1-k}[\ind_{\{X=k\}}].
+\]
+A red hub sends to white reservoir vertices at rate at least $r/2$. Other branches may have red cliques, but $\gen I\ge rX/k-(a+r)I$. Thus $[I]\le2p/r$ and $[X/k]\le C_r(1+ap)$. For some $c_r>0$ put $u=c_r k/r^k$ so that $1-p\le u(1+ap)$. For $u\le1/2$ and $a\ge1$,
+\[
+ p\ge\frac{1-u}{1+au}\ge\frac{1}{1+4au}=:p_*.
+\]
+The drift of $X$ is at least $(r-1)x(k-x)/k-x/k$, hence at least $(r-1)/4$ for $1\le x\le k/2$ for large $k$, and at least $-1$ elsewhere. The final count cannot exceed its initial value $k$. Thus the mean duration is at most $(1+4/(r-1))[\ind_{\{X>k/2\}}]\le C_r(1+ap)$.
+
+\paragraph{Restarting.}
+If the clique empties first we may retry. The value of $p$ may depend on the entire state upon filling. Keeping this dependence yields
+\[
+ p_j\le j(B'+C_r)/(ab)+
+ \sup_{p_*\le p\le1}\{C_r jp/b+(1-p)p_j\}.
+\]
+Either $p_j\le C_r j/b$ or the supremum is attained at $p_*$. In both cases $p_j\le C_r j/b+j(B'+C_r)/(abp_*)=O_r(j\sigma)$. Bounding $p$ by one in the duration estimate too early would introduce an uncontrolled term of order $jak/(br^k)$.
+\end{proof}
+
+\begin{lem}\label{return}
+From any state with $Y=2$ the extinction probability is at most $C_r\sigma e_B+E^3$.
+\end{lem}
+\begin{proof}
+At changes of $Y$, stop on reaching 1 or $L$. Write $d_j=C_rj\sigma$ as in Lemma~\ref{attempt}, $v_2=1$ and $v_{j+1}=v_jd_j/(1-d_j)$ for $2\le j<L$. The function $f(i)=\sum_{j=i+1}^L v_j$ is a supermartingale along these observations, since $d_jv_j=(1-d_j)v_{j+1}$. The first ratio is $O_r(\sigma)$ and every ratio is eventually at most $1/2$. Thus the probability of reaching 1 first is at most $f(2)/f(1)=O_r(\sigma)$. At 1 use monotonicity from a singleton, and at $L$ use $r^{-L}\le E^3$.
+\end{proof}
+From a singleton reservoir start, charging a first decrease in full now gives $e_B\le C_r\sigma+C_r\sigma e_B+E^3=O_r(\sigma)$. Adding the nonreservoir mass $O(k/b)$ proves Theorem~\ref{order}.
+
+\section{Where the last reservoir mutant is lost}
+We now work throughout the vanishing-extinction regime. In particular $\sigma=O_r(\eta_0)$. We distinguish the loss of the last red reservoir vertex from the ultimate extinction of red.
+
+\subsection{Occupation identities}
+Let $s=1$ for a single reservoir start and $s=0$ for a single clique start. Stop at time $\tau$ when $Y$ first changes or the graph becomes white. Unlike the stop in \eqref{early}, copying red back to the original red vertex continues the experiment. Before $\tau$, only the initial branch and hub can be red. Use $J,X,I,z,U$ as before and $[f]=\E\int_0^\tau f_t\dd t$, $T=[1]$. Write $p,\delta$ for the probabilities of exiting by an increase and a decrease, respectively. We have
+\begin{align}
+ p&=r(1-s/(ab))[I],& \delta&=s(T-[I])/(ab),\label{exits}\\
+ \E I_\tau&=r[z]-a[I]-(r-1)[zI],&
+ \E J_\tau&=rsT-(b-s+rs)[J].\label{ij}
+\end{align}
+Thus $[I]=O_r(1)$ and $[z]=ap/r^2+O_r(1)$. For $s=1$ we have $\delta=O_r(\sigma)$, $p=1-\delta$ and $[J]=O_r(a)$ by $T\le ab+[I]$.
+
+The drift of $X$ is $(r-1)kz(1-z)-z+J(r-(r-1)z)$. Hence $k[z(1-z)]=O_r(k+a)$ by $X_\tau\le k$. The hub and clique do not jump together and $\gen X\ge-1$. Consequently
+\[
+ \gen(I(1-z))\le rz(1-z)-aI(1-z)+I/k .
+\]
+Integrating gives $[I(1-z)]=O_r(\eta_0)$, and
+\begin{equation}\label{exitmass}
+ \E[(1-z_\tau)\ind_{\{\text{increase}\}}]
+ =r(1-s/(ab))[I(1-z)]=O_r(\eta_0).
+\end{equation}
+We have not divided by $p$, which can be arbitrarily small.
+
+\paragraph{A Poisson equation for the red fraction.}
+Let $g(0)=0$ with increments
+\[
+ d_x=g(x)-g(x-1)=\frac{r^{k-x+1}-1}{(r-1)(k-x+1)}
+ \quad (1\le x\le k),\qquad d_{k+1}=0 .
+\]
+Then $d_1=A$ and $\lambda_x d_{x+1}-\mu_xd_x=-x/k$ for $1\le x\le k$. Put $C(0)=rA$ and $C(x)=r(1-x/k)d_{x+1}+(x/k)d_x$ for positive $x$. The actual drift is $-z+JC(X)$, so
+\begin{equation}\label{poisson}
+ [z]/A+\E g(X_\tau)/A=1-s+[JC(X)]/A .
+\end{equation}
+Write $G=g(k)$, $H(x)=G-g(x)$, $h(0)=0$ and $h(x)=k r^{-x}/(k-x+1)$ for $x>0$. We will use
+\begin{equation}\label{tails}
+ G/A=R+O_r(1/k),\qquad (H(x)+C(x))/A\le C_r h(x)\quad(1\le x\le k).
+\end{equation}
+Indeed
+\[
+ d_i/A=r^{1-i}\frac{k}{k-i+1}
+             \frac{1-r^{-(k-i+1)}}{1-r^{-k}} .
+\]
+For $i\le k/2$ its difference from $r^{1-i}$ is $O_r(r^{1-i}(i/k+r^{-k/2}))$. For larger $i$ use $d_i/A\le i r^{1-i}$. In summing the tail $i=x+j$ use $(k-x+1)/(k-x-j+1)\le1+j$. This also bounds both increments in $C(x)$.
+
+At an upward exit below half the clique size, \eqref{exitmass} bounds the probability by $O_r(\eta_0)$. Above half, the tail in \eqref{tails} is exponentially small. Downward exits have probability $O_r(\sigma)$ and a white terminal state contributes zero. Thus
+\begin{equation}\label{master}
+ \E g(X_\tau)/A=Rp+O_r(\eta_0),\qquad
+ r^2D p=1-s+[JC(X)]/A+O_r(\eta_0).
+\end{equation}
+For $s=0$ the feeder remains white. On gaining a reservoir mutant the subsequent loss probability is at most $e_B=O_r(\sigma)$. This proves the second part of \eqref{local}, including relative accuracy when the success probability tends to zero.
+
+\subsection{A bound on visits to intermediate counts}
+Use two experiments. In the first, $\nu=1$, start at one red reservoir vertex and stop as in \eqref{exits}. In the second, $\nu=0$, start with a full red clique and everything else white. Stop at the first new red reservoir vertex or extinction. Write $U_x=[\ind_{\{X=x\}}]$ using the appropriate experiment.
+
+For $1\le x<k$, integrate the drift of $\ind_{\{X>x\}}$. A red feeder increases upward flux and decreases downward flux. The expected terminal indicator minus the initial one is at most $\nu$. Therefore $\lambda_x U_x\le\mu_{x+1}U_{x+1}+\nu$. Since $\mu_{x+1}/\lambda_x=(x+1)/(rx)$,
+\begin{align}
+ U_x&\le\frac{k}{x}r^{x-k}U_k+
+     \nu\frac{k}{rx}\sum_{j=x}^{k-1}\frac{r^{x-j}}{k-j}\nonumber\\
+ &\le\frac{k}{x}r^{x-k}U_k+C_r\nu\frac{k}{x(k-x)} .\label{flux}
+\end{align}
+The last step uses $(k-x)/(k-j)\le1+j-x$. It follows that
+\begin{equation}\label{visits}
+ [U]-[z]=O_r(U_k/k+\nu m),\qquad [h(X)]=O_r(U_k m/A+\nu).
+\end{equation}
+For the first estimate multiply by $1-x/k$ and sum. The coefficient of $U_k$ is $\sum_{x=1}^{k-1}(k-x)r^{x-k}/x=O_r(1/k)$ by splitting at half, and the other term gives a harmonic sum. For the second, the coefficient is at most $k^2r^{-k}\sum_{x=1}^k 1/[x(k-x+1)]=O_r(m/A)$. In the remainder use $h(x)\le xr^{-x}$ and split at half again.
+
+\subsection{Empty and occupied cliques at a decrease}
+Take $\nu=1$. Then $U_k=O_r(a)$ and \eqref{master} gives $[JC(X)]/A=r^2D(1+O_r(\eta_0))$. Put $J_0=[J\ind_{\{X=0\}}]$ and $J_+=[Jh(X)]$. Nonnegativity gives $J_0=O_r(D)$. In the drift of $Jh(X)$, feeder changes contribute at most $rh(X)-(b-1)Jh(X)$. At positive $X$, adjacent values of $h$ are at most a constant multiple of the current value, and the rate of changes in $X$ is $O_r(k)$. Entry from zero contributes at most $C_rJ\ind_{\{X=0\}}$. As $k=o(b)$, integration gives
+\[
+ (b-1-C_r k)J_+\le r[h(X)]+C_rJ_0,\qquad
+ J_+=O_r(Dm/b)
+\]
+by \eqref{visits}. Using \eqref{tails} in the feeder correction now yields $J_0=rD(1+O_r(\eta))$. Integrating the drift of $J\ind_{\{X=0\}}$ gives
+\[
+ rU_0=(b-1+2r)J_0-(1-1/k)[J\ind_{\{X=1\}}]
+               +\E[J_\tau\ind_{\{X_\tau=0\}}].
+\]
+The middle occupation is at most $rJ_+$. Thus $U_0=bD(1+O_r(\eta))$.
+
+A decrease has rate $(1-I)/(ab)$. Split its probability as $\delta=\delta_0+\delta_+$ according as the clique is empty or occupied. By $[I]=O_r(1)$ and \eqref{visits},
+\begin{equation}\label{split}
+ \delta_0=E(1+O_r(\eta)),\qquad
+ \delta_+=\frac1{r^2b}+O_r\left(\frac{\eta_0}b+\frac{m}{ab}\right).
+\end{equation}
+Indeed $[U]=a/r^2+O_r(a\eta_0+m)$. The term $m/(ab)$ need not be $o(1/b)$, but it is $O_r(Em/b)$ since $D$ is bounded below. Thus the total first-decrease probability is $(E+1/(r^2 b))(1+O_r(\eta))$. An empty-clique decrease is immediately fatal unless the feeder is red. The joint probability of this exception is at most $J_0/(ab)=O_r(E/b)$.
+
+\section{Recovery after the last reservoir mutant disappears}
+With only $x$ red vertices, all in one clique, let $Q_x$ be the probability of extinction before the next red reservoir vertex. Then $Q_0=1$ and $Q_k\le Q_x$ by monotonicity. The feeder remains white. Stop at extinction or that first gain. With $p_x'=1-Q_x$, the terminal hub indicator equals the gain indicator, so
+\[
+ r[I]=p_x',\qquad r[z]=a[I]+(r-1)[zI]+p_x',\qquad
+ [z]=(a/r^2+O_r(1))p_x'.
+\]
+The white-feeder equation $\gen H=z$ gives
+\begin{equation}\label{recovery}
+ G Q_x+\E[H(X_\tau)\ind_{\{\text{gain}\}}]=H(x)+[z].
+\end{equation}
+Dropping the second term and rearranging, using \eqref{tails}, gives
+\begin{equation}\label{upperq}
+ Q_x\le q_*(1+O_r(\eta_0))+H(x)/G .
+\end{equation}
+
+Starting full, $\nu=0$ in \eqref{visits}. In particular $[zH(X)]\le C_r m U_k\le C_r m[z]$. Since $I$ and $X$ never jump together,
+\[
+ \gen(IH)=rzH-aIH-(r-1)zIH+Iz.
+\]
+The product $IH$ starts at zero. The expected exit cost in \eqref{recovery} is therefore
+\[
+ r[IH]\le r(r[zH]+[Iz])/a=O_r(m).
+\]
+Substitution into \eqref{recovery} with $H(k)=0$ yields
+\begin{equation}\label{full}
+ |Q_k-q_*|\le C_r q_*(1/k+m/a).
+\end{equation}
+The ratio $m/a$ can be unbounded. We use \eqref{full} only after multiplying by a loss probability.
+
+Return to $\nu=1$. Let $P_+$ be the probability of a first decrease with occupied clique followed by extinction before restoration of a red reservoir vertex. At the decrease the hub is white. A red feeder can only help restoration. By the strong Markov property and \eqref{upperq},
+\[
+ Q_k\left(\delta_+-\frac{[JU]}{ab}\right)
+ \le P_+\le q_*(1+O_r(\eta_0))\delta_+
+                  +\frac{[U H(X)]}{Gab}.
+\]
+Here we bounded the decrease rate by $1/(ab)$ for the error terms. The last term is $O_r((1+a m/A)/(ab))=O_r(Em/b)$ by \eqref{tails} and \eqref{visits}. Also $\gen(JU)\le rU-(b-1)JU+rJ$, so $[JU]=O_r((a+m)/b)$. Since $Q_k=O_r(q_*)$ by \eqref{upperq}, the feeder error is $O_r(q_*/b^2+m/(ab^2))$. Use the same bound on $Q_k$ when substituting \eqref{split}, then apply \eqref{full} to $Q_k/(r^2 b)$. The resulting error $O_r(q_*\eta_0/b+m/(ab))$ is $O_r(\eta B)$ and need not be small relative to $q_*/(r^2 b)$. Hence
+\[
+ P_+=q_*/(r^2 b)+O_r(\eta B).
+\]
+
+Together with the empty-clique case this gives probability $B+O_r(\eta B)$ of a decrease followed by extinction before recovery. A recovery contributes at most $\delta e_B$ to subsequent extinction. A first increase is covered by Lemma~\ref{return}. Hence
+\[
+ B-O_r(\eta B)\le e_B\le B+O_r(\eta B)+O_r(\sigma)e_B+E^3 .
+\]
+Since $\sigma=O_r(\eta_0)$ and $E^3=O_r(\eta_0^2 B)$ this proves the first formula of \eqref{local}.
+
+\paragraph{Averaging the starts.}
+The feeder and hub have extinction probabilities between $b/(b+r)$ and one, and between $a/(a+r)$ and one, respectively. Keeping the exact proportions gives
+\begin{align*}
+ \ell={}&\frac{ab}{n}B+\frac{ak}{n}\left(1-\frac1{r^2 D}\right)+\frac{a+1}n\\
+ &+O_r\left(\eta B+\frac{ak\eta_0}{nD}+\frac{a/b+1/a}{n}\right).
+\end{align*}
+Since $1/b\le\xi/k$ and $1-1/(r^2D)\ge1/r$, the sum in \eqref{total} is comparable to $\xi$ and the claimed error follows. Finally
+\begin{equation}\label{ratio}
+ \frac{e_B}E=(1+\Lambda)(1+O_r(\eta)),\qquad
+ \Lambda=\frac{r^2 A a^2}{b(a+r^2RA)^2}
+ \asymp_r\frac{\min(a^2/A,A)}{b}.
+\end{equation}
+This proves the remaining equivalence in Theorem~\ref{sharp}.
+
+\section{The transition and the optimal constant}
+If $\Lambda\to\lambda<\infty$ then $e_B/E\to1+\lambda$, whereas if $\Lambda\to\infty$ then $e_B\sim q_*/(r^2 b)$. The formulas in Theorem~\ref{sharp} also cover oscillating parameters. The following three regimes describe convergent ratios.
+\begin{enumerate}
+\item If $a/A\to0$, then
+\[
+ e_B\sim\frac1{r(r-1)a}+\frac{a}{r^4RAb},\qquad e_C\to1/r .
+\]
+Only when $a^2=o(Ab)$ may we retain just the first term. For $b=k^2$, $a=\lfloor A^{3/4}\rfloor$ we have $ae_B\sim\sqrt A/(r^4 Rk^2)\to\infty$ while $\ell\sim k/(rb)$. Taking $a=\lfloor k\sqrt A\rfloor$ with the same $b$ instead gives $\Lambda\to1/(r^2R^2)$.
+\item If $a/A\to t\in(0,\infty)$, set $D_t=1/(r(r-1))+t/r^4$. Then
+\[
+ e_B\sim D_t/a+\frac{t}{r^2(t+r^2R)b},\qquad
+ e_C\to1-1/(r^2D_t).
+\]
+The second term is negligible precisely for $a=o(b)$. As an example, $r=2$, $a=\lfloor2^k/k\rfloor$, $b=ak$ give $D_1=9/16$ and $a\ell\to9/16+5/9=161/144$.
+\item If $a/A\to\infty$, then
+\[
+ e_B\sim\frac1{r^4A}+\frac1{r^2 b},\qquad
+ 1-e_C\sim r^2 A/a .
+\]
+The first term alone suffices precisely for $A=o(b)$. With $a=\lceil A^2\rceil$, $b=k^2$ the second term dominates, and $\ell\sim k/b$.
+\end{enumerate}
+
+For clarity, when $a/A\to t<\infty$ (including zero), the total satisfies
+\[
+ \ell\sim D_t/a+(k/b)(1-1/(r^2 D_t)).
+\]
+When $a/A\to\infty$, $\ell\sim1/(r^4 A)+k/b$. In particular a correction comparable to $1/b$ can dominate $e_B$ but is always negligible next to $k/b$.
+
+For $b=a$ and $\log a=o(k)$, $k=o(a)$, one obtains $e_B\sim1/(r(r-1)a)$ and $\ell\sim k/(ra)$. In particular the sequence in \cite[Definition 1.5]{G} satisfies
+\[
+ \ell\sim\frac{(\log n)^{23}}{2^{23}r\sqrt n}.
+\]
+For $b/(ak)\to\beta\in(0,\infty)$ and $a,k\to\infty$, the limit of $a\ell$ is $1/(r(r-1))+1/(\beta r)$ if $r^k/(ak)\to\infty$, whereas $a\ell\to\infty$ if $r^k/(ak)\to0$.
+
+\begin{proof}[Proof of Theorem~\ref{opt}]
+For the lower bound it suffices to work along a subsequence on which $\ell=O_r(\sqrt{\log n/n})$. Then $n\sim ab$. The term $k/r^k$ in Theorem~\ref{order} forces
+\[
+ k\ge\frac{\log n-\log\log n}{2\log r}-O_r(1).
+\]
+The terms $1/a$ and $k/b$ give $k=O_r(\log n)$ by multiplication. Since \eqref{total} is a relative estimate,
+\[
+ \ell\ge(1-o(1))\left(\frac1{r(r-1)a}+\frac{k}{rb}\right)
+ \ge (1-o(1))\,2\sqrt{\frac{k}{r^2(r-1)n}} .
+\]
+This gives the desired constant. Conversely, take $a\to\infty$ and
+\[
+ k=\lceil\log_r a+\log_r\log a+h(a)\rceil,\qquad
+ b=\lceil(r-1)ak\rceil,
+\]
+where $h(a)\to\infty$ and $h(a)=o(\log a)$. Then $r^k/(ak)\to\infty$, $k\sim\log n/(2\log r)$ and the two terms above are asymptotically equal. Formula \eqref{total} attains the bound.
+
+If one sequence worked at every fixed fitness, taking $r=2$ would give $k\le C\log n$ eventually for some fixed $C$. Fixing $r$ closer to one with $1/(2\log r)>C$ contradicts the necessary lower bound on $k$.
+\end{proof}
+
+The lower limit permits a choice of orders. For example, if $n-1$ is prime then $a=1$ and extinction stays bounded below. A fitness-independent near-optimal choice is $k=\lceil(\log a)h(a)\rceil$, $b=ak$, for any arbitrarily slowly diverging $h$. It has $a\ell\to1/(r-1)$ for each fixed $r$.
+
+\section{A finite test of the reservoir correction}
+The following bound certifies large discrepancies without relying on asymptotic error constants. Set $r=2$, $b=k^2$, $a=\lfloor A^{3/4}\rfloor$. For the earlier stop of \eqref{early}, the probability of a white-hub overwrite with white feeder is at least
+\[
+ P_0=\frac{1-2/a-2/(b+1)}{4b+1}.
+\]
+Indeed, \eqref{early} gives $[I]\le2T/a$ and $1\le4T/a+T/(ab)$, so $T\ge ab/(4b+1)$. The event has probability at least $(T-[I]-[J])/(ab)$ by integrating its rate. Filling the remaining clique red can only help recovery. In the full-clique experiment, \eqref{flux} gives
+\[
+ [zH(X)]\le C U_k\le C[z],\qquad
+ C=\sum_{x=1}^k2^{x-k}H(x).
+\]
+The product drift used in \eqref{full} bounds the exit cost by $c[z]$ with $c=2(2C+1)/a$. When $c<1$ and $P_0>0$, \eqref{recovery} yields
+\[
+ e_B\ge P_0 Q_k\ge P_0 f/(G+f),\qquad f=(1-c)(a+2)/4,
+\]
+because $4[z]\ge(a+2)(1-Q_k)$. Exact rational evaluation gives the strict lower bounds below.
+\begin{center}
+\begin{tabular}{r|rrrr}
+$k$&48&64&96&128\\ \hline
+$2ae_B$ exceeds&64&8\,055&192\,703\,041&6\,169\,553\,537\,944
+\end{tabular}
+\end{center}
+These numbers can be checked by summing the displayed rational expressions with $a$ equal to the largest integer satisfying $a^4\le A^3$. Recovery after a first loss remains possible.
+\clearpage
+\appendix
+\section{First filling and persistence of cliques}
+\label{app:retry}
+We revisit the auxiliary process of Galanis et al.~\cite[Section 6]{G}.
+We keep their time windows and give alternative proofs of the probability
+bounds needed below. In particular, Appendix~\ref{app:phase} controls a
+whole phase by integrating rates in ordinary time.
+We take
+\[
+ b=a\to\infty,\qquad s=\log n,\qquad s^3=o(k),\qquad k=o(a)
+\]
+and fix $r>1$. These hypotheses include $k=\lceil(\log a)^{23}\rceil$.
+They give $n\sim a^2$. All estimates below are for sufficiently large $a$,
+uniformly in the admissible starting histories. We will recover
+$e_B=\Theta_r(1/a)$ without using Theorems~\ref{order}--\ref{opt}.
+We reuse the weight and reservoir bounds of Section~2 and the elementary waiting-time and clique endpoint calculations of Section~3.
+
+\paragraph{Processes and clocks.}
+Start with a single red vertex $x_0$ in reservoir 1. Let $K_j$ denote
+clique $j$. On each arc $uv$ use independent red and white proposal
+clocks of rates $rp_{uv}$ and $p_{uv}$ respectively, independently
+across arcs \cite[pp.~5:15--16]{G}. A proposal with source of the
+indicated colour copies that colour. The resulting process $X$ has the
+same law as in Section~2. Histories include all proposals up to the
+indicated time. Conditional estimates are transition bounds from
+the state so obtained, with fresh future clocks. This also specifies
+a version at histories with continuously distributed ring times.
+
+Use the same clocks for the process $X'$ of
+\cite[Definition 6.2, p.~5:53]{G}. In $X'$ a red copy to a feeder
+is allowed only if its clique is empty of red or full of red.
+When a red feeder seeds an empty clique, reset that feeder to white.
+These are the only changes affecting the colours. A mixed clique thus
+has a white feeder. By induction over rings, $X'_t\subseteq X_t$.
+Indeed, every red addition in $X'$ also occurs or is already present in
+$X$, and a source white in $X$ is white in $X'$.
+The comparison applies at equal continuous times.
+
+\subsection{A uniform window estimate}
+Following \cite[Definitions 6.9 and 6.11]{G}, put
+\[
+ c=\lceil 2r/(r-1)\rceil,\quad \Delta=\lfloor cs^3\rfloor,\quad
+ \kappa=30c^2 s^6,\quad d_2=e^{-s^2},\quad d_3=e^{-s^3/2}.
+\]
+The deficit $y$ of a clique is its number of white vertices in $X'$.
+Call it nearly full when $y\le\Delta$ and full when $y=0$.
+
+\begin{lem}\label{window}
+Suppose the clique is nearly full at the start of a window of length
+$\kappa<v\le e^{s^2}$. With conditional probability at least $1-d_3$,
+the deficit stays at most $2\Delta$, ends at most $\Delta$, and
+every closed subinterval of length $\kappa$ contains a full clique
+time.
+\end{lem}
+
+\begin{proof}
+We prove a version of \cite[Lemma 6.19, p.~5:63]{G} under the present
+hypotheses. Part (iii) there takes subinterval starts strictly before
+the last possible start. We include the subinterval ending at the right
+endpoint of the window.
+In a mixed clique the rates of increasing and decreasing $y$ are
+\[
+ u_y=(1-y/k)(y+1),\qquad v_y=(1-y/k)ry.
+\]
+At zero the rate of departure is one if the feeder is white and zero
+otherwise. We use two estimates on a positive excursion.
+
+First, for $1\le y<h<k$, the probability of reaching $h$ before
+zero is
+\[
+ \frac{\sum_{j=0}^{y-1}r^j/(j+1)}
+      {\sum_{j=0}^{h-1}r^j/(j+1)}
+ \le C_r h r^{y-h}.
+\]
+Indeed the harmonic increments have successive ratio $v_j/u_j$.
+For the initial positive part take $y\le\Delta$ and $h=2\Delta$.
+After each departure from zero take $y=1$ and $h=\Delta+1$.
+In both cases the upper exit has probability at most
+$C_r\Delta r^{-\Delta}$. Here $c\log r\ge2$.
+
+Second, set $f(0)=0$ and
+\[
+ f(y)-f(y-1)=\frac1{r-1}+\frac1{(r-1)^2 y}.
+\]
+Then $\gen f(y)=-(1-y/k)y$ for $1\le y\le 2\Delta$.
+The jumps of $f$ are bounded by a constant depending only on $r$,
+and the sum of their squared sizes times their rates is at most
+$C_r y$. Since $2\Delta/k=o(1)$, Taylor's inequality gives, for
+some fixed $\theta=\theta(r)>0$,
+\begin{equation}\label{expdef}
+ e^{-\theta f(y)}\gen e^{\theta f(y)}
+ \le -\theta y/4\qquad(1\le y\le2\Delta).
+\end{equation}
+Let $\sigma$ be the first hit of $0$ or $h$. Applying the drift
+bound to $\exp(\theta f(y)+\theta t/4)$ up to $\sigma\wedge\kappa$ gives
+\[
+ \Prob(\sigma\ge\kappa)\le
+ \exp\{\theta f(y_{\rm start})-\theta\kappa/4\}.
+\]
+The exponent is $O_r(s^3)-\Omega_r(s^6)$.
+
+There are at most as many new excursions as white proposals from the
+feeder into its clique. Their mean count is at most $v$. At each start
+use the strong Markov property and charge failure even if the excursion
+would end beyond the window. Summing the conditional bounds costs at most
+\[
+ (1+v)\big(C_r\Delta r^{-\Delta}
+       +\exp\{O_r(s^3)-\theta\kappa/4\}\big)\le d_3.
+\]
+On success the initial positive part lasts strictly less than $\kappa$.
+Every subsequent excursion stays at or below $\Delta$ and lasts less
+than $\kappa$. A closed subinterval of length $\kappa$ without a full
+time would lie in a single such positive part. This also rules out
+failure on the last subinterval and proves all three assertions.
+\end{proof}
+
+\subsection{Filling the first clique}
+Let $N$ be the white proposal clock from the hub to $x_0$, of rate
+$1/(ab)$. Put
+\[
+ H_0=17b s^2,\qquad L=\lfloor s^2\rfloor,\qquad u_i=17bi.
+\]
+Delete its rings on $[0,H_0]$ to obtain a copy $\widetilde X'$.
+On this interval the copy and its modified clock history are independent
+of $N$ and have the corresponding law conditional on $N([0,H_0])=0$.
+Write $\tau,\widetilde\tau$ for the first full times of $K_1$ in $X'$
+and in the copy, with infinity for a missing hit.
+
+We verify the block estimate used in \cite[Lemma 6.21, pp.~5:66--68]{G}.
+Given a nonempty clique, the chance of reaching full before empty
+is at least $1/S_k\to(r-1)/r$ and the mean time to an endpoint is
+$O_r(k)$ from any interior count, by the white-feeder recursion
+in Section~3. The reason it applies here is that the feeder is forced
+white throughout a mixed excursion. Thus a hit of full within $b$
+has probability at least $(r-1)/(2r)$ for large $a$ by Markov's
+inequality. A clique already full counts as a hit.
+
+If the clique starts empty in the copy, $x_0$ stays red. Until the
+first input, keeping only $x_0$ red in its reservoir and starting the
+feeder white can only delay input. The mean wait in this comparison
+is $(b-1+2r)/r^2$ by the two-state calculation in Section~3.
+Consequently input occurs within $16b$ with probability at least $1/2$.
+Restart at that input. This proves, for any copied history at $0\le t_0\le H_0-17b$, a probability at least $p=(r-1)/(12r)$ of a hit
+somewhere in the next $17b$ units. Hence
+$\Prob(\widetilde\tau>u_i)\le(1-p)^i$ for $0\le i\le L$.
+
+Until the first proposal of $N$ the paths agree. If the copy hits by
+$u_L$ and the original auxiliary process does not, the first proposal
+must lie in a block whose start precedes the copied hit. Independent
+clocks have no simultaneous rings almost surely. Thus
+\begin{align*}
+ \Prob(\tau>u_L)
+ &\le (1-p)^L+\sum_{i=0}^{L-1}
+ \Prob(\widetilde\tau>u_i)\Prob(N((u_i,u_{i+1}])>0)\\
+ &\le e^{-pL}+\frac{17}{ap}=O_r(1/a).
+\end{align*}
+This geometric summation replaces the full-window charge in
+\cite[eq.~(57)]{G}. No independence of $\tau$ and $N$ is used.
+
+\subsection{Spreading to all cliques}
+Return to $X'$ with its original clocks. Restart at $\tau\wedge u_L$.
+On the hit event the remaining length $n-\tau$ is known from the
+history and is uniformly asymptotic to $n$. Lemma~\ref{window}
+therefore gives near fullness of $K_1$ at $n$ at additional cost $d_3$.
+
+We give a direct version of \cite[Lemma 6.24, p.~5:70]{G}.
+Suppose the first $j$ cliques are nearly full, $1\le j<a$.
+Run for $D_0=20c^2 n^7 k$. For the first $j$ cliques, apply
+Lemma~\ref{window} over the entire interval, at cost at most $jd_3$.
+We seek a full hit of $K_{j+1}$ in the first half. Allow $n^6$
+successive trials of length $1+k^2$, which fit since $k=o(a)$.
+At a trial start with $K_1$ at least half red, require that the next
+four rings, all within one time unit, are red proposals in order
+from a red vertex of $K_1$ to the hub, from the hub to reservoir
+$j+1$, from that very target to its feeder, and from that feeder
+to its clique. Their aggregate rates at the four choices are at
+least $r/2,r/a,r,r$, respectively. The total proposal rate is
+$n(1+r)$, and the waiting times are independent of the marks.
+The probability of the prescribed event is at least $c'_r/(an^4)$.
+It leaves the target clique nonempty even if its feeder was blocked
+by a mixed clique. From that fourth ring the endpoint calculation
+above gives a probability bounded below of filling within $k^2$.
+
+By conditioning at trial starts, the probability that all trials
+miss and every start has $K_1$ at least half red is at most
+$\exp(-c''_r n^2/a)$. This calculation never conditions on persistence
+in a future window. At the first full hit in the first half, the
+remaining time lies in $[D_0/2,D_0]$, so a further application of
+Lemma~\ref{window} costs $d_3$. The failure probability for having
+all $j+1$ cliques nearly full at the end is therefore at most
+$(j+1)d_3+\exp(-c''_r n^2/a)\le n^8d_2$.
+
+Use this transition at $t_i=n+(i-1)D_0$ for $i=1,\ldots,a-1$,
+taking $j=i$. Since $ak=o(n)$, $t_a=o(n^8)$. The final window
+$n^8-t_a\sim n^8$ again satisfies both bounds in Lemma~\ref{window}.
+A union bound over all cliques now gives
+\begin{equation}\label{allnear}
+ \Prob(\text{some clique is not nearly full at }n^8)
+ \le \Prob(\tau>u_L)+(a+1)d_3+(a-1)n^8d_2.
+\end{equation}
+There is already a short conclusion for $X$. On success its red
+weight at $n^8$ is at least $a(k-\Delta)/a=k-\Delta$ by inclusion.
+Section~2 bounds the subsequent extinction probability by
+$r^{-(k-\Delta)}=o(1/a)$. Together with the reservoir lower bound
+of Section~2 this proves $e_B=\Theta_r(1/a)$. The next appendix
+also proves fixation estimates for $X'$ itself, for which the
+weight argument need not apply.
+
+\clearpage
+\section{A phase estimate by occupation times}\label{app:phase}
+Continue with $X'$ and the parameters of Appendix~\ref{app:retry}.
+Use local notation in this appendix. Following
+\cite[Definition 6.26, p.~5:72]{G}, put
+\[
+ T=ns^3,\qquad q=4s^2,\qquad
+ \alpha_i=\lfloor\max(q,a/q^i)\rfloor,\qquad
+ \beta_i=\lfloor\max(q,a^2/q^i)\rfloor,\qquad i\ge0.
+\]
+A branch consists of a reservoir, its feeder and its clique.
+Let $E_i$ denote the conjunction of the following conditions at a
+specified time.
+\begin{enumerate}
+\item[(P1)] At most $\beta_i$ reservoir vertices are white in total.
+\item[(P2)] Each reservoir has at most $\alpha_i$ white vertices.
+\item[(P3)] All cliques are nearly full.
+\item[(P4)] All but at most $\beta_i$ branches are entirely red.
+\end{enumerate}
+
+\begin{prop}\label{phase}
+Given any history of $X'$ satisfying (P1) and (P3) at the start of a
+phase of duration $T$, the end satisfies $E_{i+1}$ with probability
+$1-o(d_2)$. If $\beta_i=\lfloor q\rfloor$, the probability of all red
+at the end is $1-o(1)$. Both bounds are uniform in $i\ge0$ and the
+given history.
+\end{prop}
+
+At phase boundaries this implies the two bounds $1-15d_2$ and $1/2$ of
+\cite[Lemma 6.27, pp.~5:72--85]{G} in their regime.
+We do not need (P2) or (P4) at the start. We allow even an initially
+white hub. As always in $X'$, mixed cliques have white feeders.
+
+\begin{proof}
+Measure time from the start. Write $B=\beta_i$, $B'=\beta_{i+1}$,
+$A'=\alpha_{i+1}$. Then $B/B'\le 2q$ and $B'/a\le A'+1$.
+Let $J$ indicate a white hub. Count all actual white copies from the
+hub to reservoirs, including copies onto white targets. Write $C$
+for their cumulative number and $C_j$ for the count in reservoir $j$.
+Their respective rates are $J$ and $J/a$.
+Stop at $\sigma$, the first of time $T$, the count $C$ reaching $B'$,
+or a deficit exceeding $2\Delta$. Counts include the stopping event.
+Use the notation
+\[
+ \langle g\rangle=\int_0^\sigma g(t-)\dd t,\quad
+ V=\langle J\rangle,\quad R=\#\{\text{white reservoir vertices}\},
+ \quad U=\sum_{j=1}^a y_j,
+\]
+where $y_j$ is the deficit in $K_j$. Let $W$ count white feeders
+whose cliques are full.
+
+\paragraph{Counting with random intensities.}
+For any of our unit counts $M$ starting at zero with predictable rate
+$\lambda$, put $H_t=\int_0^t\lambda(u)\dd u$. For real $z$,
+\[
+ \exp\{zM_t-(e^z-1)H_t\}
+\]
+is a martingale. The drift cancels by the jump rule, and the total
+proposal count on a bounded interval has finite exponential moments.
+At any bounded stop, taking $z=1,-1$ gives
+\begin{equation}\label{two}
+ M\le 2H+6s^2,\qquad H\le 2M+12s^2
+\end{equation}
+except with probability at most $2e^{-6s^2}$. We first apply this
+to a fixed number of aggregate counts at $\sigma$.
+
+\paragraph{Reservoirs and feeders.}
+At most $B+C\le 2B$ white reservoir vertices can turn red, counting
+multiplicity. The rate is $r(1-J)R/a^2$. Since $R\le a^2$,
+\begin{equation}\label{resocc}
+ \langle R\rangle
+ \le a^2 V+O_r(a^2(B+s^2))=O_r(a^2(B+V)).
+\end{equation}
+Before stopping no clique is empty, so a red feeder turns white only
+by copying a white reservoir vertex. The aggregate rate of these losses
+is at most $R$. White feeders turn red at rate at least $r(aW-R)$
+in aggregate. Indeed each of the $W$ feeders is available and all red
+vertices of its reservoir send to it. Gains number at most $a$ plus
+losses. Applying \eqref{two} to both counts gives
+\[
+ r(a\langle W\rangle-\langle R\rangle)
+ \le 2(a+2\langle R\rangle+6s^2)+12s^2,
+ \qquad \langle W\rangle=O_r(a(B+V)).
+\]
+
+\paragraph{Cliques and hub.}
+Use $F=\sum_j f(y_j)$ from Appendix~\ref{app:retry}. A ring changes
+at most one deficit. Positive deficits contribute at most $-\theta U/4$
+to $e^{-\theta F}\gen e^{\theta F}$ by \eqref{expdef}, while zero
+deficits contribute at most $c_1 W$ for $c_1=e^{\theta f(1)}-1$.
+Multiplying by the integrated drift correction and stopping gives
+\[
+ \E\exp\{\theta(F_\sigma-F_0)+
+              \theta\langle U\rangle/4-c_1\langle W\rangle\}\le1 .
+\]
+This follows from nonpositive drift up to the stop, including the jump
+across the boundary. Since $F_0=O_r(a\Delta)$ and $F_\sigma\ge0$,
+except at cost $e^{-6s^2}$ we have
+\[
+ \langle U\rangle=O_r(a\Delta+\langle W\rangle+s^2).
+\]
+The hub turns white at rate at most $U/k$ and turns red at rate
+$rJ(a-U/k)\ge raJ/2$. Red gains at the hub number at most one plus
+losses. Using \eqref{two} twice more,
+\[
+ V=O_r\left(\frac{\langle U\rangle}{ak}+\frac{s^2}{a}\right)
+  =O_r\left(\frac{\Delta+B+V}{k}+\frac{s^2}{a}\right).
+\]
+Absorb the $V/k$ term. Thus for a fixed sufficiently large $C_r$,
+\begin{equation}\label{hubocc}
+ \Prob(V>v_*)=O(e^{-6s^2}),\qquad
+ v_*=C_r\left(\frac{\Delta+B}{k}+\frac{s^2}{a}\right).
+\end{equation}
+In particular $v_*=o(B')$, $v_*/a=o(A')$ and $v_*=o(T)$,
+using $B/B'\le2q$, $B'\ge\lfloor q\rfloor$ and $s^3=o(k)$.
+At $B=\lfloor q\rfloor$ we have $v_*=o(1)$.
+
+\paragraph{Returning to the full phase.}
+With $z=2$ at $\sigma$, the probability of $V\le v_*$ and either
+$C\ge B'$ or some $C_j\ge A'$ is at most
+\[
+ e^{-2B'+(e^2-1)v_*}+a e^{-2A'+(e^2-1)v_*/a}=o(d_2).
+\]
+Separately, apply Lemma~\ref{window} to the
+original, unstopped phase for each clique, at total cost at most
+$ad_3=o(d_2)$. Thus outside events of probability $o(d_2)$ all
+window conclusions hold, including (P3) at the end, $\sigma=T$,
+$V\le v_*$, $C<B'$ and $C_j<A'$ for every $j$.
+
+At the final scale $B=\lfloor q\rfloor$, consider separately the stop
+\[
+ \sigma_0=\sigma\wedge\inf\left\{t\ge0:
+            \int_0^t J(u-)\dd u\ge2v_*\right\}.
+\]
+The compensator gives $\E C(\sigma_0)\le2v_*$. On $V\le v_*$ we have
+$\sigma_0=\sigma$. By \eqref{hubocc}, ruling out all white copies
+from the hub up to $\sigma$ costs at most $2v_*+O(e^{-6s^2})=o(1)$.
+We impose $C(\sigma)=0$ only to prove fixation. For $E_{i+1}$ the thresholds
+$C<B'$ and $C_j<A'$ suffice in the argument below.
+
+For each reservoir vertex the count of red copies to it by $T/2$
+has compensator at least $r(T/2-v_*)/a^2\ge rs^3/3$ on the event
+$\{\sigma=T,V\le v_*\}$. Using $z=-1$ for the unstopped $X'$ at the
+deterministic midpoint, the probability of a missing red copy on this event
+is at most $a^2\exp(-(1-e^{-1})rs^3/3)=o(d_2)$ by a union bound.
+Hence every white reservoir vertex at the end has received a white
+copy during the phase. This proves (P1) and (P2).
+
+\paragraph{Repairing branches.}
+In each branch test $\lfloor s^3\rfloor$ consecutive disjoint blocks
+of length $\kappa+1$ starting at $T/2$. They finish by $3T/4$.
+Look for the first full time of its clique in the first $\kappa$
+units of a block, counting an initially full clique. If there is no
+such time, declare the test passed solely for the probability estimate.
+Otherwise require during the next unit after that time no white proposal
+from the feeder to its clique and at least one red proposal from the
+reservoir to its feeder. Given the block's starting history the pass
+probability is at least
+\[
+ e^{-1}(1-e^{-ra})
+\]
+by the strong Markov property at the hit. Without conditioning on
+any future coverage or persistence, the chance that some branch fails
+all tests is at most $a\exp(-\Omega(s^3))=o(d_2)$.
+
+On the window event there are no missing hits. In a branch receiving
+no white copy from the hub during the phase, midpoint coverage makes
+its reservoir entirely red throughout the second half. At a passed
+test the clique remains full for the next unit after the hit, so the
+feeder becomes or stays red. The entire branch then stays red through
+the end. At most $C$ branches received any white copy, proving (P4).
+When $C=0$ all branches are red by $3T/4$. A red proposal from a
+clique to the hub in the final quarter then ensures fixation. The
+unconditional probability of no such proposal is $e^{-raT/4}$.
+This proves both assertions.
+\end{proof}
+
+\paragraph{Iteration and the time of fixation.}
+Use $E_i$ at $n^8+iT$. At $i=0$ only (P3) needs checking, so
+\eqref{allnear} bounds the initial failure. Over $2n$ transitions
+the probability of a first failure after a good start is at most
+$30nd_2$. For $n\le i<2n$ we have $\beta_i=\lfloor q\rfloor$.
+At each good start the conditional probability of missing fixation
+in that phase is at most $1/2$. Iterating with the event of good
+starts and misses up to the current start, never conditioning on
+later good starts, costs at most $2^{-n}$. Thus
+\[
+ \Prob(X'_{2n^8}\ne V(M_{k,a,a}))\le
+ \Prob(\tau>u_L)+(a+1)d_3+(a-1)n^8d_2+30nd_2+2^{-n}
+ =O_r(1/a),
+\]
+since $n^8+2nT\le2n^8$ and all red is absorbing. This is a
+fixed-time assertion for the auxiliary process. No discrete-time
+absorption bound is inferred from this clock time.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{BNT} D. A. Brewster, M. A. Nowak and J. Tkadlec.
+Fixation times on directed graphs. \emph{arXiv:2308.02762v2} (2024).
+\url{https://arxiv.org/abs/2308.02762v2}. Journal version \url{https://doi.org/10.1371/journal.pcbi.1012299}. Citations use the preprint numbering.
+
+\bibitem{CT} T. Correia. Temperature amplification, worst starting sites, and conditional fixation time in the Moran birth--death process. Preprint, v1.0 (16 December 2026).
+\url{https://doi.org/10.5281/zenodo.25288343}.
+\bibitem{Diaz} J. D\'iaz, L. A. Goldberg, D. Richerby and M. Serna.
+Absorption time of the Moran process. \emph{arXiv:1311.7631v3} (2014).
+\url{https://arxiv.org/abs/1311.7631v3}.
+\bibitem{G} A. Galanis, A. G\"obel, L. A. Goldberg, J. Lapinskas and D. Richerby.
+Amplifiers for the Moran process. \emph{J. ACM} \textbf{64}(1), Article 5 (2017).
+\url{https://doi.org/10.1145/3019609}. Preprint \url{https://arxiv.org/abs/1512.05632v2}. Numbering follows the journal article.
+\bibitem{O} L. A. Goldberg, J. Lapinskas, J. Lengler, F. Meier, K. Panagiotou and P. Pfister.
+Asymptotically optimal amplifiers for the Moran process.
+\emph{arXiv:1611.04209v4} (2018).
+\url{https://arxiv.org/abs/1611.04209v4}. Journal version \url{https://doi.org/10.1016/j.tcs.2018.08.005}. Citations use the preprint numbering.
+\bibitem{GLR} L. A. Goldberg, J. Lapinskas and D. Richerby.
+Phase transitions of the Moran process and algorithmic consequences.
+\emph{arXiv:1804.02293v4} (2019).
+\url{https://arxiv.org/abs/1804.02293v4}. Journal version \url{https://doi.org/10.1002/rsa.20890}. Citations use the preprint numbering.
+
+\end{thebibliography}
+\end{document}

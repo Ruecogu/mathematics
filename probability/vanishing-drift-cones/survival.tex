@@ -1,0 +1,1063 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\oddsidemargin}{2.5mm}
+\setlength{\evensidemargin}{2.5mm}
+\setlength{\textwidth}{154mm}
+\setlength{\topmargin}{-11mm}
+\setlength{\textheight}{241mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{24pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\pagestyle{myheadings}
+\markright{\small\itshape Vanishing drift in a convex cone}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sph}{\mathbb S^{d-1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\law}{\mathcal L}
+\newcommand{\citeid}[1]{\texttt{arXiv:#1}}
+\pdfinfo{/Title (Infinite survival of a random walk with vanishing drift in a convex cone)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small Supplement to \emph{Survival in cones with vanishing drift}}\\[11pt]
+{\LARGE Infinite survival of a random walk\\[4pt]
+with vanishing drift in a convex cone\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+Consider an open convex cone and a fixed interior lattice point. The
+increment law tends to a centered law, and its mean approaches zero
+along an interior direction. With interior access for the centered walk,
+the probability of staying in the cone forever has leading power
+$t^{p_t}$, with exponent determined by the current covariance.
+Without such access it is $o(t^{p_t})$. The normalized limit is the
+product of the canonical discrete harmonic function at the starting
+point, a Brownian harmonic function at the drift direction and an
+explicit constant. Under the covariance rate and irreducibility in
+the question of Hoang and Raschel this yields their conjectured equivalent.
+The proof propagates a harmonic expectation and a weighted survival
+probability together up to a small fraction of the diffusion time.
+An appendix obtains the Brownian coefficient on convex cones,
+including at nonsmooth sides.
+\end{abstract}
+
+\section{The question and the result}
+
+Write $C\subsetneq\R^d$ for a nonempty open convex cone, initially with
+$d\ge2$. For each $t\in[0,t_0]$ let $X_{t,1},X_{t,2},\ldots$ be independent
+with common law $\mu_t$ on $\Z^d$. Write $X_t$ for a single increment.
+The law of the walk started at $x\in C$ is denoted by $\PP_{t,x}$, with
+\[
+ S_0=x,\qquad S_n=x+\sum_{i=1}^n X_{t,i},\qquad
+ \tau=\inf\{n\ge0:S_n\notin C\}.
+\]
+A visit to the boundary kills the walk. We do not couple the laws at
+different values of $t$. Our main question concerns a fixed
+$x\in C\cap\Z^d$ and the event $\{\tau=\infty\}$.
+
+Hoang and Raschel \cite[pp.~3--4]{HR} conjectured a precise equivalent
+as the drift vanishes. Their Theorem~1 proves it for small steps in the
+quarter plane under their Assumptions 1--3. The time at which a drift of
+order $t$ competes with the fluctuations is of order $t^{-2}$. For
+the limiting centered walk, survival to time $n$ typically costs
+$n^{-p/2}$, where $p$ is the cone exponent
+\cite{DW15,DW19}. This suggests a power $t^p$. Even when the increment
+law converges, a fixed-law estimate does not directly apply throughout
+a time interval diverging with $t^{-1}$. Moreover, at the crossover time
+the distribution of the surviving endpoints still affects the chance of
+surviving forever.
+
+\subsection{Conventions and hypotheses}
+
+Assume $\mu_t\Rightarrow\mu_0$ as $t\downarrow0$ and
+\begin{equation}\label{eq:means}
+ b_0=0,\qquad b_t=\E X_t=tm+o(t),\qquad m\in C,\qquad
+ \Sigma_0=\cov X_0>0 .
+\end{equation}
+Here matrix positivity means positive definiteness. For each small $t$
+write $\Sigma_t=\cov X_t$, $A_t=\Sigma_t^{-1/2}$,
+$K_t=A_t C$ and $\Theta_t=K_t\cap\sph$. The moment assumption below,
+first formulated using only $t=0$ to define $p$, ensures that
+$\Sigma_t\to\Sigma_0$ and these maps are defined near zero.
+
+Let $\lambda_t$ be the first eigenvalue of the negative spherical
+Laplacian with Dirichlet boundary on $\Theta_t$. Choose its positive
+eigenfunction $\phi_t$ with
+$\int_{\Theta_t}\phi_t^2\dd\omega=1$, using surface area on the unit
+sphere. Define
+\begin{equation}\label{eq:exponents}
+ p_t(p_t+d-2)=\lambda_t,\quad p_t>0,\qquad
+ u_t(z)=|z|^{p_t}\phi_t(z/|z|),\qquad h_t(y)=u_t(A_t y).
+\end{equation}
+All killed functions, including the two just defined, are extended
+by zero outside their domains. Write $p=p_0$, $h=h_0$. Require
+\begin{equation}\label{eq:moms}
+ \sup_{0\le t\le t_0}\E|X_t|^r<\infty
+ \quad\text{for some real }r>\max(2,p).
+\end{equation}
+A decrease in $t_0$ is allowed. The canonical discrete function is
+\begin{equation}\label{eq:V}
+ V(x)=\lim_{n\to\infty}
+       \E_{0,x}\!\left[h(S_n)\ind_{\{\tau>n\}}\right].
+\end{equation}
+We give the construction below, with a bound uniform in the direction
+of $x$. Say that $x$ has interior access if some $\gamma>0$ has the
+following property. For every $R>0$ there is a finite positive-probability
+path under $\mu_0$ from $x$ inside $C$ to a site $y$ with
+$|y|>R$ and $\dist(y,\partial C)\ge\gamma |y|$. Irreducibility of
+the centered killed walk on $C\cap\Z^d$ suffices, by rounding distant
+multiples of a fixed interior vector.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:means} and \eqref{eq:moms}, with the weak convergence
+above, the limit in \eqref{eq:V} exists and is harmonic for the centered
+killed walk on $C\cap\Z^d$. For each fixed $x$ there,
+\begin{equation}\label{eq:main}
+ \lim_{t\downarrow0} t^{-p_t}\PP_{t,x}(\tau=\infty)
+   =\kappa_{d,p}V(x)h(m),\qquad
+ \kappa_{d,p}=\frac{2^{1-p}\pi^{d/2}}{\Gamma(p+d/2)} .
+\end{equation}
+The right side is strictly positive if and only if $x$ has interior access.
+\end{theorem}
+
+\begin{corollary}\label{cor:HR}
+If $x$ has interior access and
+$\|\Sigma_t-\Sigma_0\|\log(1/t)\to0$, then
+\[
+ \PP_{t,x}(\tau=\infty)\sim \kappa_{d,p}V(x)h(b_t)
+ \sim \kappa_{d,p}t^p V(x)h(m).
+\]
+In particular this holds for $\Sigma_t=\Sigma_0+O(t)$.
+\end{corollary}
+
+This is equation (3) of \cite{HR} with an explicit sufficient moment
+order. Their differentiability of individual atom probabilities is not
+needed. The exponent in \eqref{eq:main} uses the covariance of the
+current row, even though both functions in the coefficient are taken
+at the limit. Whitening by a different map with the same identity
+covariance only rotates or reflects the spherical problem.
+
+\paragraph{Normalization and uniqueness.}
+Denisov and Wachtel \cite[Theorem~1]{DW19} give the existence of
+\eqref{eq:V} and positivity on the accessible set. Indeed $A_0X_0$ is
+centered with identity covariance, the transformed cone is convex,
+and \eqref{eq:moms} gives the required moment of order $p$ if $p>2$
+and a moment above two otherwise. Invertible linear maps preserve
+interior access. We do not need to transfer a uniqueness assertion
+from a different set of hypotheses. Our estimates imply
+$V(x)-h(x)=o(|x|^p)$ uniformly at infinity and give uniqueness in this
+class. When the positive harmonic function is unique up to scale,
+this identifies exactly the normalization of \cite[\S2.5]{HR}.
+The general Martin boundary theorem of Duraj, Raschel, Tarrago and
+Wachtel \cite{DRTW} has its own hypotheses, including their (H3)
+and (H5). We use neither that theorem nor a local limit theorem.
+
+\paragraph{Outline.}
+We estimate an expectation of $h_t$ on blocks whose lengths are
+comparable to their starting times. At points close to a side, this
+expectation alone gives little control over mass. A second estimate
+on a polynomial weight supplies what is missing. The errors summed
+up to time $\lfloor(\epsilon/t)^2\rfloor$ then have upper limit
+$O_x(\epsilon)$ after the initial scale tends to infinity. We let $t$
+tend to zero at fixed $\epsilon$ before sending $\epsilon$ to zero.
+The two passages to the limit require different controls at infinity.
+
+
+\section{Estimates uniform in the covariance}\label{sec:cone}
+
+Throughout, constants in inequalities may depend on $C,d$, the
+limiting data and the uniform moment bound. A subscript indicates
+additional dependence. The same letter may stand for different
+constants. All statements about small $t$ include $t=0$ unless a
+positive value is specified.
+
+\begin{lemma}\label{lem:cone}
+After decreasing $t_0$ there are $p_+<r$ and $c<\infty$ such that
+\begin{align}
+ 1\le p_t\le p_+,\qquad
+ |p_t-p|&\le c\|\Sigma_t-\Sigma_0\|, \label{eq:pcont}\\
+ |h_t(y)-h_t(z)|&\le c|y-z|(|y|+|z|)^{p_t-1}.
+ \label{eq:lip}
+\end{align}
+We take the right side as zero if $y=z=0$. The functions $h_t$
+converge to $h$ uniformly on compact subsets of $\R^d$.
+They solve $\tr(\Sigma_t D^2 h_t)=0$ in $C$.
+\end{lemma}
+
+\begin{proof}
+The moment bound with $r>2$ gives uniform integrability of squared
+increments, so the covariance matrices converge. Their eigenvalues
+are uniformly separated from zero and bounded above. In particular
+$A_t$ and its inverse have bounded norms. The map taking a positive
+definite matrix to its inverse square root is Lipschitz on this set.
+For example integrate the resolvent identity in the formula
+$M^{-1/2}=\pi^{-1}\int_0^\infty s^{-1/2}(M+sI)^{-1}\dd s$.
+
+\smallskip\noindent
+\emph{The spherical problem.}
+For any of these cones use the closure of smooth compactly supported
+angular functions in $H^1$ as the Dirichlet form domain. Extension by
+zero gives a closed subspace of $H^1(\sph)$, compactly embedded in
+$L^2$ by compactness of the sphere and the Rellich theorem in charts.
+Thus minimization and the compact self-adjoint spectral theorem for
+the shifted inverse give a first eigenfunction and an orthonormal
+eigenbasis. The angular domain is connected by convexity, and lies
+in a hemisphere by separation. The first eigenvalue is at least $d-1$,
+the hemispherical first eigenvalue given by a positive coordinate
+function. To see the positivity and simplicity used here, the
+absolute value of a first eigenfunction still minimizes the energy.
+It solves the eigenvalue equation in the interior and is strictly
+positive by the strong minimum principle. Thus a first eigenfunction
+cannot change sign, which also excludes an orthogonal second
+eigenfunction at the same eigenvalue.
+
+The map $\omega\mapsto A_t A_0^{-1}\omega/|A_t A_0^{-1}\omega|$
+takes $\Theta_0$ onto $\Theta_t$ and differs from the identity in
+$C^1$ norm by $O(\|\Sigma_t-\Sigma_0\|)$. Pullback preserves the
+zero-boundary form domains by approximation. Both the squared
+$L^2$ norm and the energy change by factors within
+$1+O(\|\Sigma_t-\Sigma_0\|)$. Comparing Rayleigh quotients in both
+directions gives \eqref{eq:pcont} by \eqref{eq:exponents}. By weak
+compactness in $H^1_0(\Theta_0)$ and strong compactness in $L^2$,
+each subsequential limit of the pulled-back positive eigenfunctions
+has norm one and minimizes the limiting energy. Hence the pullbacks
+converge to $\phi_0$ in $L^2$.
+
+\smallskip\noindent
+\emph{Bounds at nonsmooth sides.}
+We give details to avoid assuming uniform boundary charts on a moving
+domain. Fix a row, abbreviating $K=K_t$, $u=u_t$. The polar formula
+for the Laplacian implies $\Delta u=0$ inside $K$, first weakly and
+then classically by interior regularity. On annuli away from the
+origin the zero extension belongs locally to $H^1$, by its angular
+Dirichlet condition. It is subharmonic there. Indeed for a smooth
+nonnegative test function $\psi$ in the annulus, use
+$\psi\min(u/\epsilon,1)$ as a test inside $K$. This is admissible
+by the zero-boundary condition and truncation. The term with the
+gradient of the truncation is nonnegative. On sending $\epsilon$
+to zero we get $\int\nabla u\cdot\nabla\psi\le0$.
+
+The squared integral of $u$ on $1/4<|z|<2$ is bounded uniformly by
+angular normalization and \eqref{eq:pcont}. The submean inequality
+on fixed small balls therefore gives a common bound $M$ on
+$1/2\le |z|\le3/2$ inside $K$. This use of the submean inequality
+can equally be made by mollifying the distributional inequality and
+taking the limit at interior points.
+
+For $|z|=1$ in $K$ let $\delta$ be its distance to the boundary.
+Take a nearest boundary point and a supporting plane there. The
+inscribed ball of radius $\delta$ about $z$ forces the support normal to
+be parallel to their difference. Use coordinates $(w,s)$ centered at
+the point with $s>0$ on the cone side. Assume $\delta<R/2$, where
+$R=1/8$. The harmonic polynomial
+\[
+ P(w,s)=\frac{|w|^2-(d-1)s^2}{R^2}+\frac{d s}{R}
+\]
+is nonnegative on the half-ball of radius $R$ and at least one on its
+curved face. Comparison with $2MP$ yields
+$u(z)\le 2Md\,\delta/R$. In fact $(u-2MP)_+$ vanishes in a collar
+of the curved face. It is an admissible zero-boundary test on the
+intersection with $K$, by approximating $u$ in the local Dirichlet
+space by functions vanishing near the sides and taking positive
+parts, with a cutoff in the collar. Subtract the two weak equations
+and test by this function to obtain zero Dirichlet energy. This
+argument requires no differentiability of the lateral boundary.
+When $\delta\ge R/2$ the uniform bound suffices.
+
+By homogeneity,
+\[
+ u_t(z)\le c|z|^{p_t-1}\dist(z,\partial K_t),\qquad
+ |\nabla u_t(z)|\le c|z|^{p_t-1}\quad(z\in K_t).
+\]
+For the second bound use the interior ball gradient estimate for
+harmonic functions, of radius half the boundary distance. Throughout
+the ball the distance to the side is at most three times its radius
+and the norm is at most $3|z|/2$. In particular the zero extension
+is continuous, also at the origin. Integrating the gradient on the
+part of a segment in the cone proves \eqref{eq:lip} after the linear
+map $A_t$. Equicontinuity upgrades the angular $L^2$ convergence to
+uniform convergence of the pulled-back zero extensions on the
+sphere. Indeed they are uniformly bounded and every uniformly
+convergent subsequence has the prescribed continuous limit.
+Homogeneity and $p_t\ge1$ now give locally uniform convergence
+in space. The equation for $h_t$ follows by the chain rule.
+\end{proof}
+
+\section{Probability estimates used below}\label{sec:prob}
+
+We record the uniformity in the time and parameter of the walk. These
+facts concern unrestricted increments. Their application to the
+killed process will use the Markov property at deterministic times
+and estimates up to a bounded stopping time.
+
+\begin{lemma}\label{lem:max}
+For independent identically distributed centered vectors $Z_i$ with
+a finite moment of order $s>2$ and integer $k\ge1$,
+\[
+ \E\max_{j\le k}\left|\sum_{i=1}^jZ_i\right|^s
+ \le c_s\big\{(k\E|Z_1|^2)^{s/2}+k\E|Z_1|^s\big\}.
+\]
+For $s=2$ the right side may be replaced by $4k\E|Z_1|^2$.
+\end{lemma}
+\begin{proof}
+Taylor expansion with integral remainder gives
+\[
+ |a+b|^s\le |a|^s+s|a|^{s-2}a\cdot b+
+ c_s(|a|^{s-2}|b|^2+|b|^s).
+\]
+For the sum up to $j-1$ and its fresh increment the linear term has
+mean zero. Let $D$ be the largest $s$-moment of a partial sum up to
+$k$. Summation and H\"older's inequality yield
+$D\le c_s k(\E|Z_1|^2 D^{1-2/s}+\E|Z_1|^s)$. One of the two terms
+bounds $D/2$. Solve for $D$ and apply Doob's maximal inequality to
+the norm of the martingale, which is a nonnegative submartingale
+in $L^s$. At $s=2$ use orthogonality and the same maximal inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:fclt}
+Let $n\to\infty$ through positive real values, $t\to0$ with
+$t\sqrt n\to a\in[0,\infty)$, and $y_n\to y$. On every fixed interval
+$[0,T]$ the continuous interpolation at mesh $1/n$ of
+\[
+ y_n+n^{-1/2}\sum_{i=1}^{j}X_{t,i}\qquad (j=0,1,\ldots)
+\]
+converges in law in the uniform topology to
+$y+\Sigma_0^{1/2}B_s+a m s$, with $B$ standard Brownian motion.
+\end{lemma}
+\begin{proof}
+The interpolated deterministic part converges uniformly by
+\eqref{eq:means}. Write $Z_i=X_{t,i}-b_t$ and choose
+$0<\gamma\le\min(1,r-2)$. For each fixed vector $\xi$,
+\[
+ \E e^{i\xi\cdot Z_1/\sqrt n}
+   =1-\frac{\xi^\top\Sigma_t\xi}{2n}
+      +O_\xi(n^{-1-\gamma/2}).
+\]
+This follows from the uniform $(2+\gamma)$-moment. Taking powers
+on disjoint time intervals shows convergence of the joint
+characteristic functions to those of the Gaussian increments.
+Interpolation at finitely many endpoints changes the positions by
+terms tending to zero in probability. For tightness divide the mesh
+into blocks of $\lceil n\eta\rceil$ steps, with $0<\eta<1$ fixed.
+Any two times of distance at most $\eta$ lie within at most two
+consecutive blocks, apart from a possible shared endpoint.
+Lemma~\ref{lem:max} and the union bound imply that the upper limit of
+the probability of an oscillation greater than $b>0$ on these pairs
+is bounded by $c_{T,r} b^{-r}\eta^{r/2-1}$. This tends to zero.
+The compactness criterion for continuous paths and the converging
+initial points give tightness. Every limit has the Brownian finite
+dimensional laws just computed.
+\end{proof}
+
+
+\section{Two estimates on a single time block}\label{sec:blocks}
+
+Fix an integer $L\ge2$. Given an integer $n\ge1$ with $t\sqrt n\le1$,
+start a fresh rescaled walk at any $y\in C$, writing
+\[
+ Y_j=y+n^{-1/2}\sum_{i=1}^j X_{t,i},\qquad
+ \sigma=\inf\{j\ge0:Y_j\notin C\},\qquad w(y)=1+|y|^r .
+\]
+There is no lattice restriction on $y$ in this section. By
+Lemma~\ref{lem:max}, the centered walk has uniformly bounded
+rescaled maximal $r$-moment through $L^2 n$ steps. The deterministic
+displacement is at most $c L^2 t\sqrt n$. Hence
+\begin{equation}\label{eq:maxY}
+ \E\max_{0\le j\le L^2 n}|Y_j-y|^r\le c_L,\qquad
+ \E\max_{0\le j\le L^2 n}w(Y_j)\le c_L w(y).
+\end{equation}
+
+\subsection{The error in the harmonic expectation}
+
+\begin{lemma}\label{lem:hblock}
+For some $\alpha>0$ independent of the block ratio,
+and every $0\le k\le (L^2-1)n$,
+\begin{equation}\label{eq:block}
+ \left|\E[h_t(Y_k)\ind_{\{\sigma>k\}}]-h_t(y)\right|
+       \le c_L(n^{-\alpha}+t\sqrt n)w(y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $v$ such that $\overline B(v,2)\subset C$ and a smooth
+nonnegative probability density $\psi$ supported in the unit ball.
+For $0<\delta\le1$ define on all of $\R^d$
+\[
+ H(z)=\int h_t(z+\delta v+\delta q)\psi(q)\dd q .
+\]
+The sum of any two points of $C$ belongs to $C$. For $z\in C$ all
+sampled points are interior, so
+$\tr(\Sigma_t D^2 H(z))=0$. On the whole space, by
+\eqref{eq:lip} and differentiation of the smoothing kernel,
+\begin{align*}
+ |H(z)-h_t(z)|&\le c\delta w(z),\qquad
+ |\nabla H(z)|\le c w(z),\\
+ |D^jH(z)|&\le c\delta^{-j}(1+|z|^{p_t}),\qquad j=2,3 .
+\end{align*}
+The gradient bound follows directly by difference quotients.
+The inward shift has a precedent in the constructions of
+\cite{DW19}. Here a single smoothing scale serves throughout
+one block, including its final overshoot.
+
+For $z\in C$ put $\xi=X_t/\sqrt n$. In the Taylor expansion of
+$H(z+\xi)$ through order two, take full expectations of the polynomial
+terms. The linear term costs $c w(z)t/\sqrt n$. The expected quadratic
+term is exactly
+\[
+ \frac1{2n}\tr\!\left((\Sigma_t+b_t b_t^\top)D^2H(z)\right)
+    =\frac1{2n} b_t^\top D^2H(z)b_t ,
+\]
+of size at most $c w(z)t^2\delta^{-2}/n$. This cancellation would
+not be available with a covariance truncated before expansion.
+
+Take $0<\gamma\le\min(1,r-2)$. On $|\xi|\le1$ the absolute
+remainder is at most $c w(z)\delta^{-3}|\xi|^{2+\gamma}$.
+On $|\xi|>1$ bound $H(z+\xi)$ and the polynomial separately by
+$c w(z)\delta^{-3}|\xi|^r$, using $p_t\le p_+<r$.
+The expectation of the absolute remainder is thus bounded by
+$c w(z)\delta^{-3} n^{-1-\gamma/2}$, since $r\ge2+\gamma$.
+
+At step $j<k$ multiply the conditional expectation of the increment
+of $H$ by $\ind_{\{\sigma>j\}}$. Sum and use \eqref{eq:maxY} to get
+\[
+ |\E H(Y_{k\wedge\sigma})-H(y)|
+ \le c_L w(y)(t\sqrt n+t^2\delta^{-2}
+                         +\delta^{-3}n^{-\gamma/2}).
+\]
+Replacing $H$ by $h_t$ at both ends costs at most $c_L\delta w(y)$.
+In particular the cost at an exit is charged once, since
+$h_t(Y_\sigma)=0$ there, even for jumps of unbounded size.
+Taking $\delta=n^{-\gamma/8}$ gives \eqref{eq:block} with
+$\alpha=\gamma/8$, using $t^2\le n^{-1}$.
+\end{proof}
+
+\subsection{Surviving mass near the sides and at infinity}
+
+\begin{lemma}\label{lem:contraction}
+One can fix $L\ge2$ and then constants $N,D$ such that for all
+$n\ge N$, $t\sqrt n\le1$ and $k=(L^2-1)n$,
+\begin{equation}\label{eq:contract}
+ L^{p_t}\E[w(Y_k/L)\ind_{\{\sigma>k\}}]
+ \le \tfrac12 w(y)+D h_t(y),\qquad y\in C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dropping the indicator and using \eqref{eq:maxY} bounds the left side
+by $c_L+2^{r-1}L^{p_+-r}|y|^r$. Choose $L$ large enough that the
+coefficient is at most $1/4$, then $R$ so large that $c_L\le R^r/4$.
+This proves the estimate for $|y|\ge R$.
+
+Consider any sequence $n\to\infty$, $t\sqrt n\le1$, $|y|\le R$
+on which $y$ approaches the boundary. We show that the left side
+tends to zero. Pass to a subsequence with $y\to y_*\in\partial C$
+and $t\sqrt n\to a$. By Lemma~\ref{lem:fclt} the rescaled paths
+converge on $[0,L^2-1]$ to Brownian motion from $y_*$ with drift
+$am$ and covariance $\Sigma_0$. Discrete survival forces the
+interpolation to stay in $\overline C$ by convexity. This path
+event is closed. Its limiting probability is zero. Indeed a linear
+projection onto a supporting normal gives a one-dimensional Brownian
+motion from zero with nonzero variance and finite drift. It crosses
+to the outside immediately, by reflection for zero drift and
+absolute continuity with respect to that law on finite intervals.
+The closed-set inequality for weak convergence gives
+$\PP(\sigma>k)\to0$.
+
+We need the same conclusion with the weight in \eqref{eq:contract}.
+A bound for the $r$-th moment alone would not justify it. Split
+each increment at a fixed norm $B$, centering the two resulting
+vectors separately. For the centered sum of the discarded parts
+divided by $\sqrt n$, denoted by $T_B$, Lemma~\ref{lem:max} yields
+\[
+ \E |T_B|^r\le c_L\left(
+ n^{1-r/2}\sup_s\E|X_s|^r+
+ \big(\sup_s\E[|X_s|^2\ind_{\{|X_s|>B\}}]\big)^{r/2}\right).
+\]
+Its iterated upper limit as $n\to\infty$ then $B\to\infty$ is zero.
+For fixed $B$ the remaining sum, with the starting point and full
+mean displacement included, has bounded $(r+1)$-moment by
+Lemma~\ref{lem:max}. Its $r$-moment on the survival event tends
+to zero by H\"older's inequality. The triangle inequality in $L^r$
+on that event proves the weighted assertion along every such
+subsequence.
+
+There are therefore $N$ and a fixed positive thickness such that
+in the corresponding boundary layer of $|y|\le R$ the left side
+is at most $1/2$ for all $n\ge N$. Otherwise one could take
+thickness tending to zero and $n$ tending to infinity in the preceding
+argument. On the remaining compact subset of $C$, $h_t$ has
+a common positive lower bound for $n\ge N$ after increasing $N$,
+since $t\le n^{-1/2}$ and Lemma~\ref{lem:cone} applies. The
+unrestricted bound on this compact set gives a finite $D$.
+\end{proof}
+
+
+\section{From a fixed site to a growing spatial scale}\label{sec:iteration}
+
+For the walk in the original units set, for $n\ge1$,
+\begin{align*}
+ F_t(n)&=\E_{t,x}[h_t(S_n)\ind_{\{\tau>n\}}],\\
+ M_t(n)&=n^{p_t/2}\E_{t,x}[w(S_n/\sqrt n)\ind_{\{\tau>n\}}].
+\end{align*}
+We suppress the dependence on the starting site. In particular
+$0\le F_t(n)\le c M_t(n)$ by homogeneity.
+
+\begin{proposition}\label{prop:iteration}
+For $N\le n_0\le n\le t^{-2}$, with no upper restriction at $t=0$,
+\begin{align}
+ M_t(n)&\le c M_t(n_0),\label{eq:M}\\
+ |F_t(n)-F_t(n_0)|&\le c M_t(n_0)(n_0^{-\alpha}+t\sqrt n).
+ \label{eq:F}
+\end{align}
+The constants are independent of $x,t,n_0,n$.
+\end{proposition}
+
+\begin{proof}
+Fix the ratio from Lemma~\ref{lem:contraction}. At deterministic
+time $l\ge N$ with $t\sqrt l\le1$, start the next block at
+$y=S_l/\sqrt l$ on $\{\tau>l\}$. By the Markov property, homogeneity
+and Lemmas~\ref{lem:hblock} and \ref{lem:contraction},
+\begin{align}
+ |F_t(j)-F_t(l)|&\le c(l^{-\alpha}+t\sqrt l)M_t(l)
+               &&(l\le j\le L^2l),\label{eq:Fstep}\\
+ M_t(L^2l)&\le \tfrac12 M_t(l)+D F_t(l).\label{eq:Mstep}
+\end{align}
+For clarity, the factor in \eqref{eq:Mstep} is
+$(L^2l)^{p_t/2}=l^{p_t/2}L^{p_t}$, and the new endpoint is measured
+in units $L\sqrt l$. At intermediate times,
+$M_t(j)\le c M_t(l)$ by \eqref{eq:maxY} and $1\le j/l\le L^2$.
+
+Put $n_i=L^{2i}n_0$ and $R_i=\max_{0\le j\le i} F_t(n_j)$.
+Iteration of \eqref{eq:Mstep} up to $n_i\le n$ gives
+$M_t(n_i)\le M_t(n_0)+2D R_i$. With $B_i=M_t(n_0)+R_i$,
+\eqref{eq:Fstep} implies
+\[
+ B_{i+1}\le (1+c(n_i^{-\alpha}+t\sqrt{n_i}))B_i
+              \qquad (n_{i+1}\le n).
+\]
+Since $B_0\le c M_t(n_0)$ and
+\[
+ \sum_{i:n_i\le n}(n_i^{-\alpha}+t\sqrt{n_i})
+ \le \frac{n_0^{-\alpha}}{1-L^{-2\alpha}}
+       +\frac{t\sqrt n}{1-L^{-1}},
+\]
+the product is bounded independently of the number of blocks.
+The intermediate-time estimate includes the last, possibly incomplete,
+block. Summing \eqref{eq:Fstep} including that last segment proves
+\eqref{eq:F}.
+\end{proof}
+
+\subsection{The centered harmonic function}
+
+For fixed $x$, $M_t(N)$ is bounded uniformly in $t$, by
+\eqref{eq:moms} and the fixed length $N$. At $t=0$,
+\eqref{eq:M} and \eqref{eq:F} imply the Cauchy criterion for
+$F_0(n)$, proving \eqref{eq:V}. More precisely, for
+$l_x=\max(N,\lceil |x|^2\rceil)$ we have
+\begin{equation}\label{eq:Vgrow}
+ \sup_n F_0(n)\le c l_x^{p/2},\qquad
+ |V(x)-h(x)|\le c l_x^{p/2-\alpha}.
+\end{equation}
+For the first bound use the ordinary maximal moment estimate up
+to $l_x$ and $M_0(l_x)\le c l_x^{p/2}$ from the same estimate.
+Then use \eqref{eq:M}. For the second, start a fresh walk at
+$x/\sqrt{l_x}$ in Lemma~\ref{lem:hblock} with $n=k=l_x$.
+Multiplying by $l_x^{p/2}$ estimates $F_0(l_x)-h(x)$.
+Use \eqref{eq:F} from $l_x$ onward and take the limit.
+
+The one-step recursion for $F_0$ passes to the limit by dominated
+convergence since the bound at $x+X_0$ is integrable. Thus
+$V(x)=\E V(x+X_0)$ for $x\in C\cap\Z^d$, with zero extension.
+On any compact set of interior directions $h(x)/|x|^p$ is bounded
+below by a positive constant, so \eqref{eq:Vgrow} gives $V(x)/h(x)\to1$
+there. This includes the bounded rounding errors of
+\cite[Eq.~(19)]{HR}. Interior access and iteration of the nonnegative
+harmonic equation imply $V(x)>0$.
+
+Conversely, suppose $x$ lacks interior access. For any $\eta>0$,
+continuity of the zero extension of $h$ on the sphere and homogeneity
+give $h(z)\le\eta |z|^p$ at all sites $|z|>R$ reachable from $x$
+before killing, for some $R=R(x,\eta)$. Otherwise a sequence of
+reachable directions would stay a positive distance from the boundary
+at unbounded radii. Since $|y|^p\le w(y)$,
+\[
+ 0\le F_0(n)\le C_R\PP_{0,x}(\tau>n)+\eta M_0(n).
+\]
+By \eqref{eq:M}, $M_0(n)$ stays bounded and the probability is
+$O_x(n^{-p/2})$. Letting $n\to\infty$ and then $\eta\downarrow0$
+gives $V(x)=0$.
+
+If $U$ is another killed harmonic function with
+$U(z)-h(z)=o(|z|^p)$ uniformly as $|z|\to\infty$, put $J=U-V$.
+Then $|J(x)|\le\E_{0,x}[|J(S_n)|\ind_{\{\tau>n\}}]$.
+On any fixed ball this expectation tends to zero since
+$\PP_{0,x}(\tau>n)\le c_x n^{-p/2}$ by \eqref{eq:M}.
+Outside a sufficiently large ball the expectation is bounded by
+$\eta M_0(n)$ for any prescribed $\eta>0$, since
+$|y|^p\le w(y)$. Let $n\to\infty$ and then $\eta\downarrow0$.
+This proves the claimed uniqueness. We have imposed a uniform
+absolute error here, which is stronger than a separate statement
+on each interior ray.
+
+\subsection{Transfer to the perturbed law}
+
+For each fixed integer $l$, $F_t(l)\to F_0(l)$. Indeed convergence
+in law on the common lattice gives convergence of the probabilities
+of each fixed sequence of $l$ increments. The survival indicator is
+fixed on such a sequence, including when one of the sites is exactly
+on a side. Restrict first to bounded increments. The contribution
+discarded tends uniformly to zero by \eqref{eq:moms},
+$p_+<r$ and H\"older's inequality. The remaining finite sum
+converges by Lemma~\ref{lem:cone}. This is where it matters that
+both the lattice and the original cone are fixed.
+
+For $0<\epsilon<1$ define
+$n=n(t,\epsilon)=\lfloor(\epsilon/t)^2\rfloor$. For fixed $x$,
+\begin{equation}\label{eq:matching}
+ \limsup_{t\downarrow0}|F_t(n)-V(x)|\le c_x\epsilon,\qquad
+ \sup_{N\le j\le t^{-2}}M_t(j)\le c_x.
+\end{equation}
+Indeed the second bound follows from \eqref{eq:M} with $n_0=N$.
+Use \eqref{eq:F} starting instead at fixed $n_0\ge N$. The upper
+limit in the first assertion is at most
+$c_x(n_0^{-\alpha}+\epsilon)+|F_0(n_0)-V(x)|$.
+Now let $n_0\to\infty$. No rate of convergence of lattice
+probabilities has been used.
+
+\section{The probability of surviving the remaining time}
+
+For $t>0$ write $q_t(z)=\PP_{t,z/t}(\tau=\infty)$ for every real
+starting vector, allowing a translate of the lattice. Let $q(z)$ be the
+infinite survival probability in $C$ of
+$z+\Sigma_0^{1/2}B_s+ms$. Both are zero off $C$.
+
+\begin{lemma}\label{lem:q}
+The function $q$ is continuous on $\R^d$ and $q_t\to q$ uniformly
+on compact sets. This uses only \eqref{eq:means}, weak convergence
+and a uniform moment of some order strictly greater than two.
+\end{lemma}
+
+\begin{proof}
+First take $T>0$ finite and any sequence $z_t\to z$.
+Lemma~\ref{lem:fclt} with $n=t^{-2}$ gives convergence of the
+interpolated, spatially rescaled process on fixed time intervals.
+For continuous paths on $[0,T]$ the event of staying in $C$ is
+open in the uniform norm by compactness of the image. Staying in
+$\overline C$ is a closed event. These have the same diffusion
+probability. At a first boundary hit strictly before $T$, the
+strong Markov property gives immediate departure from $\overline C$
+with probability one. For each boundary site this follows by
+projection on a supporting normal, as in
+Lemma~\ref{lem:contraction}. This pointwise assertion about the
+transition probability from a boundary site suffices in the
+strong Markov formula. At time $T$ the full Gaussian density gives
+zero probability of being on the boundary, a Lebesgue null set for
+a convex body locally, or by slicing along an interior direction.
+The same reasoning treats an initial point on the boundary.
+Starts outside the closure are immediate.
+
+The closed- and open-set inequalities give convergence of the
+corresponding finite-time probabilities. Convexity ensures that
+interpolation gives the discrete event up to the last grid time.
+To handle rounding, bracket that grid time by $T-\eta,T+\eta$
+and then send $\eta\downarrow0$, using the absence of an atom
+for first exit at $T$. The same continuity-set argument for the
+diffusion with translated initial point gives continuity in $z$.
+
+To pass to infinite time choose $\rho>0$ with $B(b_t,\rho t)\subset C$
+for all sufficiently small positive $t$, by \eqref{eq:means}.
+For every initial point inside $C$, a position outside $C$ at step
+$j$ requires
+\[
+ \left|\sum_{i=1}^j(X_{t,i}-b_t)\right|\ge \rho tj .
+\]
+Indeed $B(j b_t,j\rho t)\subset C$, and adding the initial point
+keeps this ball inside. For $J=\lfloor T/t^2\rfloor$ and $T\ge2$,
+Lemma~\ref{lem:max} at order two and a union bound on
+$[2^kJ,2^{k+1}J]$ give
+\begin{equation}\label{eq:late}
+ \PP_{t,x}(\exists j\ge J:S_j\notin C)
+ \le \sum_{k\ge0}\frac{c\,2^{k+1}J}{(\rho t2^kJ)^2}
+ \le c'/T .
+\end{equation}
+This bound applies to unrestricted paths, independently of their
+earlier survival. The diffusion has the same estimate by the
+continuous martingale maximal inequality with $B(m,\rho)\subset C$
+after decreasing $\rho$. Let $T\to\infty$. We obtain continuity
+of $q$ and convergence along every convergent sequence of starting
+points, which gives the compact uniform assertion.
+\end{proof}
+
+\subsection{Matching the two limits}
+
+The Brownian assertion used here is proved in
+Appendix~\ref{app:brownian}. With $c_m=\kappa_{d,p}h(m)$ it is
+\begin{equation}\label{eq:Brown}
+ \epsilon^{-p}q(\epsilon y)\to c_m h(y)
+ \ \text{locally uniformly},\qquad
+ \epsilon^{-p}q(\epsilon y)\le c|y|^p .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} and Corollary~\ref{cor:HR}]
+Fix $0<\epsilon<1$ and take $n=n(t,\epsilon)$ as in
+\eqref{eq:matching}. Write $a=t\sqrt n\to\epsilon$. Define a finite
+measure
+\[
+ \nu_{t,\epsilon}(E)=n^{p_t/2}
+      \PP_{t,x}(S_n/\sqrt n\in E,\ \tau>n).
+\]
+For $n\ge N$ it satisfies
+\[
+ \int w\dd\nu_{t,\epsilon}\le c_x,\qquad
+ \int h_t\dd\nu_{t,\epsilon}=F_t(n).
+\]
+By conditioning at $n$,
+\begin{equation}\label{eq:identity}
+ t^{-p_t}\PP_{t,x}(\tau=\infty)=
+ \int a^{-p_t}q_t(ay)\dd\nu_{t,\epsilon}(y).
+\end{equation}
+First replace the integrand by $\epsilon^{-p}q(\epsilon y)$.
+On each fixed ball this costs $o(1)$ at fixed $\epsilon$ by
+Lemma~\ref{lem:q}, continuity and $p_t\to p$. Outside radius $R>1$
+the integral of the absolute difference is at most
+$c_{x,\epsilon}R^{-r}$ for $t$ sufficiently small. This first
+replacement thus costs $o(1)$ as $t\downarrow0$ for each $\epsilon$.
+
+Next replace $\epsilon^{-p}q(\epsilon y)$ by $c_m h(y)$.
+On the complement of the same ball the integral of the absolute
+error is now at most $c_x R^{p-r}$ by \eqref{eq:Brown}, with a
+constant independent of $\epsilon$. Inside, the error tends to
+zero with $\epsilon$, uniformly over the measures of bounded mass.
+Finally $\int |h-h_t|\dd\nu_{t,\epsilon}\to0$ at fixed $\epsilon$,
+since the tail bound is $c_x R^{p_+-r}$ and convergence on the ball
+is uniform. Thus
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{t\downarrow0}
+ \left|t^{-p_t}\PP_{t,x}(\tau=\infty)-c_m F_t(n(t,\epsilon))\right|=0 .
+\]
+Together with \eqref{eq:matching} and the construction of $V$ this
+proves the theorem. For the corollary use \eqref{eq:pcont} to get
+$(p_t-p)\log t\to0$, and homogeneity to get $h(b_t)/t^p\to h(m)>0$.
+\end{proof}
+
+\paragraph{The half-line.}
+For $d=1$ reflect if necessary, take $C=(0,\infty)$, $p_t=1$ and
+$h_t(y)=\max(y,0)/\sqrt{\Sigma_t}$. The estimates of
+Lemma~\ref{lem:cone} are immediate. All discrete arguments apply.
+The one-dimensional Brownian formula on $y>0$ is
+$q(y)=1-\exp(-2my/\Sigma_0)$, obtained by stopping the exponential
+martingale between zero and an upper level and sending that level
+to infinity. This gives \eqref{eq:Brown} with $\kappa_{1,1}=2$.
+
+
+\appendix
+\section{The Brownian coefficient on a convex cone}\label{app:brownian}
+
+The coefficient in \eqref{eq:Brown} agrees with
+\cite[Proposition~15]{HR}, based on \cite[Lemma~7 and Theorem~C]{GR}.
+The latter uses normal cones. We give a direct proof to include
+general convex angular domains and uniformity up to the sides.
+The separation of angular modes is classical in the study of
+Brownian motion in cones \cite{BS}. We work with the survival
+function itself.
+
+Apply $A_0$, put $K=K_0$, $b=A_0m$, $\beta=|b|>0$,
+$\zeta=b/\beta$, $\Theta=K\cap\sph$, $\phi=\phi_0$ and $u=u_0$.
+Let $f(z)$ be the probability of never leaving $K$ for standard
+Brownian motion with drift $b$ from $z$, extended by zero. Then
+$q(y)=f(A_0y)$. We shall show, locally uniformly including the boundary,
+\begin{equation}\label{eq:appgoal}
+ s^{-p}f(sz)\longrightarrow
+ \kappa_{d,p}u(b)u(z)\qquad(s\downarrow0).
+\end{equation}
+
+\subsection{The equation and its lateral trace}
+
+For an interior point at distance $\delta$ from the boundary use
+a supporting half-space through a nearest point. The one-dimensional
+survival formula from the half-line argument, with the projected
+drift at most $\beta$, gives
+\begin{equation}\label{eq:side}
+ 0\le f(z)\le 2\beta\,\dist(z,\partial K).
+\end{equation}
+When the projected drift is zero or negative the half-line survival
+probability is zero by Brownian recurrence or the strong law.
+The continuity in Lemma~\ref{lem:q} also follows directly in these
+coordinates.
+
+We justify the interior differential equation. For any compact
+subset of $K$, the probability of an exit by a small time $a$
+is $O(\exp(-c/a))$ uniformly on that set, by projection onto
+coordinate axes and the reflection bound for the Brownian maximum
+at a fixed positive distance. Thus by the Markov property
+$f-P_a^b f=O(\exp(-c/a))$ there, where $P_a^b$ is the free diffusion
+semigroup. Integrate against a smooth test $\psi$ compactly supported
+in $K$ and move the free semigroup to the test. Then
+$(P_a^{-b}\psi-\psi)/a$ tends to
+$\Delta\psi/2-b\cdot\nabla\psi$ in $L^1$ by integrating the
+semigroup derivative and using continuity of translations in $L^1$.
+Boundedness of $f$ gives the distributional equation
+$\Delta f+2b\cdot\nabla f=0$ inside $K$. Hence
+\[
+ g(z)=e^{b\cdot z}f(z)\quad\text{satisfies}\quad \Delta g=\beta^2g .
+\]
+For example, interior smoothness follows by applying Weyl's lemma
+to $g(z)\cos(\beta v)$, harmonic in the additional real variable
+$v$ together with $z$. This locally integrable function agrees with
+its harmonic representative by continuity.
+
+On bounded annuli $|\nabla g|$ is bounded up to the sides. Indeed
+on a ball of radius half the boundary distance the sup norm is
+bounded by a constant times that distance by \eqref{eq:side}.
+Apply the harmonic gradient estimate in the extra dimension just
+used. Consequently $g(r\,\cdot)$ belongs to $H^1_0(\Theta)$ for
+each fixed $r>0$. To see this without assuming smooth sides, cut
+off a layer of angular width $\eta$ near $\partial\Theta$, with
+a Lipschitz cutoff of gradient at most $c/\eta$. The function
+vanishes at least linearly there by \eqref{eq:side}. The squared
+gradient error is bounded by a constant times the measure of the
+layer, which tends to zero. Interior approximation then gives
+the assertion.
+
+\subsection{Separation and the small-radius limit}
+
+Let $(\varphi_j,\lambda_j^*)_{j\ge1}$ be a real angular Dirichlet
+eigenbasis in ascending eigenvalue order on $\Theta$, with
+$\varphi_1=\phi$. Write $\nu=d/2-1$,
+$\alpha_j=(\nu^2+\lambda_j^*)^{1/2}$ and $\ell_j=\alpha_j-\nu$.
+In particular $\ell_1=p$ and $\ell_2>p$ by simplicity.
+The coefficients $a_j(r)=\int_\Theta g(r\omega)\varphi_j(\omega)
+\dd\omega$ solve
+\begin{equation}\label{eq:radial}
+ a_j''+\frac{d-1}{r}a_j'-
+   \left(\frac{\lambda_j^*}{r^2}+\beta^2\right)a_j=0.
+\end{equation}
+In fact test the weak equation on annuli with a compactly supported
+smooth radial function times $\varphi_j$, approximating the latter
+in $H^1_0$. The bounds above justify the radial integration and the
+angular eigenfunction identity with $g(r\,\cdot)$ as test function.
+The resulting distributional equation is a classical linear
+ordinary differential equation on compact subintervals of $(0,\infty)$.
+
+We record the special-function details for the constants and the
+summation over modes. For $\alpha>0$ write
+\[
+ I_\alpha(z)=\sum_{k\ge0}
+ \frac{(z/2)^{\alpha+2k}}{k!\,\Gamma(k+\alpha+1)},\qquad z>0 .
+\]
+Substitution shows that $R_j(r)=r^{-\nu}I_{\alpha_j}(\beta r)$
+solves \eqref{eq:radial} and is asymptotic at zero to a positive
+constant times $r^{\ell_j}$. An independent solution is
+$R_j(r)\int_r^1 v^{1-d} R_j(v)^{-2}\dd v$, unbounded at zero
+since $d\ge2$ and $\ell_j>0$. Boundedness of $g$ near the
+origin therefore gives $a_j=c_j R_j$. For $0<r\le1$ positivity
+of the series coefficients yields
+\[
+ |a_j(r)|\le r^{\ell_j}|a_j(1)|.
+\]
+Parseval's identity bounds the $L^2$ norm of the contribution
+from all $j\ge2$ by $r^{\ell_2}\|g(1\,\cdot)\|_2$. In particular
+\begin{equation}\label{eq:L2}
+ r^{-p} g(r\,\cdot)\longrightarrow
+ c_1\frac{(\beta/2)^{p+\nu}}{\Gamma(p+\nu+1)}\,\phi
+       \quad\text{in }L^2(\Theta).
+\end{equation}
+No asymptotic for Bessel functions uniform in the order is needed.
+
+\subsection{Finding the first coefficient at infinity}
+
+Uniformly for $\omega$ in a sufficiently small closed neighborhood
+of $\zeta$ on the sphere, $f(r\omega)\to1$ as $r\to\infty$.
+Indeed balls of a common radius $\rho>0$ about these directions
+and about $b$ lie inside $K$. By adding rescaled balls,
+$B(r\omega+vb,\rho(r+v))\subset K$ for $v\ge0$. The $L^2$
+maximal inequality on $[0,r]$ and then on the intervals
+$[2^kr,2^{k+1}r]$, bounding each maximum from time zero, gives
+an exit probability at most $c/r$.
+
+It follows that
+\begin{equation}\label{eq:Laplace}
+ a_1(r)\sim e^{\beta r}
+       \left(\frac{2\pi}{\beta r}\right)^{(d-1)/2}\phi(\zeta).
+\end{equation}
+In detail, the integral outside the neighborhood has an exponential
+gap since $\zeta\cdot\omega$ is bounded strictly below one there and
+$\phi\in L^1$. In coordinates $v\in\zeta^\perp$,
+$\omega=v+\sqrt{1-|v|^2}\,\zeta$, the area density is
+$(1-|v|^2)^{-1/2}$. Scale $v$ by $(\beta r)^{-1/2}$, use the
+interior continuity of $\phi$ and dominate by a Gaussian using
+$\sqrt{1-x}\le1-x/2$. This gives \eqref{eq:Laplace}.
+
+For the fixed order $\alpha=\alpha_1=p+\nu\ge1$, the beta integral
+and the exponential series give
+\[
+ I_\alpha(z)=\frac{(z/2)^\alpha}{\sqrt\pi\,\Gamma(\alpha+1/2)}
+  \int_{-1}^1 e^{zv}(1-v^2)^{\alpha-1/2}\dd v .
+\]
+Indeed odd terms integrate to zero and the integral of the even
+monomial $v^{2k}$ against the weight is
+$\Gamma(k+1/2)\Gamma(\alpha+1/2)/\Gamma(k+\alpha+1)$.
+Set $w=z(1-v)$. The remaining integral after extracting
+$e^z z^{-\alpha-1/2}$ converges to
+$2^{\alpha-1/2}\Gamma(\alpha+1/2)$, by domination with
+$e^{-w}(2w)^{\alpha-1/2}$. Hence
+$I_\alpha(z)\sim e^z/\sqrt{2\pi z}$.
+Comparing $a_1(r)=c_1 r^{-\nu}I_{\alpha_1}(\beta r)$ with
+\eqref{eq:Laplace} yields
+\[
+ c_1=(2\pi)^{d/2}\beta^{-\nu}\phi(\zeta),\qquad
+ c_1\frac{(\beta/2)^{p+\nu}}{\Gamma(p+\nu+1)}
+      =\kappa_{d,p}u(b).
+\]
+
+\subsection{Passage to uniform convergence}
+
+By the same Parseval bound,
+$\|g(r\,\cdot)\|_2\le r^p\|g(1\,\cdot)\|_2$ for $r\le1$.
+Integrate \eqref{eq:L2} in polar coordinates with $r=s|z|$
+on any fixed bounded ball, using that estimate for domination.
+Removing $e^{s b\cdot z}$ costs a factor uniformly tending to one.
+Thus \eqref{eq:appgoal} holds in local $L^2$ for the zero extensions
+on all of $\R^d$.
+
+Couple two diffusions with the same Brownian path. If their initial
+points differ by a vector of $K$, addition in $K$ shows that the
+survival probability at the upper point is at least that at the
+lower point. This remains true with zero extension, and carries over
+to $s^{-p}f(s\,\cdot)$. Let $z_j\to z$ and $s_j\downarrow0$.
+Fix $v\in K$ and $\rho>0$ with $B(v,2\rho)\subset K$.
+For every $\eta>0$ and all sufficiently large $j$, the two balls
+$B(z-\eta v,\rho\eta)$ and $B(z+\eta v,\rho\eta)$ consist of
+points respectively below and above $z_j$ for this order.
+Averages over these balls bracket $s_j^{-p}f(s_jz_j)$.
+Local $L^2$ convergence gives the limits of the averages. Let
+$\eta\downarrow0$ and use continuity of $u$ on all of $\R^d$.
+This proves \eqref{eq:appgoal} along every such sequence and hence
+uniformly on compact sets.
+
+On the unit sphere the rescaled functions are therefore uniformly
+bounded for small $s$. For the remaining $s$ use $f\le1$.
+Rescaling an arbitrary nonzero vector to length one gives
+$s^{-p}f(sz)\le c|z|^p$ everywhere. With $z=A_0y$ this proves both
+parts of \eqref{eq:Brown}.
+
+
+\section{A test at the critical moment}\label{app:test}
+
+This example only concerns an attempted weakening of
+\eqref{eq:moms}. It is independent of the proof of the main theorem.
+The chamber is of the type appearing in \cite[\S4]{HR}.
+
+In the positive quadrant take starting site $x=(1,1)$ and use
+coordinates $v=(x_1+x_2,x_2)$, so the walls become $v_1=v_2$
+and $v_2=0$. Give increments $s\in\{\pm e_1,\pm e_2\}$ in these
+coordinates probabilities proportional to $\exp(t a\cdot s)$
+for $a=(4,2)$. In the original coordinates the drift is
+$t(1,1)+O(t^3)$ and the covariance at zero is
+\[
+ \Sigma_0=\begin{pmatrix}1&-1/2\\-1/2&1/2\end{pmatrix}.
+\]
+In fact the covariance in $v$ coordinates at zero is $I/2$.
+The mean in those coordinates is $t a/2+O(t^3)$ by symmetry
+and Taylor expansion of the finite sum. Multiplication of $v$
+by $\sqrt2$ whitens the limit. The wedge has angle $\pi/4$,
+so $p=4$. The normalized angular function on the wedge is
+$\sqrt{8/\pi}\sin(4\theta)$, with angle measured from the
+positive horizontal ray. Thus in the original coordinates
+\[
+ h(z)=32\sqrt{2/\pi}\,z_1z_2(z_1+z_2)(z_1+2z_2).
+\]
+It is also harmonic for the centered killed walk. Indeed the
+polynomial in $v$ is proportional to $v_1^3v_2-v_1v_2^3$,
+for which the coordinate second differences coincide with the
+corresponding second derivatives. A unit step cannot cross a wall
+without landing on it, and the polynomial vanishes there. Thus
+$V=h$ by \eqref{eq:V}, and
+$\kappa_{2,4}V(x)h(1,1)=384$.
+
+For any fixed $\lambda>0$ and small positive $t$, replace a step
+independently with probability $\lambda t^4$ by
+$J_t=\lfloor1/t\rfloor(1,1)$ in the original coordinates. At zero
+keep the original law. All individual atom probabilities are smooth
+on some right neighborhood of zero depending on the atom. The walk
+remains irreducible in the chamber. From any point, decrease $v_2$
+to one and then $v_1$ to two, and reverse paths as needed.
+The change in mean is $O(t^3)$ and the covariance error relative to
+the centered law is $O(t^2)$. The fourth moment stays bounded
+uniformly. No moment of higher order stays bounded.
+
+Let $\PP^*_{t,x}$ denote the perturbed walk. Its rescaled survival
+functions satisfy Lemma~\ref{lem:q} since the fourth moment suffices
+for that lemma. Conditioning only on replacement at the first step
+gives
+\[
+ \liminf_{t\downarrow0}t^{-4}\PP^*_{t,x}(\tau=\infty)
+  \ \ge\ \lambda q(1,1),
+\]
+since $t(x+J_t)\to(1,1)$. Each Brownian coordinate starts at one
+with drift one, and their variance rates are $1$ and $1/2$.
+The half-line formula and a union bound give
+$q(1,1)\ge 1-e^{-2}-e^{-4}$. Thus $\lambda=500$ already gives
+$\lambda q(1,1)>384$.
+The proposed fixed-law coefficient then fails at the bounded
+fourth moment. This does not contradict the sufficiently high
+moment assumption in the public question.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BS}
+R.~Ba\~nuelos and R.~G.~Smits.
+Brownian motion in cones.
+\emph{Probability Theory and Related Fields} \textbf{108} (1997), 299--319.
+
+\bibitem{DW15}
+D.~Denisov and V.~Wachtel.
+Random walks in cones.
+\emph{Annals of Probability} \textbf{43} (2015), 992--1044.
+\citeid{1110.1254}.
+
+\bibitem{DW19}
+D.~Denisov and V.~Wachtel.
+Alternative constructions of a harmonic function for a random walk in a cone.
+\emph{Electronic Journal of Probability} \textbf{24} (2019).
+\citeid{1805.01437v2}. DOI 10.1214/19-EJP349.
+
+\bibitem{DRTW}
+J.~Duraj, K.~Raschel, P.~Tarrago and V.~Wachtel.
+Martin boundary of random walks in convex cones.
+\emph{Annales Henri Lebesgue} \textbf{5} (2022), 559--609.
+DOI 10.5802/ahl.130.
+
+\bibitem{GR}
+R.~Garbit and K.~Raschel.
+On the exit time from a cone for Brownian motion with drift.
+\emph{Electronic Journal of Probability} \textbf{19} (2014), no.~63, 1--27.
+DOI 10.1214/EJP.v19-3169.
+
+\bibitem{HR}
+V.~H.~Hoang and K.~Raschel.
+Survival probabilities for random walks in cones: the vanishing-drift regime.
+\citeid{2612.30979v1}, 18 December 2026.
+\end{thebibliography}
+\end{document}

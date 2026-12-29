@@ -1,0 +1,52 @@
+$ python -I -B audit.py
+Table and diagonal checks passed.
+exit 0
+
+$ python -I -B verify.py
+max diagonal numerator / 10^16 39999599877167614
+through 5 pairs 51788 intervals 1837251
+through 6 pairs 66341 intervals 2060532
+through 7 pairs 83270 intervals 2413491
+through 8 pairs 99416 intervals 2816361
+through 9 pairs 119316 intervals 3438370
+angle subintervals 3438370
+PASS: F <= -1 / 1000000
+exit 0
+
+$ python -I -B -u independent.py 0 260
+rows, max diagonal / 10^16, min/max widths: 488 39999599877167614 163 11780
+50 1275 141450
+100 5050 352668
+150 11325 564900
+200 20100 833788
+250 31375 1210844
+PASS pairs, leaves, grid length, min width, max leaves with zero-based indices: 33930 1297085 23072057307 2 (295, 20, 20)
+max direct antipodal upper bound / 10^17: -470453580761020
+exit 0
+
+$ python -I -B -u independent.py 260 400
+rows, max diagonal / 10^16, min/max widths: 488 39999599877167614 163 11780
+300 11220 436551
+350 27495 994135
+400 46270 1486056
+PASS pairs, leaves, grid length, min width, max leaves with zero-based indices: 46270 1486056 26780059386 1 (204, 0, 296)
+max direct antipodal upper bound / 10^17: -20868093509581
+exit 0
+
+$ python -I -B -u independent.py 400 488
+rows, max diagonal / 10^16, min/max widths: 488 39999599877167614 163 11780
+450 21275 445233
+PASS pairs, leaves, grid length, min width, max leaves with zero-based indices: 39116 633607 18960671868 6 (122, 0, 487)
+max direct antipodal upper bound / 10^17: -1088650001378137
+exit 0
+
+$ python -I -B audit.py coverage.txt
+Table and diagonal checks passed.
+Partition checked: 119316 pairs, 3416748 intervals, 68812788561 ticks, minimum width 1
+SHA256 ea0324f55bfe6ead03066ad2539fe772930095afb936e53677d7b5ec8a138a69
+exit 0
+
+$ python -I -B antipodal.py
+anchor first -208719031 -208719030 units 10^-12
+swapped 1457025832 1457025833 units 10^-12
+exit 0

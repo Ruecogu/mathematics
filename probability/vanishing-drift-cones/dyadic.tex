@@ -1,0 +1,1399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\setlength{\textwidth}{442pt}
+\setlength{\textheight}{675pt}
+\setlength{\oddsidemargin}{5.5pt}
+\setlength{\evensidemargin}{5.5pt}
+\setlength{\topmargin}{-12pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{19pt}
+\setlength{\footskip}{29pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\pagestyle{myheadings}
+\markright{\small\itshape Survival in cones with vanishing drift}
+\pdfinfo{/Title (Survival in cones with vanishing drift: dyadic estimates and two scales at a face)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\link}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}#2\pdfendlink}
+\newcommand{\arx}[1]{\link{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Survival in cones with vanishing drift\\[4pt]
+Dyadic estimates and two scales at a face\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+
+\begin{abstract}
+We study the probability that a lattice walk never leaves an open convex
+cone as its drift tends to zero. For a limiting interior direction we
+obtain the asymptotic conjectured by Hoang and Raschel, with the
+canonical harmonic function of the centered walk. When the Brownian
+exponent $p$ exceeds two, uniform integrability at order $p$ suffices.
+Bounded moments of order $p$ alone do not suffice in general.
+For $1<p\le2$ uniform integrability of the squared step length times
+its logarithm suffices. At each such exponent a uniform bound alone
+can fail. Half-spaces only require convergence of second moments.
+For a polyhedral cone we also consider a leading drift of order $t$
+along a face and an inward component of order $\delta=o(t)$ across
+that face. The angular prediction is then multiplied by
+$(\delta/t)^{q_t-q}$, where $q_t$ and $q$ are the tangent cone
+exponents for the current and limiting covariances. A bounded-step
+example gives any prescribed positive limiting multiplier.
+The proof uses dyadic time intervals, boundary occupation bounds
+and a martingale estimate for large displacements.
+\end{abstract}
+
+\section{Results and relation to the conjecture}
+
+Let $C\subsetneq\R^d$ be a nonempty open convex cone, $d\ge2$.
+For $t\in[0,t_0]$ let $S_n=x+\sum_{i=1}^n\xi_{t,i}$, where for each
+$t$ the increments are independent copies of a $\Z^d$-valued vector
+$\xi_t$. Put $\tau_C=\inf\{n\ge0:S_n\notin C\}$. We assume
+\begin{equation}\label{laws}
+ \xi_t\Rightarrow\xi_0,\qquad \E\xi_0=0,\qquad
+ \Sigma=\Cov(\xi_0)>0,\qquad \Cov(\xi_t)=\Sigma+O(t).
+\end{equation}
+The centered walk killed on leaving $C$ is assumed irreducible on
+$C\cap\Z^d$. Fix $A\Sigma A^\top=I$ and write
+\[
+ K=AC,\quad X_n=AS_n,\quad z=Ax,\quad Y_t=A\xi_t,\quad
+ \mu_t=\E Y_t,\quad Q_t=\Cov(Y_t).
+\]
+We use $\PP_x^t$ in the original coordinates and use the transformed
+coordinates whenever the cone is $K$. The parameter $t$ tends to
+zero through positive values.
+
+For a nonempty proper open convex cone $G$, put $\Theta_G=G\cap\sphere^{d-1}$.
+Let $\varphi_G$ be its positive first spherical Dirichlet eigenfunction,
+normalized by $\int_{\Theta_G}\varphi_G^2\dd\theta=1$ using surface
+area. Write
+\[
+ a=p(G)>0,\quad a(a+d-2)=\lambda_1(\Theta_G),\qquad
+ u_G(y)=|y|^a\varphi_G(y/|y|),\qquad
+ k_a=\frac{2^{1-a}\pi^{d/2}}{\Gamma(a+d/2)}.
+\]
+We extend $u_G$ by zero off $G$. In particular $p=p(K)$.
+The cone lies in a half-space, so $a\ge1$ by comparison with a hemisphere.
+Our moment assumption is
+\begin{equation}\label{mom}
+ \begin{cases}
+ \{|\xi_t|^p:0\le t\le t_0\}\text{ is uniformly integrable},&p>2,\\[2pt]
+ \{|\xi_t|^2\log(e+|\xi_t|):0\le t\le t_0\}
+      \text{ is uniformly integrable},&1<p\le2,\\[2pt]
+ \text{no extra moment assumption},&p=1 .
+ \end{cases}
+\end{equation}
+A uniformly bounded moment of any order greater than $\max(2,p)$
+implies \eqref{mom}. Proposition~\ref{plane} gives planar counterexamples
+to replacing uniform integrability by boundedness for every $p>1$.
+We prove the theorem first with the logarithmic condition also at
+$p=1$ and remove it in Section~\ref{half}.
+
+\begin{theorem}[Interior direction]\label{interior}
+Assume \eqref{laws} and \eqref{mom}. For each $x\in C\cap\Z^d$ the limit
+\begin{equation}\label{V}
+ V(x)=\lim_{n\to\infty}\E_x^0[u_K(AS_n)\one_{\{\tau_C>n\}}]
+\end{equation}
+exists and is strictly positive. The function $V$ is harmonic for the
+centered killed walk on this lattice domain.
+It satisfies $V(x)\sim u_K(Ax)$ as $|x|\to\infty$ in closed
+subcones with directions compactly contained in $C\cap\sphere^{d-1}$.
+If $\mu_t/t\to b\in K$, then for every fixed $x\in C\cap\Z^d$,
+\begin{equation}\label{interiorformula}
+ \PP_x^t(\tau_C=\infty)\sim k_p t^p V(x)u_K(b).
+\end{equation}
+\end{theorem}
+
+Hoang and Raschel \cite[p.~3, (3)]{HR} ask for \eqref{interiorformula}
+with $h=u_K\circ A$ and the product $t^p u_K(b)$ replaced
+by $h(\E\xi_t)$, an equivalent expression by homogeneity. Their
+formulation assumes sufficiently high uniform polynomial moments,
+regularity at zero of each transition probability, irreducibility
+of the killed walks, and a sufficiently regular cone. Their Theorem~1
+treats small steps in the quadrant. We use convergence on the fixed
+lattice only for a finite initial time interval. No differentiability
+in $t$ is needed.
+
+The choice \eqref{V} is classical. See Denisov and Wachtel
+\cite[Lemma~12, (21), and Lemma~13]{DW}, \cite[Theorem~1]{Alt} and
+\cite[Theorem~2]{Rev} for centered walks under their respective
+hypotheses. In particular, the single-law moments corresponding to
+\eqref{mom} for $p>1$ occur in \cite[Assumption (M3)]{Rev}.
+Their Assumption (G) includes a two-sided boundary estimate for
+$u_K$. We only need the upper side, and derive it by reflection.
+Under the Martin boundary hypotheses of Duraj, Raschel,
+Tarrago and Wachtel \cite[Theorem~1.4 and Corollary~4.2]{DRTW},
+this identifies the normalized positive harmonic function in the
+conjecture. We prove the properties we need and do not assume that
+irreducibility alone implies all the hypotheses of that uniqueness
+theorem.
+
+The accompanying supplement gives a separate proof for interior
+drift under a uniform moment of order greater than $\max(2,p)$.
+It allows a reducible centered walk and characterizes the starts
+with a positive coefficient. In its notation $h=u_K\circ A$ for
+$A=\Sigma^{-1/2}$ and $b=Am$ here. Its proof of the Brownian
+coefficient is independent of the heat kernel expansion below.
+
+\subsection{Approach to a face}
+
+Now assume that $K=\{y:\ell_i(y)>0,\ 1\le i\le J\}$, where the
+$\ell_i$ are linear with unit normals, and
+$\mu_t/t\to b\in\partial K\setminus\{0\}$. Define
+\[
+ I_b=\{i:\ell_i(b)=0\},\quad
+ D=\{y:\ell_i(y)>0,\ i\in I_b\},\quad
+ L=\bigcap_{i\in I_b}\ker\ell_i .
+\]
+Thus $D$ is the open tangent cone at $b$ and $L$ is its lineality
+space. Let $\Pi$ project orthogonally onto $L^\perp$. Assume
+\begin{equation}\label{facehyp}
+ K\ne D,\quad \delta=\delta(t)>0,\quad r=\delta/t\to0,\qquad
+ \Pi\mu_t/\delta\to c\in D\cap L^\perp .
+\end{equation}
+Put $q=p(D)$ and $D_t=Q_t^{-1/2}D$, $q_t=p(D_t)$. We retain dimension $d$
+for all normalizations even when the cone contains lines.
+Strict domain monotonicity gives $q<p$. Indeed equality would extend
+the first eigenfunction of the smaller domain by zero to a first
+eigenfunction on the larger one, contrary to positivity.
+
+\begin{theorem}[Two drift scales]\label{face}
+For the polyhedral cone above with $\mu_t/t\to b\in\partial K\setminus\{0\}$,
+assume \eqref{laws}, \eqref{mom} and \eqref{facehyp}. For every fixed
+$x\in C\cap\Z^d$,
+\begin{equation}\label{faceformula}
+ \boxed{\displaystyle
+ \PP_x^t(\tau_C=\infty)\sim k_p V(x)u_K(\mu_t)\,r^{q_t-q}.}
+\end{equation}
+There exists $B_K(b)\in(0,\infty)$, specified in \eqref{B},
+such that
+\begin{equation}\label{angular}
+ u_K(\mu_t)\sim t^p r^q k_q u_D(c) B_K(b).
+\end{equation}
+\end{theorem}
+
+In particular, at a facet $q_t=q=1$ and the order is
+$t^{p-1}\delta$ for every rate of tangential approach.
+Hoang and Raschel \cite[Sec.~6.2]{HR} give an explicit example
+with arbitrary ratios of the two positive coordinate drifts in the
+quadrant. For a general face $q_t-q=O(t)$, so the multiplier tends to
+one if $t|\log r|\to0$. Section~\ref{examples} exhibits a family for
+which it tends to zero or infinity. These examples concern a boundary
+direction outside the original conjecture.
+
+Tangent exponents already play a role in boundary asymptotics for
+Green functions of centered walks \cite[(1.5), Theorem~1.3]{DRTW}.
+Garbit and Raschel \cite[Theorem~D]{GR} treat Brownian motion with
+a fixed nonzero boundary drift on a real-analytic cone. For fixed
+interior drift, \cite[Theorem~1]{Pyr} estimates convergence of the
+finite-time survival probability to its infinite-time limit. Here both
+the walk and the separation of the time scales vary.
+
+\subsection{Proof strategy}
+
+We follow the centered harmonic function until time of order $t^{-2}$
+and then use a Brownian survival kernel. The shifts and iterative
+estimates of \cite[Secs.~2 and 5]{Alt} are precedents for this approach.
+On each fresh block we sandwich the killed expectation using
+translations of the Brownian harmonic function. A bound on the
+time spent near the boundary controls the integrated Taylor error.
+At the critical moment, a recursion for the highest moment loses
+strict contraction. We keep the centered large displacements from
+each earlier block, multiplied by survival up to its start. Their
+martingale difference structure allows square summation.
+
+For \eqref{faceformula}, a second interval extends to order
+$\delta^{-2}$. On this interval we use the exact covariance of the
+current walk. To estimate the probability of violating a nonactive
+constraint we need both the survival probability before a large
+fluctuation and the cost of surviving forever afterwards.
+
+\section{Brownian estimates}
+
+Write $B$ for standard Brownian motion, $g$ for the density of
+$B_1$, and $p_G(s,y,w)$ for the killed heat kernel in $G$.
+Let $F_v^G(y)$ be the probability that $y+B_s+sv$ stays in $G$
+for all $s\ge0$, with value zero off $G$.
+
+\begin{lemma}\label{brown}
+For $a=p(G)$,
+\begin{align}
+ \E[u_G(y+B_1)\one_{\{y+B_{[0,1]}\subset G\}}]&=u_G(y),\label{harm}\\
+ |u_G(y)-u_G(w)|&\le C|y-w|(|y|+|w|)^{a-1}.\label{holder}
+\end{align}
+For $v\in G$ we have
+\begin{equation}\label{bridge}
+ g(y-v)F_v^G(y)=p_G(1,y,v).
+\end{equation}
+Uniformly for $v$ in compact subsets of $G$ and $y$ in bounded sets,
+\begin{equation}\label{small}
+ \lambda^{-a}F_v^G(\lambda y)\longrightarrow k_a u_G(v)u_G(y)
+ \quad(\lambda\downarrow0).
+\end{equation}
+For the same $v$, $F_v^G(y)\le C|y|^a$ for every $y$.
+\end{lemma}
+
+\begin{proof}
+The spherical section is regular for the Dirichlet problem by exterior
+supporting hemispheres. The spherical Laplacian formula gives harmonicity
+of $u_G$, and its zero extension is continuous. Stopping in bounded
+interior domains and taking limits gives \eqref{harm}, also at any
+fixed time, by the polynomial growth bound.
+
+Let $\rho(y)=\dist(y,G^c)$. The supporting half-space at a contact
+point of the ball of radius $\rho(y)$ centered at $y\in G$ gives,
+by reflection, a time-one survival bound $C\min(1,\rho(y))$.
+In fact \eqref{harm} gives $u_G(y)\le C\rho(y)$ for $|y|\le3$.
+To see this for $\rho(y)\le1$, retain just survival in that half-space
+and bound the endpoint function by $C|y+B_1|^a$. In the normal
+coordinate the killed density at $v>0$ is
+$g_1(v-\rho)-g_1(v+\rho)\le C\rho(1+v)e^{-v^2/4}$, with $g_1$ the
+one-dimensional standard Gaussian density and $\rho=\rho(y)$.
+The tangential Gaussian moments are bounded. The interior gradient
+estimate on a ball of radius $\rho(y)/2$ now gives $|\nabla u_G|\le C$
+on the unit ball in $G$. Integration along line segments, using
+the zero extension and convexity, and rescaling prove \eqref{holder}.
+For $a=1$ the zeroth power is interpreted as one.
+
+For \eqref{bridge}, put $s=l/(1-l)$ and multiply the drifted path by
+$1-l$, $0\le l<1$. This gives a Brownian bridge from $y$ to $v$,
+as follows from its Gaussian covariance and the strong law at infinity.
+Scaling by a positive scalar preserves membership in $G$.
+Disintegration gives the identity for almost every interior endpoint.
+The probability is continuous in the interior endpoints by using a
+common bridge noise. A surviving bridge stays at positive distance
+from the boundary. A bridge that hits the boundary before time one
+almost surely leaves the closed cone before time one, by absolute
+continuity on shorter intervals and the corresponding Brownian
+property. The latter follows at the hitting time by the strong Markov
+property and a supporting half-space. This proves the identity
+pointwise.
+
+For clarity we include the uniformity at the vertex. With
+$\nu=d/2-1$ and $\alpha_j=(\lambda_j+\nu^2)^{1/2}$, the spherical
+Dirichlet eigenpairs give the expansion of Ba\~nuelos and Smits
+\cite[Lemma~1]{BS},
+\[
+ p_G(1,y,v)=\frac{e^{-(|y|^2+|v|^2)/2}}{(|y||v|)^\nu}
+ \sum_{j\ge1} I_{\alpha_j}(|y||v|)
+       \varphi_j(\widehat y)\varphi_j(\widehat v).
+\]
+Here $I_\alpha$ denotes the modified Bessel function and hats indicate
+unit directions. The eigenfunction supremum norms grow at most
+polynomially in $\lambda_j$, by domination by the spherical heat
+semigroup at time $(1+\lambda_j)^{-1}$. Comparison with the whole
+sphere gives $\alpha_j\ge c j^{1/(d-1)}$ after decreasing $c$.
+For $0<s\le1$, $I_\alpha(s)\le e^{1/4}(s/2)^\alpha/\Gamma(\alpha+1)$.
+After removing $s^{\alpha_1}$ the remaining terms with $j\ge2$ are
+therefore uniformly $O(s^{\alpha_2-\alpha_1})$. The first term has
+$\alpha_1=a+\nu$, which gives \eqref{small} and the stated constant
+by \eqref{bridge}. This recovers the fixed-direction formula of
+\cite[Prop.~15]{HR}. For large arguments use $F_v^G\le1$.
+\end{proof}
+
+\begin{lemma}\label{cones}
+If $G_i=T_iG$ with invertible $T_i\to I$, then
+$p(G_i)=p(G)+O(\|T_i-I\|)$ and $u_{G_i}\to u_G$ locally uniformly
+on $\R^d$. The constants in \eqref{holder} can be chosen uniformly.
+\end{lemma}
+\begin{proof}
+The maps $\theta\mapsto T_i\theta/|T_i\theta|$ differ from the
+identity in $C^1$ by $O(\|T_i-I\|)$. Pulling back the Rayleigh
+quotient changes numerator and denominator by factors
+$1+O(\|T_i-I\|)$. The pulled-back first eigenfunctions are bounded
+in $H^1_0$ on the original section. Compactness in $L^2$, positivity
+and simplicity identify their limit. Domination by the spherical
+heat semigroup at time one gives a uniform supremum bound.
+The proof of \eqref{holder} now gives uniform constants, which upgrades
+the convergence to uniform convergence on compact sets including the
+boundary.
+\end{proof}
+
+\section{Moments and boundary occupation on one block}\label{single}
+
+Fix $s\ge2$, which will usually be $\max(2,p)$. For each increment
+law in a family we use an independent identically distributed sequence
+with that law. Assume
+\begin{equation}\label{blockmom}
+ \{|Y|^s\}\quad\text{and}\quad
+ \{|Y|^2\log(e+|Y|)\}\quad\text{are uniformly integrable}.
+\end{equation}
+For $s>2$ the second requirement follows from bounded $s$-th moments.
+Covariance eigenvalues are bounded above and away from zero.
+Centering and uniformly bounded linear maps preserve \eqref{blockmom}.
+
+For a single law put $L_m(Y)=\E[|Y|^2\one_{\{|Y|>m^{1/4}\}}]$.
+A crucial consequence of \eqref{blockmom} is
+\begin{equation}\label{summable}
+ \omega(N):=\sup_Y\sum_{j\ge0} L_{2^jN}(Y)\longrightarrow0 .
+\end{equation}
+Indeed each value of $|Y|$ contributes to at most $C\log(e+|Y|)$
+terms, and only if $|Y|>N^{1/4}$. One takes the supremum over
+laws \emph{after} summing. All blocks of a given walk use the same law.
+
+\begin{lemma}\label{noise}
+Let $W=Y-\E Y$ and let $Z_n$ be the interpolated partial sums of
+copies of $W$ divided by $\sqrt n$ on $[0,1]$. For $Z_n^*=\|Z_n\|_\infty$
+and $R\ge1$,
+\begin{equation}\label{trunctail}
+ \|Z_n^*\one_{\{Z_n^*>R\}}\|_s^2
+ \le C(R^{-2}+L_n(W)+d_n),\qquad
+ d_n=\begin{cases}n^{2/s-1},&s>2,\\0,&s=2.\end{cases}
+\end{equation}
+The variables $(Z_n^*)^s$ are uniformly integrable. Along any
+sequence $n\to\infty$ with $\Cov(W)\to I$, $Z_n$ converges weakly
+in continuous path space to $B$.
+\end{lemma}
+\begin{proof}
+For centered independent copies of $U$ and $j\ge2$ we use
+\begin{equation}\label{ros}
+ \E\max_{l\le n}\left|\sum_{i\le l}U_i\right|^j
+ \le C_j\big[(n\E|U|^2)^{j/2}+n\E|U|^j\big].
+\end{equation}
+Indeed Taylor's formula for $|x|^j$ bounds the remainder after
+the linear term by $C_j(|x|^{j-2}|y|^2+|y|^j)$ for increment $y$.
+Sum in expectation with the linear terms zero. With $M$ the largest
+$j$-th moment of the partial sums this gives
+$M\le C_j(n M^{1-2/j}\E|U|^2+n\E|U|^j)$.
+Solving and applying Doob's inequality proves \eqref{ros}.
+
+Split $W$ at $|W|=n^{1/4}$ and center both parts. By \eqref{ros}
+the large part has normalized maximum of squared $L^s$ norm at
+most $C(L_n(W)+d_n)$. For any $j>2$ the small part has single-step
+$j$-th moment at most $C_j n^{(j-2)/4}$, so its normalized maximum
+has bounded $j$-th moment. On $\{Z_n^*>R\}$ bound $Z_n^*$ by twice
+the sum of the large part maximum and the small part maximum restricted
+to values above $R/2$. Taking $j=2s$ proves \eqref{trunctail}.
+For $n$ large the last two terms are uniformly small. For bounded $n$
+use \eqref{blockmom} directly.
+
+Finite-dimensional convergence follows by the Lindeberg central
+limit theorem. For tightness discard the large part, whose supremum
+tends to zero in probability. On a partition into $k$ blocks of
+lengths at most $\lceil n/k\rceil$, \eqref{ros} with $j=4$ bounds
+the probability of any small-part oscillation greater than $\eta$
+in normalized units by $C\eta^{-4}(1/k+n^{-1/2})$ for $k\le n$.
+This gives the modulus of continuity criterion by taking $n\to\infty$
+and then $k\to\infty$.
+\end{proof}
+
+Let $G$ vary as in Lemma~\ref{cones}, $u=u_G$, $1\le a=p(G)\le s$.
+Suppose $|\E Y|\le Ch$ and $\Cov(Y)=I+O(h)$, where $h\ge0$.
+For $m$ steps with $h\sqrt m\le1$, write
+\[
+ Z_i=y+m^{-1/2}\sum_{j=1}^i Y_j,\qquad
+ \sigma=\inf\{i\ge0:Z_i\notin G\},\qquad \rho(w)=\dist(w,G^c).
+\]
+Here and below all one-block estimates are uniform in the start
+$y\in G$ and for all sufficiently large $m$.
+
+\begin{lemma}\label{visits}
+For $m^{-1/8}\le r\le1$ and every fixed $j\ge1$,
+\begin{equation}\label{layer}
+ \left\|\sum_{0\le i<m\wedge\sigma}
+           \one_{\{\rho(Z_i)\le r\}}\right\|_j\le C_j m r^2 .
+\end{equation}
+In particular, with $\epsilon=m^{-1/8}$,
+\begin{equation}\label{inverse}
+ \E\sum_{0\le i<m\wedge\sigma}
+   \frac{1+|Z_i|^{a-1}}{\epsilon+\min(1,\rho(Z_i))}
+ \le C m(1+|y|^{s-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+From a point at distance at most $r$, the probability of exit within
+$k=\lceil mr^2\rceil$ steps is bounded below by a uniform positive
+constant. Use a supporting half-space whose boundary is within $r$.
+The projected centered sum in units of $\sqrt k$ converges to a
+standard normal, uniformly by compactness of the unit normals and
+Lemma~\ref{noise}, since $k\ge m^{3/4}$. The initial distance and
+the drift in these units are bounded by $1$ and $Ch\sqrt k\le C$.
+The chance to be outside this half-space at time $k$ suffices.
+
+Starting with the first visit before $m\wedge\sigma$, cover the
+next $k$ indices including the visit. Repeat at the first uncovered
+visit. The strong Markov property bounds the number of intervals
+by a geometric tail, even if the last interval crosses $m$.
+This proves \eqref{layer}. For \eqref{inverse}, the maximum of
+$1+|Z_i|^{a-1}$ through time $m$ has $L^{s/(s-1)}$ norm at most
+$C(1+|y|^{s-1})$ by \eqref{ros}. Use H\"older's inequality with
+\eqref{layer} on the innermost layer of width $\epsilon$ and on
+successive doubled layers up to width one. Each layer of width
+comparable to $r$ costs at most $C m r(1+|y|^{s-1})$. For distances
+above one use the maximum directly.
+\end{proof}
+
+\section{Survival and endpoint weights on a dyadic chain}\label{dyad}
+
+In this section $G$ can vary as in Lemma~\ref{cones},
+$u=u_G$ and $1\le a=p(G)\le s$. Let $X_n$ now denote a walk
+in these coordinates with increment law as in \eqref{blockmom},
+drift of norm at most $C h$ and covariance $I+O(h)$. The parameter
+$h\ge0$ will be $t$, $\delta$, or zero. Let $E_n$ denote survival
+in $G$ through step $n$, and put
+\begin{align*}
+ P_n&=n^{a/2}\PP(E_n),\qquad H_n=\E[u(X_n)\one_{E_n}],\\
+ D_n&=n^{a/2}\E[|X_n/\sqrt n|^s\one_{E_n}],\qquad M_n=P_n+D_n.
+\end{align*}
+These bounds allow arbitrary deterministic starting points and
+do not require a lattice.
+
+\begin{proposition}\label{block}
+There are $n_0<\infty$, $\epsilon_0>0$ and $\eta_N\downarrow0$ such that for
+$n=2^jN$, $N\ge n_0$, $h\sqrt n\le\epsilon_0$,
+\begin{align}
+ M_n+H_n&\le C M_N,\label{control}\\
+ |H_n-H_N|&\le C M_N\big(\eta_N+h\sqrt n\big).
+ \label{diff}
+\end{align}
+The first estimate holds also for $h\sqrt n\le2$.
+If $X_0=v$ and $|v|\le L\sqrt N$, then $M_N\le C_L N^{a/2}$
+when $h\sqrt N\le2$, and when $h\sqrt N\le\epsilon_0$,
+\begin{equation}\label{first}
+ |H_N-u(v)|\le C_L N^{a/2}\big(\eta_N+h\sqrt N\big).
+\end{equation}
+For the same starts the measures
+\begin{equation}\label{measure}
+ N^{-a/2}n^{a/2}\PP(E_n,\ X_n/\sqrt n\in dw)
+\end{equation}
+have uniformly integrable $s$-th moments for $h\sqrt n\le2$.
+\end{proposition}
+
+\subsection{Comparison of a fresh block}
+
+We estimate a killed expectation by two smooth functions. Use
+the notation of Lemma~\ref{visits}, take $e_*$ with
+$\overline B(e_*,3)\subset G$ uniformly, and let $\psi_\epsilon$
+be a nonnegative smooth radial mollifier of mass one supported
+in the ball of radius $\epsilon=m^{-1/8}$. Put
+\[
+ f_+(w)=u(w+\epsilon e_*),\qquad
+ f_-(w)=(u*\psi_\epsilon)(w-\epsilon e_*).
+\]
+The upper function is harmonic in $G$ and nonnegative everywhere.
+The lower function vanishes off $G$ by cone addition. It is
+subharmonic everywhere, since the unrestricted Brownian semigroup
+dominates $u$ by \eqref{harm}, and this inequality survives translation
+and convolution. Differentiating at time zero gives $\Delta f_-\ge0$.
+We need the signs of the killed generator errors, without requiring
+either function to be pointwise ordered with $u$.
+
+For either $f$, \eqref{holder} gives
+\[
+ |f(w)-u(w)|\le C\epsilon(1+|w|^{a-1}).
+\]
+Write $d_w=\epsilon+\min(1,\rho(w))$. At $w\in G$ and throughout
+a ball of radius $c d_w$ about it,
+\begin{equation}\label{derivative}
+ |\nabla^j f|\le C(1+|w|^{a-1})d_w^{1-j},\qquad j=1,2,3.
+\end{equation}
+Indeed $w+\epsilon e_*$ has boundary distance at least
+$\rho(w)+3\epsilon$. If $\rho(w)>2(|e_*|+2)\epsilon$, the lower
+function also averages harmonic values at comparable boundary
+distances. In these regions apply the interior derivative estimate
+to the oscillation on a ball, using \eqref{holder}. For the lower
+function in the remaining layer differentiate the mollifier and
+subtract the constant value at its center, using \eqref{holder}
+on distances of order $\epsilon$.
+
+For $z=Y/\sqrt m$ expand $f(w+z)$ to second order at $w$. When
+$|Y|\le m^{1/4}$ the remainder is at most
+$C(1+|w|^{a-1})m^{-1/4}|z|^2/d_w^2$. For all $z$ it is bounded by
+\[
+ C(1+|w|^{a-1})|z|^2/d_w+
+ C|z|^s\one_{\{|z|>1\}} .
+\]
+For $|z|\le c d_w$ use the second derivative bound. Otherwise
+use \eqref{holder} for the difference of function values and
+\eqref{derivative} for the subtracted terms, absorbing the linear
+term by $|z|^2/d_w$. Since $m^{-1/4}/d_w\le m^{-1/8}$, this gives
+\begin{align}
+ &\left|\E f(w+Y/\sqrt m)-f(w)-\frac{\Delta f(w)}{2m}\right|
+   \le \frac{C e_m}{m}\frac{1+|w|^{a-1}}{d_w},\label{taylor}\\
+ &e_m=m^{-1/8}+L_m(Y)+b_m'+h\sqrt m,\qquad
+ b_m'=\begin{cases}m^{1-s/2},&s>2,\\0,&s=2.\end{cases}\notag
+\end{align}
+Here the mean and the error in the raw second moment matrix cost
+$O(h\sqrt m)$ inside $e_m$. When $s=2$, the last remainder on
+$|z|>1$ is already covered by $L_m(Y)$.
+
+For $f_+$, killing can only reduce the next expectation. For $f_-$
+it does not change that expectation. Thus \eqref{taylor} gives an
+upper and a lower estimate respectively. Telescope the killed
+expectations up to step $m$ using \eqref{inverse}, then replace
+both functions by $u$ at the two ends using \eqref{ros}. We obtain
+\begin{equation}\label{localerr}
+ \left|\E_y[u(Z_m)\one_{\{\sigma>m\}}]-u(y)\right|
+ \le C e_m(1+|y|^{s-1}).
+\end{equation}
+By \eqref{summable}, for $n=2^jN$ there is a decreasing deterministic
+$\eta_N\to0$ independent of the law such that
+\begin{equation}\label{sumerr}
+ \sum_{m=N,2N,\ldots,n} e_m\le C(\eta_N+h\sqrt n).
+\end{equation}
+One can take $\eta_N=N^{-1/8}+b_N'+\omega(N)$.
+
+This proves \eqref{first}, and the bound for $M_N$ follows from
+\eqref{ros}. Applying \eqref{localerr} at $y=X_m/\sqrt m$ on $E_m$
+and using homogeneity gives
+\begin{equation}\label{Hstep}
+ |H_{2m}-H_m|\le C e_m M_m .
+\end{equation}
+For every $\zeta>0$, on increasing $n_0$ if needed, we also have
+\begin{equation}\label{Pstep}
+ P_{2m}\le C_\zeta H_m+\zeta M_m .
+\end{equation}
+Indeed, for large $|y|$ bound $2^{a/2}$ times the block survival
+probability by $\zeta|y|^s$. As $\rho(y)\to0$ and $m\to\infty$
+this probability tends to zero uniformly for $h\sqrt m\le1$.
+Project onto a nearest supporting half-space, use Lemma~\ref{noise}
+along subsequences with convergent normals and scaled drifts, and
+use the immediate crossing of zero by Brownian motion with bounded
+drift. On the remaining bounded set away from the boundary, $u$
+has a uniform positive lower bound by Lemma~\ref{cones}.
+
+\subsection{Large endpoints at the critical moment}
+
+For $n=2^jN$, $h\sqrt n\le2$, let $P^*$ be the largest $P_m$
+on the chain from $N$ to $n$. For $m=N,2N,\ldots,n/2$ put
+$U_m=(X_{2m}-X_m)/\sqrt m$. By \eqref{trunctail} and bounded
+scaled drift, for all sufficiently large $b$,
+\begin{equation}\label{Utail}
+ \||U_m|\one_{\{|U_m|>b\}}\|_s^2
+ \le C(b^{-2}+L_m(Y-\E Y)+d_m).
+\end{equation}
+Also $|U_m|^s$ are uniformly integrable.
+
+Fix $R$ large and let $b_m=c_0 R(n/m)^{1/4}$ with $c_0>0$
+so small that $\sum_{m<n}\sqrt m\, b_m\le R\sqrt n/8$, where
+sums are dyadic. Write $J_m=U_m\one_{\{|U_m|>b_m\}}$. Then
+$|U_m-(J_m-\E J_m)|\le2 b_m$ since $\E|U_m|\le C$. Define
+\[
+ A_n=\sum_{m<n}\sqrt m\,\one_{E_m}(J_m-\E J_m).
+\]
+On $E_n$, $|X_n-X_N-A_n|\le R\sqrt n/4$. Hence if also
+$|X_n|>R\sqrt n$, then
+\[
+ |X_n|\le 2(|X_N|\one_{\{|X_N|>R\sqrt n/4\}}+|A_n|).
+\]
+
+For martingale differences $D_i$ in Euclidean space and $s\ge2$,
+\begin{equation}\label{smooth}
+ \left\|\sum_i D_i\right\|_s^2\le (s-1)\sum_i\|D_i\|_s^2 .
+\end{equation}
+Indeed for an adapted partial sum $P$ and the next difference $D$,
+differentiate $(\varepsilon+\E|P+vD|^s)^{2/s}$ for $0\le v\le1$.
+The first derivative at zero vanishes. Dropping the nonpositive
+term from the outer second derivative and using H\"older bounds
+the second derivative by $2(s-1)\|D\|_s^2$. Integrate, let
+$\varepsilon\downarrow0$ and iterate.
+
+The summands in $A_n$ are martingale differences because $E_m$ is
+known at the start of the fresh block. Using \eqref{smooth} and
+independence of that block, we obtain
+\begin{align}
+ &\left(n^{a/2}\E[|X_n/\sqrt n|^s
+       \one_{E_n}\one_{\{|X_n|>R\sqrt n\}}]\right)^{2/s}\notag\\
+ &\quad\le C(N/n)^{1-a/s}
+  \left(N^{a/2}\E[|X_N/\sqrt N|^s
+      \one_{E_N}\one_{\{|X_N|>R\sqrt n/4\}}]\right)^{2/s}\notag\\
+ &\qquad+C(P^*)^{2/s}\sum_{m<n}(m/n)^{1-a/s}
+                \|J_m\|_s^2 .\label{tailchain}
+\end{align}
+The sum is bounded and tends to zero uniformly as $R\to\infty$,
+even when $a=s$. Indeed for $m\ge M$ use \eqref{Utail} and
+\eqref{summable} for the centered family. The total is bounded
+by $C/R^2$ plus a quantity tending to zero as $M\to\infty$.
+For the bounded number of smaller blocks use uniform integrability
+and $b_m\ge c_0 R$. Taking a fixed large $R$ and including smaller
+endpoints gives, with $D^*$ the maximum on the same chain,
+\begin{equation}\label{Dstep}
+ D^*\le C_0(D_N+P^*).
+\end{equation}
+
+\subsection{Closing the estimates}
+
+Put $M^*=\max M_m$ and $H^*=\max H_m$ along the chain.
+Equations \eqref{Pstep} and \eqref{Dstep} give
+\[
+ M^*\le C_1(M_N+C_\zeta H^*+\zeta M^*)
+\]
+with $C_1$ independent of $\zeta$. First choose $\zeta$ so that
+$C_1\zeta<1/2$. By \eqref{Hstep},
+\[
+ H^*\le C M_N+C M^*\sum_{m<n}e_m,\qquad
+ \sum_{m<n} e_m\le C\big(\eta_N+h\sqrt n\big).
+\]
+The second absorption is possible by taking $n_0$ sufficiently large
+and $\epsilon_0$ small after fixing $\zeta$. This proves
+\eqref{control} and \eqref{diff}. From $\epsilon_0$ to $2$ there
+are only a bounded number of additional doublings. Dropping the new
+block survival restriction and using \eqref{ros} bounds $M_{2m}$
+by a constant times $M_m$ at each such step.
+Finally divide \eqref{tailchain} by $N^{a/s}$. For bounded
+$|v|/\sqrt N$, the initial term tends to zero uniformly with $R$
+by Lemma~\ref{noise}, since $h\sqrt N\le2$. The sum of squared norms tends
+to zero as proved above and $P^*\le C_L N^{a/2}$. This proves the
+last assertion of Proposition~\ref{block}.
+\hfill$\square$
+
+\section{Passage to infinite time}\label{pass}
+
+\subsection{The centered function}
+
+Work in $K$ with $h=0$ and fix $z=Ax$ for $x\in C\cap\Z^d$. By \eqref{Hstep} and
+\eqref{control}, $H_n$ converges on the dyadic chain starting at
+$n_0$. For any sufficiently large integer $l$, choose $m$ on
+this chain with $2m\le l<4m$. Apply \eqref{localerr} to
+the next $l-m$ steps with units $\sqrt{l-m}$. Since $m\le l-m<3m$,
+homogeneity gives
+\[
+ |H_l-H_m|\le C\eta_m M_m.
+\]
+This gives full convergence. The same argument and a fixed initial
+block give $H_l(z)\le C(1+|z|^s)$ for every $l,z$. The one-step
+recursion therefore passes to the limit by dominated convergence,
+giving harmonicity in \eqref{V}.
+
+For large $|z|$, start the estimates at $N=\lceil |z|^2\rceil$.
+Equations \eqref{first} and \eqref{diff}, followed by full convergence,
+give
+\begin{equation}\label{inside}
+ V(x)=u_K(z)+O\big(|z|^p\eta_{\lceil|z|^2\rceil}\big).
+\end{equation}
+This is an absolute error estimate. It is relative in closed interior
+directions. Rounding distant multiples of an interior vector in $C$
+gives lattice points with images deep in $K$. By irreducibility,
+positivity propagates to every $x\in C\cap\Z^d$.
+
+\subsection{A transfer lemma}
+
+When the drift has a component along a face, the survival kernel at
+the first diffusive scale will itself be small. The following statement
+allows a separate normalization of that kernel. We use $h\downarrow0$
+for the drift scale and allow all quantities to vary along a sequence.
+Suppose $G_h=T_h G$, $T_h\to I$, $a_h=p(G_h)\le s$,
+$a=p(G)$, and the estimates of Proposition~\ref{block} apply.
+Write $\mathcal S_h(v)$ for the probability of never
+leaving $G_h$ from $v$, with zero extension outside.
+Assume for some $l_h>0$ and continuous $J$ that
+\begin{align}
+ l_h^{-1}\mathcal S_h(y/h)&\longrightarrow J(y)
+       &&\text{uniformly on bounded sets},\label{macro}\\
+ l_h^{-1}\mathcal S_h(y/h)&\le C(1+|y|^s),\qquad J(y)\le C|y|^a,\label{global}\\
+ \lambda^{-a}J(\lambda y)&\longrightarrow c_* u_G(y)
+       &&\text{uniformly on bounded sets as }\lambda\downarrow0.\label{entrance}
+\end{align}
+
+\begin{lemma}\label{transfer}
+Let $N=N(h)\ge n_0$, $h\sqrt N\to0$, and $|v_h|\le C\sqrt N$.
+For each fixed small $\epsilon>0$ take $n$ to be the last dyadic
+multiple of $N$ with $h\sqrt n\le\epsilon$. If
+\begin{equation}\label{match}
+ \lim_{\epsilon\downarrow0}\limsup_{h\downarrow0}
+       |N^{-a_h/2}H_n(v_h)-U|=0,
+\end{equation}
+then, under \eqref{macro}--\eqref{entrance},
+\[
+ \frac{\mathcal S_h(v_h)}{l_h(h\sqrt N)^{a_h}}\longrightarrow c_* U .
+\]
+\end{lemma}
+\begin{proof}
+Put $\lambda=h\sqrt n\in(\epsilon/\sqrt2,\epsilon]$ and let $\nu$
+be the measure in \eqref{measure}. Its mass is uniformly bounded and
+its $s$-th moments are uniformly integrable. The Markov property gives
+\[
+ \frac{\mathcal S_h(v_h)}{l_h(h\sqrt N)^{a_h}}
+ =\int \lambda^{-a_h}l_h^{-1}\mathcal S_h(\lambda w/h)\,\nu(\dd w).
+\]
+For fixed $\epsilon$, use \eqref{macro} and the first bound in
+\eqref{global} to replace the integrand by $\lambda^{-a}J(\lambda w)$
+with error tending to zero as $h\to0$. The tail cutoff may depend
+on $\epsilon$ in this step. Now the second bound in \eqref{global}
+gives a bound $C|w|^a$ independent of $\epsilon$. By \eqref{entrance},
+the integral differs from $c_*\int u_G\,\dd\nu$ by a quantity tending
+to zero in the stated order of limits. Lemma~\ref{cones} and uniform
+integrability allow replacement of $u_G$ by $u_{G_h}$. Its integral
+is $N^{-a_h/2}H_n$. Apply \eqref{match}.
+\end{proof}
+
+We record two uses of \eqref{match}. First, if $N\to\infty$ and
+$v_h/\sqrt N\to y$, then \eqref{first}, \eqref{diff} and
+Lemma~\ref{cones} give $U=u_G(y)$. Second, for the walk in $K$
+under \eqref{laws} with $h=t$, $|\mu_t|=O(t)$, $N=n_0$ and
+fixed $z$, we have $U=n_0^{-p/2}V(x)$. Indeed the laws of the
+first $M$ increments converge in total variation for fixed $M$
+on the fixed lattice. The endpoint weights are uniformly integrable
+by \eqref{blockmom}, so $H_M^t\to H_M^0$ even when the boundary
+has lattice points. Choose the fixed time $M=l$ to be a large dyadic multiple of $n_0$.
+By \eqref{control}, $M_l$ is bounded independently of this choice
+for $t\sqrt l\le\epsilon_0$. Equation \eqref{diff} bounds the error
+from $l$ to $n$ by $C_z(\eta_l+\epsilon)$. Finally send
+$l$ to infinity using \eqref{V}.
+
+\subsection{The macroscopic kernel in an interior direction}
+
+For the setting of Lemma~\ref{transfer} suppose in addition that
+the drift divided by $h$ converges to $v\in G$. Then
+\begin{equation}\label{macint}
+ \mathcal S_h(y/h)\longrightarrow F_v^G(y)
+ \qquad\text{locally uniformly in }y .
+\end{equation}
+Indeed, for $y_h\to y$, use $\lceil T/h^2\rceil$ steps scaled by
+$h$ on the interval $[0,T]$. Lemma~\ref{noise} gives path convergence
+to $y+B_l+lv$. Apply $T_h^{-1}$ to the paths to test against the
+fixed cone. Almost surely the limiting path either stays at positive
+distance from the boundary or leaves the closed cone, except possibly
+for a hit exactly at $T$, a null event. This also treats a start on
+the boundary, by immediate crossing. Interpolation is legitimate by
+convexity.
+
+For the infinite time tail, the ball about the drift of radius $c h$
+lies in $G_h$ for small $h$. Exit at time $k$ from any interior
+starting point requires a centered displacement of at least $chk$.
+On $[2^j m,2^{j+1}m]$, $m=\lceil T/h^2\rceil$, the second-moment
+maximal inequality bounds this probability by $C/(h^2 2^j m)$.
+Summation gives $C/T$, uniformly in the starting point. The Brownian
+tail has the same bound. This proves \eqref{macint} by sequential
+compactness. Continuity at boundary starting points also follows from
+the finite-time argument.
+
+\begin{proof}[Conclusion of Theorem~\ref{interior}]
+Apply Lemma~\ref{transfer} in $K$ with $h=t$, $N=n_0$, $l_h=1$
+and $J=F_b^K$. Equations \eqref{macint} and \eqref{small} verify
+the hypotheses with $c_*=k_p u_K(b)$. The fixed-start instance
+of \eqref{match} gives \eqref{interiorformula}.
+\end{proof}
+
+\section{The second scale inside the tangent cone}\label{second}
+
+We now impose \eqref{facehyp}. For $G=K,D$ write
+$\PP_v^t,\E_v^t$ for the law and expectation in the transformed
+coordinates in Sections~\ref{second}--\ref{coeff}, and
+$Q_t^G(v)$ for the infinite survival probability of the walk with
+increments $Y_t$ from any real starting point $v$. The symbol $Q_t$
+without superscript continues to denote covariance. By
+Lemma~\ref{cones}, $q_t=q+O(t)$, so fix $q_+$ with
+$q<q_+<s$ and restrict to $q_t\le q_+$. Put $H=k_q u_D(c)$.
+
+\begin{lemma}\label{tangent}
+Uniformly for $y$ in bounded sets,
+\begin{equation}\label{Dmacro}
+ r^{-q_t}Q_t^D(y/t)\longrightarrow H u_D(y).
+\end{equation}
+For all $v$,
+\begin{equation}\label{Dglobal}
+ Q_t^D(v)\le C\delta^{q_t}(1+|\Pi v|)^{q_t}.
+\end{equation}
+If $|tv|\le L_0$, $N_0=\lceil t^{-2}\rceil$,
+$n=2^jN_0$ and $\delta\sqrt n\le2$, then
+\begin{equation}\label{Dmoment}
+ \E_v^t[(1+|\Pi X_n/\sqrt n|^s)\one_{\{\tau_D>n\}}]
+      \le C_{L_0}(t\sqrt n)^{-q_t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtract $(I-\Pi)\mu_t$ from each step. This does not change survival
+in $D$, which is invariant by translation along $L$. Multiply the
+result by $Q_t^{-1/2}$. The new walk has identity covariance,
+drift $\delta(c+o(1))$, and cone $D_t$. This exact standardization
+avoids accumulating an error of order $t$ on an interval whose
+length in dyadic steps may greatly exceed $1/t$.
+
+For \eqref{Dmacro} take any $y_t\to y$ and use
+Lemma~\ref{transfer} with $h=\delta$, $G_h=D_t$, $l_h=1$,
+$N=N_0$ and $v_h=Q_t^{-1/2}y_t/t$. This notation is along the given
+sequence and needs no inverse function for $\delta(t)$.
+We have $v_h/\sqrt N\to y$ and $(\delta\sqrt N)^{q_t}\sim r^{q_t}$.
+Use \eqref{macint} with $v=c$ and \eqref{small} for $D$.
+This gives \eqref{Dmacro} including zero boundary values.
+For \eqref{Dglobal} replace $v$ by $\Pi v$ and start the chain at
+$N=\max(n_0,\lceil(1+|\Pi v|)^2\rceil)$. If
+$\delta\sqrt N\ge\epsilon_0/2$ increase $C$ and use the bound one.
+Otherwise double until $\delta\sqrt n\in[\epsilon_0/2,\epsilon_0]$
+and use \eqref{control} to bound survival to $n$.
+Finally apply \eqref{control} from $N_0$ for \eqref{Dmoment}.
+The inverse transformation is uniformly bounded and the omitted
+drift has zero projection under $\Pi$. In particular, writing $\widetilde X_n$
+for the standardized walk, one has
+$\Pi X_n=\Pi Q_t^{1/2}\widetilde X_n$.
+\end{proof}
+
+\section{Discarding nonactive faces with a relative error}\label{inactive}
+
+At the first scale, $\mu_t/t\to b$ is on the boundary and
+\eqref{macint} would give zero. Even an absolute tail bound of
+order $1/T$ would be insufficient after division by $r^{q_t}$.
+
+\begin{proposition}\label{late}
+For $T\ge4$, $N=\lceil T/t^2\rceil$, $v\in K$ and $|tv|\le L_0$,
+\begin{align}
+ 0&\le\PP_v^t(\tau_K>N,\ \tau_D=\infty)-Q_t^K(v)\notag\\
+  &\le C_{L_0}r^{q_t}(1+\log T)T^{-(s-q_+)/2}.\label{latebound}
+\end{align}
+\end{proposition}
+\begin{proof}
+Let $R_k=X_k-v-k\mu_t$. For $i\notin I_b$ we have
+$\ell_i(\mu_t)\ge c_0t$. Failure of such a constraint at time
+$k\ge N$ requires $|R_k|\ge c_0tk$. Partition the steps into an
+initial block $[0,N_0]$ and successive intervals $[n,2n]$,
+$n=2^j N_0$. A block $[l,l+n]$ has $l=0$ initially and $l=n$
+thereafter. Put
+\[
+ Z=\max_{0\le i\le n}|R_{l+i}-R_l|/\sqrt n,\qquad
+ B_n=\max(\sqrt T,t\sqrt n),\qquad
+ \mathcal B_{l,n}=\{Z>\gamma B_n\}.
+\]
+If no such event occurs up to and including the block of $k$, summing
+two geometric series gives
+$|R_k|\le C\gamma(\sqrt{kT}+tk)\le2C\gamma tk$ for $k\ge N$.
+Fix $\gamma$ small enough to rule out failure. It suffices to sum
+$\PP_v^t(\mathcal B_{l,n},\tau_D=\infty)$ over all blocks.
+
+First suppose $\delta\sqrt n\le1$. Use the Markov property at the
+right endpoint and \eqref{Dglobal}, dropping the requirement of
+survival during the block. The summand is at most
+\[
+ C\delta^{q_t}\E_v^t\!\left[
+ \one_{\{\tau_D>l\}}\one_{\mathcal B_{l,n}}
+ (1+|\Pi X_l|+C\delta n+\sqrt n Z)^{q_t}\right].
+\]
+By \eqref{Dmoment},
+\[
+ \E_v^t[\one_{\{\tau_D>l\}}(1+|\Pi X_l|/\sqrt n)^{q_t}]
+ \le C_{L_0}(t\sqrt n)^{-q_t}.
+\]
+For the initial block this follows from the bound on $v$ directly.
+Moreover $Z$ is independent of the walk up to $l$ and has uniformly
+bounded $s$-th moment by \eqref{ros}. Since $\delta n\le\sqrt n$,
+the summand is at most
+\begin{equation}\label{twosides}
+ C_{L_0}\delta^{q_t} n^{q_t/2}(t\sqrt n)^{-q_t}
+   \E[(1+Z)^{q_t}\one_{\mathcal B_{l,n}}]
+ \le C_{L_0}r^{q_t} B_n^{-(s-q_+)} .
+\end{equation}
+
+If $\delta\sqrt n>1$, let $n'$ be the last earlier dyadic time
+with $\delta\sqrt{n'}\le1$. Such a time exists for small $t$ since
+$\delta\sqrt{N_0}\to0$. We have $\delta\sqrt{n'}>1/\sqrt2$,
+so survival to $l$ costs at most $C_{L_0}r^{q_t}$ by
+\eqref{Dmoment}. The independent new block contributes at most
+$C B_n^{-s}$. Summing, there are $O(1+\log T)$ blocks with
+$t^2n\le T$ and a geometric tail after them. This gives
+\eqref{latebound}.
+\end{proof}
+
+The factor from survival to the left endpoint in \eqref{twosides}
+cancels the power of $\sqrt n$ in the future survival cost.
+Estimating only the latter would lose a power of $t\sqrt n$
+and would require extra moments.
+
+\section{A Brownian coefficient at the face}\label{coeff}
+
+For $Z_l^b=y+B_l+lb$ let $\sigma_G$ denote the first exit time
+from $G$ in continuous time. Define
+\begin{equation}\label{W}
+ W_{b,T}(y)=\E_y^b[u_D(Z_T^b)\one_{\{\sigma_K>T\}}],\qquad
+ W_b(y)=\lim_{T\to\infty} W_{b,T}(y).
+\end{equation}
+The function $u_D$ is invariant along $L$. Indeed, $F_c^D$ has
+this invariance and \eqref{small} transfers it to $u_D$.
+Consequently $u_D$ is harmonic for Brownian motion with drift
+$b\in L$ killed on leaving $D$. Since $K\subset D$, the quantities
+$W_{b,T}$ decrease with $T$ and lie between zero and $u_D$.
+By the Markov property and dominated convergence,
+\begin{equation}\label{Wharm}
+ W_b(y)=\int_K e^{\ip{b}{w-y}-|b|^2/2}
+              p_K(1,y,w) W_b(w)\dd w .
+\end{equation}
+
+\begin{lemma}\label{limitface}
+The function $W_b$ is continuous with its zero extension and strictly
+positive in $K$. For $H=k_q u_D(c)$, locally uniformly in $y$,
+\begin{equation}\label{walkW}
+ r^{-q_t}Q_t^K(y/t)\longrightarrow H W_b(y).
+\end{equation}
+For any $a_r\to b$ with $\Pi a_r/r\to c$ we also have
+\begin{equation}\label{brownW}
+ r^{-q} F_{a_r}^K(y)\longrightarrow H W_b(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $T$ the first probability in \eqref{latebound} from $y/t$
+equals
+\[
+ \E_{y/t}^t[\one_{\{\tau_K>N\}}Q_t^D(X_N)].
+\]
+After division by $r^{q_t}$ it tends to $H W_{b,T}(y)$ by
+\eqref{Dmacro} and the finite-time convergence used in
+\eqref{macint}. Indeed the normalized terminal function is bounded
+by $C(1+|tX_N|^{q_+})$ by \eqref{Dglobal}. The $s$-th moments
+of $tX_N$ are bounded for fixed $T$ and bounded $y$ by \eqref{ros}.
+The argument works along every convergent sequence of starting
+points, including at the boundary. The same path argument gives
+continuity of $W_{b,T}$. Comparing two fixed horizons by
+\eqref{latebound} and then passing to the limit gives local uniform
+convergence of $W_{b,T}$ to $W_b$ and proves \eqref{walkW}.
+
+For the Brownian statement set $c_r=\Pi a_r/r$. Then
+$F_{a_r}^D(w)=F_{c_r}^D(rw)$ by scaling and translation along $L$.
+By \eqref{small}, $r^{-q}F_{a_r}^D(w)\le C |w|^q$ and this function
+converges locally uniformly to $H u_D(w)$. The fixed-horizon
+comparison follows as above. To estimate late violations, on each
+interval $[n,2n]$ with $n=2^j T$ a nonactive constraint can fail
+only if $\sup_{l\le2n}|B_l|\ge c_1 n$. By the Markov property at
+$2n$, the contribution after division by $r^q$ is bounded by
+\[
+ C\E[|y+B_{2n}+2na_r|^q\one_{\{\sup_{l\le2n}|B_l|\ge c_1n\}}]
+ \le C(1+|y|+n)^q e^{-c_2 n}.
+\]
+Summation proves \eqref{brownW}.
+
+For positivity fix $y\in K$ and start at $y+Rb$, $R\ge1$.
+The value $u_D(y+Rb)=u_D(y)>0$ is unchanged.
+For integer $T$ the difference $u_D(y)-W_{b,T}(y+Rb)$ is the
+terminal $D$-harmonic weight on paths surviving in $D$ that violate
+a nonactive constraint. On $[n,n+1]$ this requires
+$\sup_{l\le n+1}|B_l|\ge c_3(R+n)$.
+For each such event use $D$-harmonicity to bring the terminal
+weight back to $n+1$, then drop prior survival. As $u_D$ is
+invariant along $L$, the contribution is at most
+\[
+ C_y(1+n)^{q/2}\exp\{-c_4(R+n)^2/(n+1)\}.
+\]
+The sum over $n\ge0$ tends to zero with $R\to\infty$. Thus $W_b$
+is positive somewhere. Continuity and the strictly positive interior
+kernel in \eqref{Wharm} propagate positivity throughout $K$.
+\end{proof}
+
+\begin{lemma}\label{both}
+With
+\begin{equation}\label{B}
+ B_K(b)=\int_K u_K(w)g(w-b)W_b(w)\dd w\in(0,\infty),
+\end{equation}
+we have \eqref{angular} and, locally uniformly in $y$,
+\begin{equation}\label{Wsmall}
+ \lambda^{-p}W_b(\lambda y)\longrightarrow k_p B_K(b)u_K(y),
+ \qquad W_b(y)\le C |y|^p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{harm}, kernel symmetry and \eqref{bridge},
+\[
+ u_K(a_r)=\int_K u_K(w)g(w-a_r)F_{a_r}^K(w)\dd w .
+\]
+Use \eqref{brownW} and $r^{-q}F_{a_r}^K(w)\le C|w|^q$ to obtain
+$r^{-q}u_K(a_r)\to H B_K(b)$. Take $a_r=\mu_t/t$ along the given
+sequence and use homogeneity. This proves \eqref{angular}.
+
+Conversely, use \eqref{Wharm} at $\lambda y$. For fixed $w\in K$,
+\[
+ p_K(1,\lambda y,w)
+   =g(w-\lambda y)F_w^K(\lambda y)
+   =g(w-\lambda y)F_y^K(\lambda w)
+\]
+for $y\in K$, by symmetry and scaling. The first representation
+gives the locally uniform limit after division by $\lambda^p$,
+by \eqref{small}. To dominate the second, for bounded $y$ choose
+a single $y_0$ with $y_0-y\in K$ for all such $y$. Then
+$\lambda^{-p}F_y^K(\lambda w)\le\lambda^{-p}F_{y_0}^K(\lambda w)
+\le C|w|^p$ by cone addition. Gaussian decay absorbs the polynomial
+bounds uniformly. Since $e^{\ip b w-|b|^2/2}g(w)=g(w-b)$,
+dominated convergence yields exactly the integral in \eqref{B}.
+For large $y$ use $W_b\le u_D$ and $q\le p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{face}]
+Apply Lemma~\ref{transfer} at $h=t$ in the fixed cone $K$ with
+$N=n_0$, $l_h=r^{q_t}$ and $J=H W_b$. The global bound follows
+from $Q_t^K\le Q_t^D$ and \eqref{Dglobal}. Lemmas
+\ref{limitface} and \ref{both} verify the remaining kernel hypotheses.
+By \eqref{match} for a fixed starting point,
+\[
+ \PP_x^t(\tau_C=\infty)
+ \sim t^p r^{q_t} k_p V(x)H B_K(b).
+\]
+Comparison with \eqref{angular} proves \eqref{faceformula}.
+\end{proof}
+
+\section{Two examples in the orthant}\label{examples}
+
+We use the positive orthant in dimension three. Here
+$u_K(y)=c_3 y_1y_2y_3$ inside $K$ and $p=3$. Integrating the
+squared product against a Gaussian in polar coordinates gives
+$c_3^{-2}=2^{-2}\Gamma(3/2)^3/\Gamma(9/2)$, so $k_3 c_3^2=8$.
+Our centered law $\pi_0$ has independent coordinates with
+probabilities $(1/4,1/2,1/4)$ on $(-1,0,1)$. Then $A=\sqrt2 I$.
+Since the coordinates are centered and cannot jump over zero from
+a positive integer, the product itself is killed harmonic and
+$V(x)=u_K(\sqrt2 x)$.
+
+\subsection{Merely bounding the critical moment}
+
+\begin{proposition}\label{rare}
+In dimension three the conclusion of Theorem~\ref{interior} can fail
+under a uniformly bounded third moment in place of uniform integrability,
+even for transition probabilities twice right-differentiable at zero.
+\end{proposition}
+\begin{proof}
+For small $t>0$ let the ordinary step have independent coordinates
+with probabilities $1/4-t/2,1/2,1/4+t/2$ on $-1,0,1$. Independently
+on each step, with probability $100t^3$ replace the entire step by
+$(M,M,M)$, where $M=\lceil1/t\rceil$. At $t=0$ take $\pi_0$.
+For any fixed step vector its probability agrees near zero with a
+polynomial. Every killed chain is irreducible. The mean in each
+coordinate is $t+O(t^2)$, the covariance is $I/2+O(t)$ and the
+third absolute moments are bounded. They are not uniformly integrable
+because $t^3M^3\to1$.
+
+Start at $(1,1,1)$. Formula \eqref{interiorformula} would give
+$64t^3$ as leading term. On the event of a replacement in the first
+step, all subsequent replacements can only increase the path
+coordinatewise relative to the ordinary walk. The ordinary
+one-coordinate probability of avoiding zero from $j$ is
+$1-((1-2t)/(1+2t))^j$, by the gambler's ruin formula with holding.
+Therefore
+\[
+ \liminf_{t\downarrow0}t^{-3}\PP_{(1,1,1)}^t(\tau_C=\infty)
+ \ge100(1-e^{-4})^3>64 .
+\]
+\end{proof}
+
+This obstruction concerns a weakening of the uniform high moment
+assumption in \cite{HR}. It does not contradict their conjecture.
+
+\subsection{An exponentially small transverse drift}
+
+Consider the bounded step law on $\{-1,0,1\}^3$
+\begin{equation}\label{tilt}
+ \pi_t(v)=\pi_0(v)
+ \big[1+2tv_3+2\delta(v_1+v_2)+2\alpha t v_1v_2\big]
+\end{equation}
+with fixed $\alpha\in\R$, $\delta=o(t)$ positive. The expression
+sums to one and all probabilities are positive for small $t$.
+Its mean is $(\delta,\delta,t)$, independent of $\alpha$.
+For the first two coordinates the variances are $1/2-\delta^2$
+and the covariance is $\alpha t/2-\delta^2$.
+The other cross covariances are $-t\delta$, and the third variance
+is $1/2-t^2$. Thus $b=\sqrt2 e_3$, $c=\sqrt2(e_1+e_2)$,
+and $D$ is the product of a quadrant with a line.
+
+The two inward normals of $D_t$ are proportional to $Q_t^{1/2}e_i$,
+$i=1,2$. Their correlation is
+$\rho_t=(\alpha t-2\delta^2)/(1-2\delta^2)$. In the plane orthogonal
+to the free direction the wedge has angle $\arccos(-\rho_t)$.
+The positive homogeneous harmonic function of this wedge, extended
+constantly along the free direction, gives the first spherical mode.
+Consequently
+\[
+ q_t=\frac{\pi}{\arccos(-\rho_t)}
+       =2-\frac{4\alpha}{\pi}t+O(t^2),\qquad q=2 .
+\]
+By Theorem~\ref{face},
+\[
+ \frac{\PP_x^t(\tau_C=\infty)}{64 x_1x_2x_3\,t\delta^2}
+      \sim (\delta/t)^{q_t-2}.
+\]
+For $\delta=t e^{-\ell/t}$, $\ell>0$, the ratio tends to
+$e^{4\alpha\ell/\pi}$. With $\delta=t e^{-1/t^2}$ it tends to
+infinity for $\alpha>0$ and to zero for $\alpha<0$.
+Both choices extend smoothly from the right at zero.
+These walks have the same limiting law and the same entire drift
+curve as $\alpha$ varies. At a polynomial ratio, for instance
+$\delta=t^2$, the multiplier tends to one.
+
+\section{Starting points between the two scales}\label{moving}
+
+We give the transition for starts that grow in an interior direction.
+For this section write $R=|v_t|\to\infty$, $v_t/R\to y\in K$,
+where $v_t$ is the starting point in the coordinates of $K$.
+Put $a=tR$, $e=\delta R$ and $H=k_q u_D(c)$.
+
+\begin{corollary}\label{move}
+Under the assumptions of Theorem~\ref{face}, the following five
+asymptotic equivalents hold in the indicated regimes.
+\[
+ Q_t^K(v_t)\sim
+ \begin{cases}
+ a^p r^{q_t} k_p u_K(y) H B_K(b), & a\to0,\\
+ r^{q_t} H W_b(a_0 y), & a\to a_0\in(0,\infty),\\
+ e^{q_t} H u_D(y), & a\to\infty,\ e\to0,\\
+ F_c^D(e_0 y), & e\to e_0\in(0,\infty),\\
+ 1, & e\to\infty .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+In the first regime use Lemma~\ref{transfer} with $N=\lceil R^2\rceil$,
+$h=t$, $l_h=r^{q_t}$ and the growing-start version of \eqref{match}.
+The second regime is \eqref{walkW}.
+
+In the third regime apply the proof of \eqref{Dmacro} to $D$ with
+initial time $N=\lceil R^2\rceil$ in place of $N_0$. This gives
+$Q_t^D(v_t)\sim e^{q_t}H u_D(y)$. We must show that the loss at
+the other faces is $o(e^{q_t})$. Violation of a nonactive constraint
+at step $k$ requires $|R_k|\ge c_0(R+tk)$, using the notation for
+centered sums from Section~\ref{inactive}. Its probability at any
+time is $O(1/(tR))$ by splitting at $\lceil R/t\rceil$,
+applying the second-moment maximal inequality up to that time,
+then summing over dyadic intervals thereafter.
+
+For violations before $N$, retain future $D$ survival at $N$.
+By \eqref{Dglobal}, after division by $e^{q_t}$ the cost is bounded
+by $C(1+\max_{k\le N}|R_k|/R)^{q_t}$ since $\delta N=O(R)$.
+The normalized maximum has bounded $s$-th moment. By H\"older's
+inequality and $q_t\le q_+<s$, the relative contribution tends to
+zero. For later violations repeat the block proof of
+\eqref{latebound} starting with $[0,N]$ and use $B_n=t\sqrt n$.
+Survival to the left endpoint with the normalized projection
+moment is bounded by $C(\sqrt n/R)^{-q_t}$ for $\delta\sqrt n\le1$
+by \eqref{control} from $N$ in $D_t$. The right endpoint contributes
+$\delta^{q_t}n^{q_t/2}$ as in \eqref{twosides}, so their product
+is $O(e^{q_t})$. For later blocks use survival to the last time
+below $\delta^{-2}$ exactly as before. The total relative loss
+is bounded by $C\sum_{j\ge0}(a2^{j/2})^{-(s-q_+)}=o(1)$.
+
+In the fourth regime use \eqref{macint} in $D_t$ at scale $\delta$
+and the unconditional $O(1/(tR))$ estimate at the other faces.
+In the fifth regime all constraints have initial margins at least
+$c_1 R$ and inward drifts at least $c_2\delta$. The same maximal
+inequality with splitting time $\lceil R/\delta\rceil$ bounds the
+total exit probability by $O(1/(\delta R))$.
+\end{proof}
+
+\section{Slow covariance convergence and the second moment}\label{slow}
+
+\begin{remark}[Covariance convergence without a rate]\label{rate}
+Suppose instead that $\Cov(\xi_t)\to\Sigma$ and a moment of order
+$s>\max(2,p)$ is uniformly bounded. In this remark decrease $s$
+slightly so that \eqref{blockmom} holds and still $s>\max(2,p)$.
+Set $K_t=Q_t^{-1/2}K$, $p_t=p(K_t)$. In \eqref{interiorformula}
+replace $t^p$ by $t^{p_t}$. In \eqref{faceformula} include the
+additional factor $t^{p_t-p}$, and in the first line of
+Corollary~\ref{move} replace $a^p$ by $a^{p_t}$.
+
+Indeed Lemma~\ref{cones} gives $p_t\to p$ and $q_t\to q$,
+so both exponents are eventually below $s$. All second-scale
+arguments used exact standardization. At the first scale apply
+Proposition~\ref{block} to $Q_t^{-1/2}X_n$ in $K_t$, again with
+identity covariance. In fixed finite time the survival indicators
+are exactly those of the original paths in $K$, and the endpoint
+weights $u_{K_t}(Q_t^{-1/2}w)$ converge uniformly on compact sets
+to $u_K(w)$. Thus the matching argument still holds with exponent
+$p_t$. For the macroscopic kernel at an argument $y$, use the
+previous convergence at $Q_t^{1/2}y\to y$ in the fixed coordinates.
+Lemma~\ref{transfer} now yields the claimed powers. In particular,
+an unrestricted error in the covariance cannot in general be
+discarded just because the covariance converges.
+\end{remark}
+
+\subsection*{Sharpness under weak convergence on the lattice}
+
+\begin{proposition}\label{plane}
+For each $p>1$ there is a planar cone of exponent $p$ and a family
+satisfying \eqref{laws} with an interior limiting drift direction
+for which \eqref{interiorformula} fails when uniform integrability
+in \eqref{mom} is replaced by bounded expectation.
+\end{proposition}
+\begin{proof}
+Put $\theta=\pi/p$ and take the wedge of angle $\theta$ bisected by
+$e=(1,1)$, with $x=e$ and $\Sigma=I/2$. The limiting law $\pi$
+has independent coordinates with probabilities $(1/4,1/2,1/4)$
+on $(-1,0,1)$. All our laws give positive mass to the entire
+nine-point support. Consequently the killed walks are irreducible.
+Translate any two points by a large integer multiple of $e$,
+connect their translates by unit coordinate steps deep in the wedge,
+then reverse the translation at the other end. Write
+$C_\theta=k_p V(e)u_K(\sqrt2 e)>0$ for the predicted coefficient
+when the drift is $te+o(t)$.
+
+\smallskip\noindent
+\emph{Wide and right wedges, $1<p\le2$.}
+Fix $\kappa>0$ and write $f=\kappa/\log(1/t)$ for small $t>0$.
+First consider the ordinary law on $\{-1,0,1\}^2$ given by
+\[
+ \pi(v)\big[1+2t(v_1+v_2)+2f v_1v_2
+                 -2f(v_1^2+v_2^2-1)\big].
+\]
+It is positive with mass one. Its mean is $te$, its diagonal
+second moments are $(1-f)/2$ and its mixed moment is $f/2$.
+The covariance eigenvalues parallel and perpendicular to $e$ are
+$1/2-2t^2$ and $1/2-f$. Whitening changes the angle to
+\[
+ \theta_t=2\arctan\left(\sqrt{\frac{1-4t^2}{1-2f}}
+                     \tan(\theta/2)\right)
+          =\theta+f\sin\theta+O(f^2+t^2).
+\]
+Thus $p_t=\pi/\theta_t=p-\beta f+O(f^2+t^2)$ with
+$\beta=\pi\sin\theta/\theta^2>0$. By Remark~\ref{rate} for this
+bounded ordinary family, the probability of infinite survival is
+\[
+ (C_\theta+o(1))t^{p_t}\sim C_\theta e^{\beta\kappa}t^p .
+\]
+
+Now put $M=\lceil t^{-4}\rceil$. At each step independently, with
+probability $\eta=f/(2M^2+f)$ replace an ordinary step by either
+$(M,-M)$ or $(-M,M)$ with equal probabilities. Since
+$\eta M^2=(1-\eta)f/2$, the new second moment matrix is
+$(1-\eta)I/2$. Its covariance is $I/2+O(t^2)$ and the mean is
+$(1-\eta)te$. The logarithmic moment stays bounded since
+$\eta M^2\log(\mathrm e+M)=O(1)$, but its tail does not vanish
+uniformly because this expression tends to $2\kappa$.
+
+Through $m=\lceil t^{-5}\rceil$ steps the probability of any
+replacement is at most $m\eta=O(ft^3)$. For either law the probability
+of an exit after $m$ is at most $C/(mt^2)=O(t^3)$ by the dyadic
+second-moment argument for \eqref{macint}, since the drift has
+distance at least $c_\theta t$ from the complement of the wedge.
+Thus the survival probabilities differ by $o(t^p)$.
+The new law retains the multiplier $e^{\beta\kappa}$ despite satisfying
+\eqref{laws}. In the right wedge $C_{\pi/2}=16$ and $\beta=4/\pi$.
+
+\smallskip\noindent
+\emph{Narrow wedges, $p>2$.}
+Start with probabilities $\pi(v)[1+2t(v_1+v_2)]$, mean $te$ and
+raw second moment matrix $I/2$. Set $M=\lceil1/t\rceil$,
+$\eta=A_0t^p$ with $A_0>0$ fixed. Move mass $\eta M^2/(1-\eta)$
+from the two atoms $e,-e$, equally, to the origin. This is feasible
+since $p>2$. Independently on each step replace the resulting step
+by $Me$ with probability $\eta$. The second moment matrix is
+$(1-\eta)I/2$ by exact cancellation of the rank-one changes.
+The mean is $((1-\eta)t+\eta M)e=te+o(t)$, and the covariance is
+$I/2+O(t^2)$. The $p$-th moments are bounded, with a nonvanishing
+contribution at the escaping atom.
+
+Conditional on a replacement in the first step the new starting point
+in whitened coordinates is $\sqrt2(1+M)e$. Its survival probability
+tends to $F_{\sqrt2 e}^K(\sqrt2 e)>0$ by \eqref{macint}, which
+only needs the path limit and the second-moment tail bound.
+Indeed a uniform $p$-moment with $p>2$ implies \eqref{blockmom}
+at $s=2$, and the path proof of \eqref{macint} uses no cone exponent
+restriction. Thus the lower limit after division by $t^p$ is at
+least $A_0 F_{\sqrt2 e}^K(\sqrt2 e)$. Choose $A_0$ so this exceeds
+$C_\theta$, which depends only on the limiting law and the wedge.
+\end{proof}
+
+The point probabilities in these constructions need not be
+differentiable at zero. Proposition~\ref{plane} separates boundedness
+and uniform integrability for each $p>1$ in the weak convergence
+setting. It does not assert necessity for each family.
+The argument below explains the exception at $p=1$.
+
+\section{The half-space endpoint}\label{half}
+
+If $p=1$, $K$ is a half-space by strict domain monotonicity within
+a supporting half-space. For this case Theorem~\ref{interior}
+holds without \eqref{mom}. Indeed, for any sequence $t\downarrow0$
+with $\mu_t/t\to b\in K$, the second moments converge by \eqref{laws}.
+Together with weak convergence this gives uniform integrability
+of $|Y_t|^2$ along the sequence including the limiting law, by
+truncation. We verify the two changes needed to use $s=2$ without
+the logarithm.
+
+First, $u_K$ is a constant multiple of the positive part of the
+normal coordinate. Stop the linear normal coordinate at exit or
+at the end of the block. In the notation of Section~\ref{single}
+the drift contributes at most $Ch\sqrt m$. The difference between
+the stopped and killed values is bounded by a constant times the
+overshoot. For $l\ge0$, the expected number of visits before
+$m\wedge\sigma$ to normal heights at most $l/\sqrt m$ is bounded by
+\[
+ C\min(m,(1+l)^2).
+\]
+Indeed, for $l\le\sqrt m$ repeat the covering argument of
+Lemma~\ref{visits} with $k=\max(k_0,\lceil l^2\rceil)$.
+For $m\ge k_0$ the starting height in units of $\sqrt k$ unscaled
+steps is at most one and the drift is bounded in those units.
+Choose $k_0$ large enough for the uniform central limit bound,
+which follows by the same subsequence argument using only uniform
+integrability of the second moments. For $l>\sqrt m$ use $m$.
+
+A step with length $l$ can overshoot only from such a visit,
+and by at most $l/\sqrt m$. Integrate over the independent next
+step at each time and interchange the finite sum and integral.
+Thus \eqref{localerr} holds with
+\[
+ e_m=h\sqrt m+m^{-1/2}\E\big[|Y|\min(m,(1+|Y|)^2)\big].
+\]
+For fixed $l$ the sum of $m^{-1/2}l\min(m,(1+l)^2)$ over dyadic
+$m\ge N$ tends to zero uniformly on bounded $l$ and is at most
+$Cl(1+l)$ by splitting at $(1+l)^2$. This proves \eqref{sumerr}
+with some $\eta_N\downarrow0$ by uniform integrability.
+
+Second, Lemma~\ref{noise} still holds since its proof only requires
+uniform integrability of the second moments at $s=2$. In
+\eqref{tailchain} keep the geometric weight $(m/n)^{1/2}$.
+The sum tends uniformly to zero since $b_m\ge c_0R$ and the squares
+of $|U_m|$ are uniformly integrable. This replaces the use of
+\eqref{summable}. All remaining steps of the interior proof apply.
+The centered construction uses the same argument for the single
+law at $t=0$.
+
+\begin{thebibliography}{9}
+
+\bibitem{BS}
+R.~Ba\~nuelos and R.~G.~Smits.
+Brownian motion in cones.
+\emph{Probab. Theory Related Fields} \textbf{108} (1997), 299--319.
+\link{https://www.math.purdue.edu/\string~banuelos/Papers/cones.pdf}{Author manuscript}.
+
+\bibitem{DW}
+D.~Denisov and V.~Wachtel.
+Random walks in cones.
+\emph{Ann. Probab.} \textbf{43} (2015), 992--1044.
+\arx{1110.1254}.
+
+\bibitem{Alt}
+D.~Denisov and V.~Wachtel.
+Alternative constructions of a harmonic function for a random walk
+in a cone. \arx{1805.01437v2}.
+
+\bibitem{Rev}
+D.~Denisov and V.~Wachtel.
+Random walks in cones revisited. \arx{2112.10244v1}.
+
+\bibitem{DRTW}
+J.~Duraj, K.~Raschel, P.~Tarrago and V.~Wachtel.
+Martin boundary of random walks in convex cones.
+\emph{Ann. Henri Lebesgue} \textbf{5} (2022), 559--609.
+\link{https://doi.org/10.5802/ahl.130}{doi:10.5802/ahl.130}.
+
+\bibitem{GR}
+R.~Garbit and K.~Raschel.
+On the exit time from a cone for Brownian motion with drift.
+\emph{Electron. J. Probab.} \textbf{19} (2014), no.~63, 1--27.
+\arx{1311.1459v2}.
+
+\bibitem{Pyr}
+R.~Garbit and K.~Raschel.
+Random walks with drift inside a pyramid: convergence rate for the
+survival probability. \arx{2211.16050v2}.
+
+\bibitem{HR}
+V.~H.~Hoang and K.~Raschel.
+Survival probabilities for random walks in cones: the vanishing-drift
+regime. \arx{2612.30979v1}.
+
+\end{thebibliography}
+\end{document}

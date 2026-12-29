@@ -1,0 +1,254 @@
+\section{One prime per edge}\label{sec:arith}
+
+\subsection{A finite test for rational independence}
+For each length $\ell_e$ encode a rational number $t_e=v_e/q_e$ in
+lowest terms with $q_e>0$. Use the phase
+\begin{equation}\label{eq:phase}
+       Z(t_e)=\frac{1+\ii t_e}{1-\ii t_e}
+             =\frac{q_e+\ii v_e}{q_e-\ii v_e}=e^{\ii d_e\ell_e}.
+\end{equation}
+For $B,a,b$ use $t_e=\tan(\ell_e/2)$ and $d_e=1$. For $c,L$ use
+$t_e=\tan\ell_e$ and $d_e=2$. Inverse tangents take principal values.
+
+\begin{lemma}\label{lem:prime}
+Suppose that for each edge $e$ there is an odd prime $p_e$ and an
+$\iota_e\in\mathbb F_{p_e}$ with $\iota_e^2=-1$. On substituting
+$\ii=\iota_e$ in \eqref{eq:phase}, suppose all denominators $q_f-\iota_e v_f$
+are nonzero and exactly one numerator vanishes, that of $e$. Then the
+lengths together with $\pi$ are linearly independent over $\Q$.
+\end{lemma}
+\begin{proof}
+Clear a putative relation to $\sum n_e\ell_e+n_0\pi=0$ with integral
+coefficients. Exponentiating after multiplication by $2\ii$ gives
+$\prod_e Z(t_e)^{2n_e/d_e}=1$. Move factors with negative exponents
+to the other side before reducing. The resulting equality can be cleared
+over $\mathbb Z[\ii]$ and reduced by $\ii\mapsto\iota_e$. If $n_e\ne0$,
+one side vanishes while the other is a product of nonzero field elements.
+Hence every $n_e=0$ and then $n_0=0$.
+\end{proof}
+
+For $r=s=1$ take an interval of length $\lambda=2\arctan(1/2)$.
+Its first positive eigenvalue $(\pi/\lambda)^2$ is simple, with extrema at
+the two endpoints. The test uses $d=1$ and $(p,\iota)=(5,3)$.
+At frequency one an interval would have length $\pi$, explaining the
+exception in our normalization.
+
+\subsection{A certificate on the five-edge tree}
+For Figure~\ref{fig:tree}, take the following data. The last five columns
+are the values of \eqref{eq:phase} in the field of the indicated row.
+\[
+\begin{array}{c|r|rr|rrrrr}
+ e&t_e&p_e&\iota_e&B&a&b&c&L\\ \hline
+ B&2/5&29&12&0&6&27&28&15\\
+ a&1/11&61&50&31&0&28&25&16\\
+ b&1/4&17&13&5&5&0&10&16\\
+ c&161/435&97&22&46&94&74&0&78\\
+ L&-115/51&41&9&14&10&22&11&0
+\end{array}
+\]
+For instance, $5+12\cdot2=29$ and $5-12\cdot2=-19$ in the first row.
+The half-angle formulas give $h=21/29$, $\sin B=20/29$ and $\tan b=8/15$.
+By \eqref{eq:admit} and \eqref{eq:g}, $\tan c=161/435<8/15$ and $g=465/493$.
+Hence $-(\sin B+g)/h=-115/51$ and $L=\pi+\arctan t_L$.
+
+\subsection{Preparing the general construction}
+Assume $r+s>2$. The free inputs on each branched side are the half-angle
+tangents of $B$ and of all $a,b$. For $t=\tan(u/2)$, we use
+$(\cos u,\sin u)=(1-t^2,2t)/(1+t^2)$. Rational inputs give rational $\tan c$
+and $g$ by \eqref{eq:admit} and \eqref{eq:g}. Write
+$\rho_\sigma=G_\sigma/h_\sigma$, zero on a side without branches.
+By \eqref{eq:matching},
+\[
+ (\cos L,\sin L)=
+ \frac{(\rho_+\rho_--1,\ \rho_++\rho_-)}
+ {\sqrt{(1+\rho_+^2)(1+\rho_-^2)}} .
+\]
+Thus $t_L=(\rho_++\rho_-)/(\rho_+\rho_--1)$ when $\rho_+\rho_-\ne1$.
+Use $L=\arctan t_L$ for product above one and $L=\pi+\arctan t_L$
+for product below one. Equality gives $L=\pi/2$, incompatible with
+independence together with $\pi$. We exclude equality in the lift.
+
+We prescribe the reductions of the free phases
+$w=Z(t_B)$, $x=Z(t_a)$, $y=Z(t_b)$ on a branched side.
+The essential point is to clear the formulas \emph{before} reduction.
+One row has $w=0$. Define
+\begin{equation}\label{eq:polys}
+\begin{aligned}
+ P&=1+w^2, &T&=1-w^2,\\
+ H&=w(x^2-1)(y^2+1), & K&=2w(x^2y^2+1)-2Pxy,\\
+ D&=y(x^2-1), & N&=2wx(y^2+1)-Py(x^2+1).
+\end{aligned}
+\end{equation}
+Here $P,T$ are shared by all forks on this side. Indeed $2wh=P$ and
+$2w\sin B=\ii T$. Substituting the exponential expressions for sine
+and cosine gives $H=4\ii wxy\sin a\cos b$ and
+$K=4wxy(\cos(a+b)-h)$. Thus $\tan c=\ii K/H$ and
+$2wg=\ii N/D$. Put
+\[
+ U=\prod_jD_j,\qquad V=TU+\sum_jN_j\prod_{k\ne j}D_k .
+\]
+Since $2wG=\ii V/U$, the phases to be controlled are
+\begin{equation}\label{eq:cleared}
+ Z(t_c)=\frac{H-K}{H+K},\qquad
+ F_\sigma=e^{-2\ii\phi_\sigma}=\frac{PU+V}{PU-V},\qquad
+ Z(t_L)=F_+F_- .
+\end{equation}
+Set $F_\sigma=1$ on an unbranched side. These are identities over
+$\Q(\ii)$ for the rational data. The middle fraction can be evaluated
+even in a row with $U=0$, provided $PU-V\ne0$.
+
+\subsection{Prescribing the zeros}
+Assign distinct primes $p>7$ congruent to $1$ modulo $4$ to all edges.
+Each row uses its own $\iota^2=-1$ in $\mathbb F_p$. On every branched
+side start with $w=2$ and set all forks to $(x,y)=(\iota,\iota)$.
+Such a fork has $D=-2\iota$, $N=H=0$, $K=4w+2P$ and $Z(t_c)=-1$,
+both at $w=2$ and at $w=0$. An unchanged branched side has
+$V/U=-3$ and $F_\sigma=1/4$.
+
+For one row change only the side containing the target edge. For $L$
+choose the positive side if branched and the negative side otherwise.
+Use the target fork for $a,b,c$ and the first fork for $B,L$. There is
+always such a fork. Set $w$ and the selected pair as in the table.
+All other forks on this side retain $(\iota,\iota)$.
+\begin{equation}\label{eq:rows}
+\begin{array}{c|c|cc|rr|rr|r}
+ \text{target}&w&x&y&H-K&H+K&N&D& V/U\\ \hline
+ B&0&2&1&4&-4&-5&3&-2/3\\
+ a&2&0&2&-14&-6&-10&-2&2\\
+ b&2&2&0&2&10&8&0&\text{--}\\
+ c&2&4/5&1&0&-72/25&-9/5&-9/25&2\\
+ L&2&7/3&1/2&40/3&80/9&-40/9&20/9&-5
+\end{array}
+\end{equation}
+\newpage
+The entries follow by substitution into \eqref{eq:polys}. For $B$,
+$P=1$ and $F_\sigma=1/5$. For $a,c$, $P=5$ and $F_\sigma=7/3$.
+For $b$ the selected $D$ alone vanishes, so $V=8\prod_{k\ne j}D_k\ne0$
+and $F_\sigma=-1$. For $L$, $P=5$ and $F_\sigma=0$ with
+$(PU-V)/U=10$. Thus all denominators in \eqref{eq:cleared} are units
+and exactly the intended edge phase vanishes. Neither the number of
+unchanged forks nor the presence of a second branched side affects this
+test.
+
+\subsection{Simultaneous realization}
+There are enough primes. If $A$ is the product of any finite list of
+primes, each prime divisor of $(2A)^2+1$ is new and admits an element
+of order four. Conversely, for $p\equiv1\bmod4$ pairing inverses in
+$(p-1)!$ gives $(((p-1)/2)!)^2\equiv-1\bmod p$. Use consecutive eligible
+primes and the smaller positive root. Process $+$ before $-$,
+then $L$ last. Within each branched side take $B$ followed by the
+triples $a_j,b_j,c_j$ in order.
+
+Every prescribed free phase $z$ differs from $-1$. Its half-angle tangent
+must satisfy
+\[
+              t\equiv\frac{z-1}{\iota(z+1)}\pmod p,\qquad
+              1-\iota t=\frac{2}{z+1}\ne0\quad\text{in }\mathbb F_p .
+\]
+Let $M$ be the product of the primes. For each coordinate choose a rational
+starting value $t_0$ with denominator coprime to $M$. Use the Chinese
+remainder theorem to choose $0\le R<M$ congruent in every row to the
+prescribed tangent minus $t_0$. For a positive integer $d$ take
+\begin{equation}\label{eq:lift}
+                   t=t_0+\frac{R}{dM+1}.
+\end{equation}
+The increment belongs to $[0,1/d)$ and reduces to $R$ in every row.
+
+For a uniform choice use $d=1000$ and starting values
+$(t_B,t_a,t_b)=(1/2,1/5,1/4)$ on each side and fork. The half-angle
+formulas give $0.59<h\le0.60$ and
+\[
+ \begin{array}{cc}
+ 0.92<\cos a<0.93,&0.38<\sin a<0.39,\\
+ 0.88<\cos b<0.89,&0.47<\sin b<0.48 .
+ \end{array}
+\]
+Thus $0<\cos(a+b)-h<0.06$ and $\sin a\cos b>0.334$, so
+$0<\tan c<0.18<\tan b$. Also $\rho_\sigma\ge\tan B>1$ on each
+branched side. Thus in this box $L<\pi/2$ precisely when both sides
+are branched. This last shortcut is specific to the box.
+
+To pass from \eqref{eq:cleared} to the reduced fractions in
+Lemma~\ref{lem:prime}, write a phase as $A/C=(q+\ii m)/(q-\ii m)$,
+where $A,C$ can be reduced in the given row and $C$ remains nonzero.
+Cross multiplication shows that $q-\iota m=0$ would force
+$q+\iota m=0$. This is impossible for coprime $m,q$ at an odd prime.
+Hence the values agree even if $q$ alone is divisible by $p$. The lemma
+now proves full independence together with $\pi$.
+
+More generally, in any open box of admissible free half-angle tangents
+with $\rho_+\rho_-\ne1$, choose rational starting values inside, skip
+primes dividing their denominators, and take $d$ large enough that adding
+less than $1/d$ stays in the box. This proves density in these parameters.
+It also justifies the arbitrarily large length ratio in the five-edge
+example, since \eqref{eq:admit} is feasible for arbitrarily small $B$.
+
+Even an admissible box meeting $\rho_+\rho_-=1$ contains a smaller
+box avoiding equality. At equality both sides are branched. Holding
+$B,b$ fixed and varying a single handle length gives
+\[
+ \partial_a g=\frac{h-\cos a\cos b}{\sin^2 a}<0
+\]
+by \eqref{eq:admit}. Thus the product cannot be constant there.
+This establishes density on the whole open domain of admissible
+parameters, with no certificate claimed at equality.
+
+\clearpage
+\subsection{Two branched sides with an obtuse central phase}\label{sec:small}
+The sign of the central tangent cannot in general be inferred from
+the number of branches. Take $r=s=2$. On \emph{each} side start with
+\[
+ (t_B,t_a,t_b)=(1/5,1/6,1/32),\quad
+ \tan c=\frac{127}{53196},\quad
+ \rho=\frac{41021}{49200}.
+\]
+Indeed $h=12/13$, $\sin B=5/13$, $(\cos a,\sin a)=(35,12)/37$ and
+$(\cos b,\sin b)=(1023,64)/1025$. Thus $0<\tan c<64/1023=\tan b$,
+and $t_L=-4036466400/737917559$. The symmetric data solve the geometric
+problem but repeat lengths. We now separate the lengths without changing
+the branch of $L$.
+
+Increase each free tangent independently by less than $10^{-6}$.
+Each affected angle changes by at most $2\cdot10^{-6}$, since its
+derivative with respect to its half-angle tangent is at most two.
+The initial value of $\cos(a+b)-h$ is $381/493025$ and the change
+in this quantity is at most $6\cdot10^{-6}$. In particular it remains
+between $0.0007$ and $0.0008$. The same bounds on the individual
+angle changes give
+\[
+\begin{array}{ccc}
+ 0.923<h<0.924,&0.945<\cos a<0.947,&0.998<\cos b<0.999,\\
+ 0.384<\sin B<0.385,&0.324<\sin a<0.325,&0.062<\sin b<0.063 .
+\end{array}
+\]
+Consequently $0<\tan c<0.003<\tan b$ and
+\[
+ 0.8<\rho=\frac{\sin B}{h}+\frac{\cos b-h\cos a}{h\sin a}<0.9
+\]
+on each side. The entire box stays on the side $L>\pi/2$.
+
+Apply \eqref{eq:lift} with $d=10^6$. In the edge order
+$B_+,a_+,b_+,c_+,B_-,a_-,b_-,c_-,L$ the primes and roots are
+\[
+ \begin{array}{c|rrrrrrrrr}
+ p&13&17&29&37&41&53&61&73&89\\
+ \iota&5&4&12&6&9&23&11&27&34
+ \end{array}
+\]
+and $M=204218190496853$. The six least nonnegative residues $R$ are
+\[
+ \begin{array}{c|rrr}
+ &t_B&t_a&t_b\\ \hline
+ +&79941531805106&164544479274704&105598220037572\\
+ -&74577451754532&197101066112382&858679972023
+ \end{array}
+\]
+Equations~\eqref{eq:admit} and \eqref{eq:matching} now determine the
+remaining three lengths. Lemma~\ref{lem:prime} applies to all nine edges.
+
+\paragraph{Offline verification.}
+Run \texttt{python -B -I -S verify.py} beside \texttt{cases.json}.
+The verifier uses only the standard library. It checks the root
+conditions by transferring the tip data, tests the central boundary
+condition and checks every prime and residue directly. It runs
+independently of the generator \texttt{certificate.py}.

@@ -1,0 +1,54 @@
+
+[compare.py]
+Ferudun (5)-(8) versus the section formulas: all scaled moments and both distances match
+absolute lifted determinants before/after one height reflection: 1/16 3/16
+F 2809560369592569376358994133762170 2809560369592569376358994133762171 (strict bounds divided by 10^35)
+F - 9pi/1024 48394951398415162866436472676669 48394951398415162866436472676670 (strict bounds divided by 10^35)
+Sylvester 5, not convex position 6707331311036247087669293784631658 6707331311036247087669293784631659 (strict bounds divided by 10^35)
+4D lift zonoid volume 702390092398142344089748533440542 702390092398142344089748533440543 (strict bounds divided by 10^35)
+E abs(det) 16857362217555416258153964802573022 16857362217555416258153964802573023 (strict bounds divided by 10^35)
+gap lies strictly between 1/2067 and 1/2066
+All numerical bounds are for the written expression, conditional on the geometric identity.
+
+[verify.py]
+51 rational partial fractions verified
+arc terms before and after endpoint substitution: 1372 1263
+z terms, y terms, final terms: 1372 2155 71
+compact period identity checked
+weight, rank, columns 2 8 10
+{'DY': {'Q': Fraction(1, 2)}, 'XD': {'Q': Fraction(1, 6)}}
+weight, rank, columns 3 42 46
+{'XUY': {'QL': Fraction(-1, 1)}}
+weight, rank, columns 4 209 218
+{'XVUY': {'T': Fraction(1, 1), 'R': Fraction(1, 1)}, 'XUUY': {'T': Fraction(1, 2), 'R': Fraction(1, 1)}, 'UVXY+UXUY': {'T': Fraction(3, 2), 'R': Fraction(-1, 1)}}
+cut 8415*P**5/2097152 - 359*P**4/13728 + 1052197*P**3/18036018 + P**2*(80*L**2/1001 - 2085869*L/18036018 - 5169805/6925830912)
+F -678*P/5005 + 9469773/16032016 + (810*L**2/1001 - 18772821*L/16032016 - 15509415/2052098048)/P
+numeric diagnostic 0.0280956036959256937635899413376217034292058758339655461797731935157
+
+[witness.py]
+DY 4 rows verified
+XD 2 rows verified
+XUY 31 rows verified
+XVUY 206 rows verified
+XUUY 206 rows verified
+UVXY+UXUY 206 rows verified
+
+[control.py]
+moments, distance derivatives, cap and angle factors OK
+lower endpoint correction p^2/2160 verified
+alternative outer primitive and finite parts agree with all 71 rows
+
+[rank_test.py]
+rows 932 cols 218
+original, +wrong, +correct, +R [209, 210, 209, 210]
+family sizes [400, 36, 496]
+omitted family, rank, each target and joint row contained 0 179 False
+omitted family, rank, each target and joint row contained 1 205 False
+omitted family, rank, each target and joint row contained 2 135 False
+omitted family, rank, each target and joint row contained None 209 True
+
+[check.py]
+(0.028095603695925693763589941337621703429205875833965546179773193516 + 7.0502827154903112533012491750639080572230079668585306548394093775e-78j)
+absolute difference below 1e-65 (diagnostic)
+
+All six checks passed.

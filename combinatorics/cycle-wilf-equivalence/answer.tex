@@ -1,0 +1,266 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{155mm}
+\setlength{\oddsidemargin}{2mm}
+\setlength{\textheight}{243mm}
+\setlength{\topmargin}{-10mm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cav}{\operatorname{cav}}
+\newcommand{\rc}{\mathrm{rc}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\eqc}{\mathrel{\sim_{\mathrm{cyc}}}}
+\newcommand{\Om}{\mathcal P}
+\begin{document}
+\begin{center}
+{\Large\bfseries Local label reversal and cycle-Wilf equivalence\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+We give an affirmative answer to Question 7.1 of Elizalde, Quail and
+Rombach. A local relabelling on each cycle gives nontrivial equivalences
+in every size at least six. A transfer and cancellation theorem relates
+patterns beginning with an involution to avoidance in a single cycle.
+Two finite enumerations complete the classification in size six.
+\end{abstract}
+
+\section{A pair in size six}
+Write $[n]=\{1,\ldots,n\}$. Throughout, permutations are written in disjoint
+cycles, including fixed points. To restrict a permutation to a set of labels,
+erase the other labels from its cycles, dropping empty cycles. Standardize
+by replacing the remaining labels with their increasing ranks across all
+cycles. The permutation \emph{cycle-contains} a pattern if some restriction
+standardizes to it. Write $\cav_n(\sigma)$ for the number of permutations
+of $[n]$ avoiding $\sigma$ in this sense, and $\sigma\eqc\tau$ for equality
+of these counts for every $n\ge0$ \cite[Defs.~2.1 and 4.1]{EQR}.
+Inversion reverses traversal in every cycle. Reverse-complement ($\rc$)
+replaces each label $i$ by $n+1-i$, preserving traversal. These commuting
+involutions generate the trivial symmetries \cite[Lemma~4.2]{EQR}.
+
+\begin{theorem}\label{first}
+The following patterns are cycle-Wilf equivalent and lie in different
+trivial orbits:
+\[
+ \sigma=(1)(2\,3\,4\,6\,5),\qquad
+ \tau=(1)(2\,3\,6\,5\,4).
+\]
+The equivalence holds separately for every fixed partition of $[n]$
+into cycle supports.
+\end{theorem}
+\begin{proof}
+Fix the support partition. For each block $B$, let $s_B$ be the smallest
+label outside $B$, with value $+\infty$ if there is none. Set
+$U_B=\{x\in B:x>s_B\}$. To realize $\sigma$ with its five-cycle in $B$,
+it is necessary and sufficient that the cyclic order on $U_B$ contain
+$(1\,2\,3\,5\,4)$. Indeed, the singleton must come from another block
+and be smaller than all five chosen labels. Conversely $s_B$ itself
+can serve as the singleton, even if its original cycle was long.
+
+In every block simultaneously, replace the $j$th smallest label of $U_B$
+by the $j$th largest, fixing $B\setminus U_B$. This leaves all supports
+and hence all $U_B$ unchanged, so it is an involution. On each chosen
+five-subset in $U_B$, the image has complementary ranks, sending the
+required order to $(5\,4\,3\,1\,2)=(1\,2\,5\,4\,3)$. This is precisely
+the order for $\tau$. Thus the map exchanges avoidance in both directions.
+
+Finally $\sigma^{-1}=(1)(2\,5\,6\,4\,3)$, and both trivial images involving
+$\rc$ have singleton $6$. None gives $\tau$.
+\end{proof}
+
+\newpage
+\section{Transfer and cancellation}
+For $\gamma\in S_r$ and $\alpha\in S_m$, write $\gamma\oplus\alpha$
+for the disjoint union with all labels of $\alpha$ increased by $r$.
+For a single $m$-cycle $\alpha$ let $a_j(\alpha)$ count the cyclic orders
+on $[j]$ avoiding $\alpha$. Cyclic orders are taken up to rotation only.
+Put $a_0=1$, $h_0=1$ and $h_j=(j-1)!$ for $j>0$, so $h_j$ counts all orders.
+
+\begin{theorem}\label{transfer}
+Let $\gamma$ be any involution, possibly empty, and $\alpha,\beta$ single
+cycles of the same positive length. The following are equivalent:
+\begin{enumerate}
+\item $a_j(\alpha)=a_j(\beta)$ for every $j$.
+\item $\gamma\oplus\alpha$ and $\gamma\oplus\beta$ have equal avoidance
+counts on every support partition, in every size.
+\item $\gamma\oplus\alpha\eqc\gamma\oplus\beta$.
+\end{enumerate}
+In particular $\gamma\oplus\alpha\eqc\gamma\oplus\alpha^\rc$ by an
+explicit support-preserving involution.
+\end{theorem}
+For the empty prefix the counting equivalence also follows by taking formal logarithms in \cite[Lemma~4.5]{EQR}. Here we emphasize the nonempty involution prefix and a single forbidden pattern across cycles.
+\begin{proof}
+In a support partition $\Om$ and for $B\in\Om$, test all $r$-subsets
+outside $B$ for an occurrence of $\gamma$. This test only uses $\Om$:
+the selected labels in each occupied block must be exactly one prescribed
+singleton or pair under increasing standardization, and there is a unique
+cyclic order on either. Let $s_B$ be the least maximum of a successful
+subset, $+\infty$ if none, or $0$ for the empty prefix. Put
+$U_B=B\cap(s_B,\infty)$ and $u_B=|U_B|$.
+
+An occurrence using $B$ for $\alpha$ exists exactly when the order on
+$U_B$ contains $\alpha$. Necessity follows from separation of the two
+label ranges and the impossibility of splitting a cycle by erasure.
+For sufficiency take a minimizing prefix witness. Changes to orders in
+other blocks do not affect this test. Thus local reversal of the labels
+of each $U_B$ proves the last assertion as in Theorem~\ref{first}.
+More generally the avoidance count on $\Om$ is
+\[
+  \prod_{B\in\Om}\frac{h_{|B|}}{h_{u_B}}\,a_{u_B}(\alpha).
+\]
+Indeed every order on $U_B$ has the same number of extensions by relabelling,
+and the choices in distinct blocks are independent. This proves
+$(1)\Rightarrow(2)\Rightarrow(3)$.
+
+Suppose $j$ is the first difference in (1). Then $j\ge m$.
+For $n=r+j$, each $u_B\le j$ since a usable prefix needs $r$ outside
+labels. Equality forces $B$ to consist of the largest $j$ labels and
+the other blocks to be precisely the supports of $\gamma$ on $[r]$.
+For $r>0$ no other block in this partition can attain $j$, and all have
+size at most two. Their unique orders cannot give an occurrence using
+them as the tail: the largest $j$ labels already lie above them, leaving
+fewer than $r$ smaller labels. Thus the exceptional partition contributes
+$a_j(\alpha)-a_j(\beta)$ to the difference, and every other contribution
+vanishes. This contradicts (3), also for $r=0$ when the exceptional
+partition is just one block.
+\end{proof}
+
+\newpage
+\section{Abundance and a limitation}
+For any nonempty involution $\gamma$ and any $m\ge5$, take
+\[
+ \alpha=(1\,2\,\ldots\,(m{-}2)\,\,m\,\,(m{-}1)),\qquad
+ \alpha^\rc=(1\,2\,m\,\,(m{-}1)\,\ldots\,3).
+\]
+These differ at the third position, and $\alpha^{-1}$ starts with
+$1,m-1$. Global reverse-complement moves the unique long cycle to the
+smallest $m$ labels. Thus Theorem~\ref{transfer} gives nontrivial
+equivalences in every total size at least six by taking $r=1$.
+
+In fact for a fixed nonempty $\gamma$ as above, the number of disjoint
+pairs of distinct trivial orbits linked by local complementation of an
+$m$-cycle ($m\ge3$) is
+\[
+ \frac{(m-1)!-f_m-g_m}{4},\qquad
+ (f_m,g_m)=
+ \begin{cases}
+ (0,\,2^t t!) & m=2t+1,\\
+ (2^{t-1}(t-1)!,\,2^{t-1}t!) & m=2t .
+ \end{cases}
+\]
+Indeed, among tails with the long cycle last, only inversion identifies
+two members trivially, and it fixes no such cycle. Write $c(i)=m+1-i$.
+The $f_m$ orders preserved by $c$ require a half-turn: this is impossible
+in odd size, while in even size, anchoring label $1$ leaves $t-1$ antipodal
+pairs to order and orient. The $g_m$ orders sent to their inverse require
+a reflection. In odd size anchor the unique fixed label, leaving $t$ pairs
+to order and orient. In even size anchor $1$ at position zero. Its image
+must be at an odd position, giving $t$ choices for the reflection axis
+and $(t-1)!2^{t-1}$ fillings. These two exceptional sets are disjoint.
+All remaining orders form groups of four under inversion and relabelling
+by $c$. This counts pairs of orbits, without assuming distinct pairs are
+inequivalent.
+
+\begin{proposition}\label{failure}
+For any single $m$-cycle $\rho$, $m\ge3$, let $P=\rho\oplus\rho$,
+$Q=\rho\oplus\rho^{-1}$. Then $\cav_n(P)=\cav_n(Q)$ for $n<3m$, but
+\[
+ \cav_{3m}(P)-\cav_{3m}(Q)=\frac{(2m-1)!}{((m-1)!)^2}.
+\]
+\end{proposition}
+\begin{proof}
+Fix supports and choose independent uniform orders. Draw $A\to B$ for
+distinct blocks when $m$ labels of $A$ lie below $m$ labels of $B$.
+Only blocks of size at least $m$ matter. With only one arrow, inversion
+in its target exchanges the tests, and no arrows give automatic avoidance.
+
+With two opposite arrows, let $A$ contain the smaller of the two
+$m$th smallest labels. Then $A$ has $m$ labels below the $m$th smallest
+of $B$ and $m$ above it. Thus for $n\le3m$ we must have $n=3m$ and
+$B$ consists exactly of the middle $m$ labels. The two orders induced on
+the extreme intervals of $A$ are independent uniform by independent
+relabellings. Put $p=1/(m-1)!$. Each arrow succeeds with probability
+$p^2$. Both succeed with probability $p^3$ for $P$ and zero for $Q$,
+as they impose incompatible orders on $B$ for $Q$.
+
+With three eligible blocks all have size $m$. An arrow now requires
+complete separation. If no block is both source and target, invert all
+targets. Otherwise there are three ordered intervals with all three
+forward arrows. For $P$ at least two orders must be $\rho$, giving
+probability $3p^2-2p^3$. For $Q$, the three events have two compatible
+pairwise intersections of probability $p^3$ and no triple intersection,
+giving the same union probability. Only the unique opposite-arrow
+partition contributes a difference, equal to
+$(2m-1)!(m-1)!\,p^3$.
+\end{proof}
+
+\newpage
+\section{The complete list through size six}
+\begin{theorem}[With finite computation]
+There are $226$ cycle-Wilf classes of patterns in $S_6$. Exactly four
+classes join two distinct trivial orbits. The table gives representatives
+of the joined orbits and their avoidance counts. In smaller positive sizes
+only trivial equivalences occur.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\hline
+First & Second & $n=7$ & $8$ & $9$ & $10$\\ \hline
+$(1)(23465)$ & $(1)(23654)$ &5003&39435&345228&3305832\\
+$(1)(23546)$ & $(1)(24356)$ &5003&39436&345272&3307011\\
+$(1)(23645)$ & $(1)(24365)$ &5003&39439&345397&3310215\\
+$(1)(24536)$ & $(1)(25346)$ &5003&39441&345482&3312433\\ \hline
+\end{tabular}
+\end{center}
+\begin{proof}
+In each row replace $d$ by $8-d$ on the five-cycle of the first pattern;
+in rows two and four also take the inverse. This gives the second pattern,
+so the equalities hold for all $n$ by Theorem~\ref{transfer}.
+For separation compute the set $D_k(\pi)$ of all contained patterns of
+size $k$. Start with $D_k(\pi)=\{\pi\}$ at size $k$. For larger sizes use
+\[
+ D_k(\pi)=\bigcup_{x\in[n]}D_k\bigl(\st(\pi|_{[n]\setminus\{x\}})\bigr).
+\]
+Every retained $k$-set omits at least one label, and successive restrictions
+and increasing standardizations compose. Count each pattern once per host
+in this union and subtract totals from $n!$.
+
+For $k=6$ there are 230 distinct minima under the four trivial operations
+in lexicographic one-line order. Grouping by avoidance counts from size
+seven through $N=7,8,9,10$ gives respectively $8,79,221,226$ distinct
+vectors. Thus the four mergers exhaust all possibilities. For
+$k=1,2,3,4,5$ the numbers of distinct vectors through
+$N=2,3,5,7,8$ are $1,2,4,13,45$, respectively, matching the trivial
+orbit counts, in agreement with \cite[p.~16]{EQR}.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \texttt{python -B classify.py 10} with assertions enabled to obtain 226 signatures at length six through host size ten. The program implements the recurrence on all
+patterns. Both programs use single-point deletion. The alternative \texttt{independent.py} uses literal cycle
+erasures and only the 230 representatives, storing their indicators in
+24-bit lanes since $10!<2^{24}$. To run that check in parts, use
+\texttt{splitcheck.py} with arguments $0,1,2,3,4$ and then \texttt{sum}
+in a fresh directory with both files. All scripts use Python 3.10 or later
+and the standard library. In the classification, only the separation
+step uses enumeration.
+
+\paragraph{Multiplicity is different.}
+For a pattern $\eta$ let $N_\eta(\pi)$ count distinct label subsets
+realizing it. The pair of Theorem~\ref{first} does not have identical
+occurrence distributions. Directly testing the $\binom{8}{6}$ subsets
+in each of the $8!$ hosts (\texttt{attack.py}) gives
+\[
+\sum_{\pi\in S_8}\bigl(z^{N_\sigma(\pi)}-z^{N_\tau(\pi)}\bigr)
+=2z^3(1-z)^2.
+\]
+For example, $(1)(3)(2\,4\,5\,6\,8\,7)$ has five occurrences of $\sigma$,
+whereas its image $(1)(3)(2\,4\,8\,7\,6\,5)$ has four of $\tau$.
+
+\begin{thebibliography}{1}
+\bibitem{EQR} S.~Elizalde, J.~Quail and P.~Rombach,
+\emph{Cycle-avoidance in permutations},
+arXiv:2612.29990v1,
+18 December 2026, especially Question 7.1, p.~32.
+\end{thebibliography}
+\end{document}

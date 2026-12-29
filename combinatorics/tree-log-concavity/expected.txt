@@ -1,0 +1,4 @@
+height tests 1226
+path adjustment tests 100
+frequency tests 65500
+strict inequalities by dyadic example [110, 301, 722, 1601, 3538, 7397, 15482]

@@ -1,0 +1,1405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,url}
+\raggedbottom
+\setlength\textwidth{155mm}
+\setlength\oddsidemargin{2mm}
+\setlength\evensidemargin{2mm}
+\setlength\textheight{237mm}
+\setlength\topmargin{-10mm}
+\setlength\headheight{14pt}
+\setlength\headsep{16pt}
+\setlength\footskip{26pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=9000 \clubpenalty=9000
+\renewcommand{\arraystretch}{1.15}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tor}{\mathbb S^1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\al}{\alpha}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ts}{\tau_*}
+\newcommand{\cert}[1]{\textsf{#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\arsinh}{arsinh}
+\newcommand{\papersection}[2]{%
+  \section[#2]{#2\pdfdest name {#1} xyz}%
+  \pdfoutline goto name {#1} {#2}}
+\begin{document}
+\pdfinfo{/Title (A radial criterion for Becker's quadratic form on three copies of the circle) /Subject (Weighted bound with integer certificates - version 4.1)}
+\pagestyle{myheadings}
+\markright{\small\scshape A radial criterion for the circle quadratic form}
+\begin{center}
+{\LARGE\bfseries A radial criterion for Becker's quadratic form\\[3pt]
+on three copies of the circle\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\thispagestyle{plain}
+\begin{abstract}
+We study a signed quadratic form on three copies of the circle.
+Becker asked whether it is nonnegative for every real square-integrable
+function invariant under independent changes of sign. We reduce this
+question to upper spectral bounds for a family of radial operators.
+A strictly negative test in degree zero forces an exceptional
+direction. Under the spectral bounds it is unique, and subtracting
+a constant from the original function removes it.
+Using the integer enclosures of Section~8, we obtain
+$4Q(f)\ge 155000^{-1}\inf_c\int W|f-c|^2\,d\mu$ for the explicit
+weight $W$ in \eqref{weight}. In particular $Q(f)=0$ exactly for
+constants. No positive uniform bound holds for the unweighted distance.
+The finite tests use integer and rational arithmetic. A phase estimate
+covers all remaining degrees at once.
+\end{abstract}
+
+\papersection{scope}{The problem and the scope of the result}
+Let $\sigma$ be arc length on $\tor\subset\R^2$, $X=(\tor)^3$,
+$\mu=\sigma^{\otimes3}$ and $\Phi(x)=x_1+x_2+x_3$. Put $t(z)=|z|^2-1$.
+Let $V$ be the subspace of $L^2(X,\mu;\C)$ invariant under changing
+the sign of any one coordinate. We consider
+\begin{equation}\label{eq:q}
+ Q(f)=\frac12\iint_{X^2} t(\Phi(x))\,|f(x)-f(y)|^2
+      \delta(\Phi(x)-\Phi(y))\dd\mu(x)\dd\mu(y).
+\end{equation}
+Becker \cite[Conjecture 1.1, p.~2145]{B} asks if this is nonnegative
+for all real $f\in V$. Indeed, changing $y$ to $-y$ in the published
+form (with $\delta(\Phi(x)+\Phi(y))$ and integrand
+$t(\Phi(x))(f(x)^2-f(x)f(y))$), followed by averaging over $x,y$, gives \eqref{eq:q}. Complexification
+adds the forms of the real and imaginary parts.
+Throughout, inner products are conjugate linear in the first variable. No permutation symmetry,
+product structure, sign, support or bandwidth condition is imposed.
+
+\paragraph{Distinction from the extension inequality.}
+For nonnegative even $u\in L^2(\tor)$, testing $f=u^{\otimes3}$ gives
+the assertion of Carneiro, Foschi, Oliveira e Silva and Thiele
+\cite[Conjecture 1.4, (1.8)]{CFOT}. With $Eu(\xi)=\int e^{-i\xi\cdot x}
+u(x)\dd\sigma(x)$, $h=u^2$, $\bar h=(2\pi)^{-1}\int h\dd\sigma$ and
+the trilinear form $\mathcal T$ of \cite[(1.4)]{CFOT}, one has
+\[
+ \frac{C_*^6\|u\|_2^6-\|Eu\|_6^6}{5\pi^2}
+ =\mathcal T(\bar h,\bar h,\bar h)-\mathcal T(h,h,h)+Q(u^{\otimes3}),
+ \qquad C_*=\frac{\|E1\|_6}{\|1\|_2}.
+\]
+This uses the $20$-term identity in \cite[Lemma 1.3]{CFOT}.
+The difference of the two trilinear terms is nonnegative by their
+Theorem 1.2. Wang \cite[Theorem 1.1 and pp.~2--3]{W} proves the sharp
+extension inequality by studying maximizers. Here we use only the statement as
+a point of comparison. The sign of the total
+deficit alone does not determine the sign of its last term.
+Moreover, a test on individual cubes cannot in general be extended to
+their linear span by polarization of inequalities.
+
+\paragraph{Earlier formulations and partial results.}
+Oliveira e Silva, Thiele and Zorin-Kranich \cite[pp.~3--4]{OTZ}
+passed from products to permutation-symmetric arrays of even frequencies.
+Barker, Thiele and Zorin-Kranich \cite[(1), pp.~2 and 12--13]{BTZ}
+report a computer-assisted verification for the symmetrized matrices
+with each coordinate frequency of absolute value at most $120$.
+We refer to the corrected computation in their fifth preprint version
+(see also p.~4, footnote~1). Section~2 below explains why permutation
+averaging suffices.
+Negro, Oliveira e Silva and Thiele \cite[Section~2, pp.~7--9]{NOT}
+had already formulated the three-variable question. We follow the sign
+of their (17) and Becker's formulation. The two-input definition of
+$\Lambda$ on p.~8 of that preprint reverses this sign.
+Appendix~\ref{app:sign} gives a direct test.
+
+Becker \cite[Theorem 1.2]{B} proves positivity for support within distance
+$1/20$ of the diagonal line modulo $\pi\Z^3$ in angle coordinates,
+also allowing addition of a constant. We use the simultaneous rotation
+decomposition of \cite[Section 3.1]{B} after passing to functions of a
+planar sum. A bound on the total angular degree leaves the coordinate
+frequencies unrestricted. Even degree zero contains $(2j,-2j,0)$
+for arbitrarily large $j$.
+
+\paragraph{Reading guide.}
+Theorem~\ref{main} in Section~4 is the analytic implication.
+The key step is to average over the four sign choices, reduce a positive
+variance weight and retain only a second moment on the negative branch.
+This produces an auxiliary operator on functions of a planar sum.
+Its spectrum need not agree with that of the original form.
+The conditional mean may even vanish for a nonzero input.
+Inequality~\eqref{variance} controls that input as well.
+Sections~5--7 bound entire cells by inequalities valid between nodes.
+Section~8 combines the tests in Corollary~\ref{conditional}.
+Appendix~\ref{app:replay} specifies the data and replay procedure.
+
+\papersection{signs}{Four sign choices and scalar bounds}
+Write $\rho(|z|)\dd z=\Phi_\#\mu$. Use the notation
+\[
+ \K(b)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{\cos^2\theta+b\sin^2\theta}},
+ \quad A(y)=(1+y)^3(3-y),\quad C(y)=(1-y)^3(3+y).
+\]
+Thus $\K(b)$ uses the complementary parameter, corresponding to
+modulus $\sqrt{1-b}$ in \cite[(6.2), p.~2156]{B}. That formula gives
+\begin{equation}\label{rho}
+ \rho(x)=\frac4{\sqrt x}\K\left(\frac{(x-1)^3(3+x)}{16x}\right)
+ \quad(1<x\le3),\qquad
+ \rho(y)=\frac{16}{\sqrt{A(y)}}\K\left(\frac{C(y)}{A(y)}\right)
+ \quad(0\le y<1).
+\end{equation}
+The density is zero beyond $3$. The logarithmic singularity at $1$
+is harmless after multiplication by $t$ \cite[Lemma 6.1]{B}.
+For completeness we derive the normalization. Two independent
+arc lengths pushed to the sum radius $R$ and angle $\theta$ give
+$4\dd R\dd\theta/\sqrt{4-R^2}$ by the two preimages of the absolute
+cosine of the half-angle difference. The area density is therefore
+$4/(R\sqrt{4-R^2})$. Convolve with one more arc length at radius
+$0<y<3$ away from $1$. Write $c=(1-y)^2$, $m=\min(4,(1+y)^2)$,
+$M=\max(4,(1+y)^2)$. Changing the last angle $\phi$ to
+$v=1+y^2-2y\cos\phi$ on both halves gives
+\[
+ \rho(y)=8\int_c^m\frac{\dd v}{\sqrt{v(v-c)(m-v)(M-v)}}
+ =\frac{16}{\sqrt{m(M-c)}}\K\left(\frac{c(M-m)}{m(M-c)}\right).
+\]
+The last substitution is $\sin^2\theta=m(v-c)/(v(m-c))$.
+This yields \eqref{rho}, with one-sided values at $0,3$.
+Splitting the tangent integral at $1,b^{-1/2}$ gives
+$\K(b)\le2+\tfrac12\log(1/b)$ for $0<b\le1$. In particular
+$\rho^2$ is locally integrable. Define
+\[
+ F(v)=v\rho(\sqrt{1+v})\quad(0<v\le8),\qquad
+ G(v)=v\rho(\sqrt{1-v})\quad(0<v\le1),\quad F(0)=G(0)=0.
+\]
+
+\begin{lem}\label{scalar}
+Both $F$ and $G$ are increasing. The function $F(v)/v$ is decreasing.
+For $0\le v\le1$ we have $G(v)\le(8/5)F(v)$.
+\end{lem}
+\begin{proof}
+In the variable $u=\tan\theta$ the measure defining $\K$ is
+$du/\sqrt{(1+u^2)(1+bu^2)}$. It is invariant under
+$u\mapsto1/(\sqrt b\,u)$. The sum of $bu^2/(1+bu^2)$ and its
+transform $1/(1+u^2)$ is at most one for $0<b\le1$. Thus
+$0\le-b\K'(b)/\K(b)\le1/4$ by differentiation.
+Write $x=\sqrt{1+v}$ and $y=\sqrt{1-v}$ when defined, and let
+$b_+,b_-$ be the respective arguments in \eqref{rho}.
+The first increases with $x$, and $b_+/v^3=(x+3)/(16x(1+x)^3)$
+decreases. Hence $F(v)/v$ decreases and
+\[
+ \frac{d\log F}{d\log v}\ge 1-\frac{v}{4(1+v)}-\frac34>0.
+\]
+Since $C/A$ decreases with $y$,
+\[
+ \frac{d}{dy}\log G(1-y^2)
+ \le-\frac{2y}{1-y^2}-\frac14(\log(AC))'
+ =-\frac{y}{2(1-y^2)}+\frac{y}{2(9-y^2)}\le0 .
+\]
+For $0<v\le1$, $b_+/v^3\le1/32$ and
+$b_-/v^3=(3+y)/((3-y)(1+y)^6)\ge1/32$ by monotonicity.
+Thus $G/F\le4\sqrt{x/A(y)}$. For $0<v\le3/4$ we have $x<4/3$
+and $y\ge1/2$. The square of this bound is at most
+$16(4/3)/A(1/2)=1024/405<64/25$.
+At $v=3/4$ we have $13/10<x<4/3$, whence
+$b_+<(1/3)^3(43/13)/16<1/128$. Measuring angle from $\pi/2$ gives
+\[
+ \K(b_+)\ge\arsinh(\pi/(2\sqrt{b_+}))>\log(3\sqrt{128})>7/2,
+\]
+where $e<68/25$ by the exponential series and $(68/25)^7<9\cdot128$.
+Thus $F(3/4)>21\sqrt3/4$. For $3/4\le v\le1$ use
+$G(v)/F(v)\le G(1)/F(3/4)<32\pi/63<8/5$.
+\end{proof}
+
+Let $\Phi_i$ range over $\Phi$ and the three sums obtained by changing
+one sign, and set $t_i=t(\Phi_i)$. The four values sum to eight.
+For each pair we can change signs, permute variables and, if necessary,
+negate a whole sum to obtain $z=x+y+w,\ z'=x+y-w$, with $x,y,w\in\tor$.
+For $R=|x+y|$ and $\phi=\arg w-\arg(x+y)$ the two values are
+$R^2\pm2R\cos\phi$. The other two are
+$4-R^2\pm2\sqrt{4-R^2}\sin\phi$ as an unordered pair.
+Every pair sum belongs to $[0,8]$. The two pair products have opposite
+signs almost everywhere, by factoring out $R^2-4\cos^2\phi$.
+Hence the decreasing rearrangement is $p,q,l,-a$ with
+\[
+ 0<a\le1,\qquad l\ge a,\quad q\le4,\quad q\le8-p=q+l-a\le2q.
+\]
+All these statements ignore only null sets, since the one-sum
+distribution has a density.
+
+Define the reduced weights
+\begin{equation}\label{weight}
+ H(v)=F(\min(v,6(8-v)))\quad(0<v<8),\qquad
+ H_i=H(t_i),\qquad W=\sum_i H_i-G(a),
+\end{equation}
+where $H$ is zero outside $(0,8)$, including at $8$. Only $p$ can be affected by the cut.
+Since $\min(p,6(8-p))\in[q,12q]$, the monotonicities give
+$F(q)\le H(p)\le12F(q)$. They also give
+$F(q)+F(l)-G(a)\ge F(q)-3F(l)/5\ge2F(q)/5$. Therefore
+\begin{equation}\label{compare}
+ W\ge H(p)+2F(q)/5>0,\quad
+ H_i/W\le30/31,\quad \sum_i H_i\le3W .
+\end{equation}
+These are almost everywhere bounds. In particular $W$ is bounded,
+since $F(8)=16\pi/\sqrt3$.
+
+\paragraph{Permutation symmetry.}
+For the permutation average $P$ the conditional mean of $(I-P)f$
+given $\Phi$ is zero. Permutation invariance of the diagonal term,
+then sign averaging, gives
+\[
+ Q(f)-Q(Pf)=\tfrac14\int_X
+ (F(p)+F(q)+F(l)-G(a))|(I-P)f|^2\dd\mu
+ \ge\tfrac14F(8/3)\|(I-P)f\|_2^2.
+\]
+Here $p\ge8/3$, and $F(q)+F(l)-G(a)\ge2F(q)/5$
+by the proof of \eqref{compare}. This explains why testing the symmetrized matrices is
+sufficient at a given bandwidth. The reduction below works directly
+on $V$.
+
+\papersection{radial}{Conditional means and the radial operators}
+Let $\mu_z$ denote the conditional probability on the fiber of $\Phi$.
+The measure with the delta constraint in \eqref{eq:q} is interpreted
+by disintegration as $\rho(|z|)^2\dd z\,d\mu_z(x)d\mu_z(y)$.
+In particular
+\[
+ Q(f)=\int_{\R^2}t(z)\rho(|z|)^2\Var_{\mu_z} f\dd z .
+\]
+Replacing $t$ by $|t|$ bounds the absolute integral by
+$\sup |t|\rho\,\|f\|_2^2$ with the essential supremum on the disk.
+On regular fibers this agrees with the coarea interpretation of the
+delta measure. The critical values of $\Phi$ come from collinear
+triples and lie on circles of radii $1,3$. For a direct regularization,
+the fiber moments of bounded functions times $\rho$ are in planar
+$L^2$. Convolving one such factor with an approximate identity in the
+sum variable gives its $L^2$ limit, hence the stated pairing.
+The absolute bound then extends the fiber form by density.
+There is no trace assumption on $f$.
+For $f\in V$ the conditional means given the four $\Phi_i$ are the
+same function of $z$, and this function is even. This follows by
+measure-preserving sign changes. Denote its restriction to
+$\mathcal A=\{1<|z|<3\}$ by $h_f$.
+
+For even $h\in L^2(\mathcal A,H(t(z))\rho(|z|)\dd z)$ extend by zero
+and set $h_i=h(\Phi_i)$. Define
+\[
+ S(h)=\sum_i\int_X H_i|h_i|^2\dd\mu,\qquad
+ J(f)=\int_X W|f|^2\dd\mu,\qquad
+ \D(h)=S(h)-\int_X\frac{|\sum_i H_i h_i|^2}{W}\dd\mu.
+\]
+The last integral is at most $3S(h)$ by \eqref{compare} and weighted
+Cauchy--Schwarz, even with every $h_i$ replaced by $|h_i|$.
+Thus each cross term is absolutely integrable. In particular
+$S(h_f)<\infty$ by Jensen and boundedness of $H$.
+On positive fibers decrease the variance weight to $H_i$. On negative
+fibers replace the variance by the larger second moment before
+multiplying by the negative weight. Summing the four resulting
+inequalities gives
+\begin{equation}\label{variance}
+ 4Q(f)\ge J(f)-S(h_f),\qquad
+ S(h_f)^2\le J(f)\big(S(h_f)-\D(h_f)\big).
+\end{equation}
+Indeed $S(h_f)=\int_X\bar f\sum_i H_i(h_f)_i\dd\mu$ by conditional
+expectation, giving the second inequality by Cauchy--Schwarz.
+The diagonal part of $\D$ after expansion is
+\begin{equation}\label{diag}
+ A_0(h)=\sum_i\int_X H_i(1-H_i/W)|h_i|^2\dd\mu\ge S(h)/31.
+\end{equation}
+
+\subsection{The law of an ordered pair}
+In the notation $z=x+y+w,\ z'=x+y-w$ put $t=t(z),u=t(z')$.
+The use of $t$ for a scalar coordinate will be clear from the argument.
+Restrict to $t,u>0$. Write
+\[
+ s=t+u,\ d=8-s,\quad Z=8s-(t-u)^2=sd+4tu,\quad
+ K=(sdZ)^{-1/2},\quad \Omega=\{t,u>0,\ s<8\}.
+\]
+Since $R^2=s/2$ and $t-u=4R\cos\phi$, the interior domain is exactly
+$\Omega$. The remaining pair has sum $d$ and product $-dtu/s$.
+Thus, writing its values as $r,-a$, we have $a(a+d)=dtu/s$.
+In particular $a\le tu/s\le\min(t,u)$ and $a\le1$ since
+$dtu/s\le ds/4\le1+d$. We obtain
+\begin{equation}\label{other}
+ a=\tfrac12(\sqrt{d^2+4dtu/s}-d),\qquad r=d+a,\qquad
+ W(t,u)=H(t)+H(u)+H(r)-G(a).
+\end{equation}
+The angle between $z,z'$ up to a sign is
+\[
+ \gamma=\arccos\frac{s-2}{2\sqrt{(1+t)(1+u)}}.
+\]
+Indeed $z\cdot z'=R^2-1$. A whole-sum sign change is immaterial
+for even $h$.
+
+The sum $x+y$ has measure $4\dd R\dd\theta/\sqrt{4-R^2}$,
+$\theta=\arg(x+y)$. This follows by writing its length as twice the
+absolute cosine of the half difference of the two uniform angles.
+Changing to $s$ gives $2\dd s\dd\theta/\sqrt{sd}$. At fixed $s$,
+$|dt/d\phi|=2R|\sin\phi|=\sqrt Z/2$. The two preimages give opposite
+angle differences and equal weights. After integrating $\theta$,
+the ordered pair measure is $16\pi K\dd t\dd u$. For an even integer $D$ and the factor
+$e^{iD(\arg z'-\arg z)}$ one inserts $\cos(D\gamma)$.
+
+Each single positive coordinate has measure $\pi\rho_t\dd t$,
+where $\rho_t=\rho(\sqrt{1+t})$. Given the first positive coordinate,
+exactly two of the remaining three are positive. Their conditional laws
+are interchangeable by first making the distinguished sum all positive,
+then permuting the variables. Hence
+\begin{equation}\label{marg}
+ 16\pi\int_0^{8-t}K(t,u)\dd u=\tfrac23\pi\rho_t
+ \quad\text{for almost every }0<t<8 .
+\end{equation}
+
+\subsection{The operator}
+Set
+\[
+ B(t)=\int_0^{8-t}K(t,u)(1-H(t)/W(t,u))\dd u,\qquad
+ \frac{\rho_t}{744}\le B(t)\le\frac{\rho_t}{24}.
+\]
+These bounds follow from \eqref{compare} and \eqref{marg}. On
+$L^2((0,8),dt)$ define the symmetric kernels, extended by zero off
+$\Omega$. These are measurable kernels, with no continuity requirement
+across the sloping boundary. Set
+\begin{equation}\label{kernel}
+ C_D(t,u)=\frac{2K(t,u)\cos(D\gamma)}{W(t,u)},\qquad
+ T_D(t,u)=\sqrt{\frac{H(t)}{B(t)}}C_D(t,u)\sqrt{\frac{H(u)}{B(u)}} .
+\end{equation}
+These define bounded operators $T_D$ even for real $D$. Indeed with
+Schur weight $\sqrt{HB}$ the absolute row ratio is at most
+$2\int K\dd u/B(t)\le62$, by $H(u)\le W$. Here and below a Schur weight $p$ need only
+be positive and finite almost everywhere. Apply
+$2|v(t)v(u)|\le |v(t)|^2p(u)/p(t)+|v(u)|^2p(t)/p(u)$
+and Tonelli to the absolute kernel. We write $\la_j(T)$
+for the upper min--max levels of a bounded self-adjoint operator.
+By definition $\la_j(T)\le b$ means that $\1_{(b,\infty)}(T)$ has rank at most
+$j-1$. Compactness is unnecessary.
+
+\begin{prop}\label{blocks}
+Write $h(z)=\sum_{D\in2\Z}g_D(t(z))e^{iD\arg z}$ with angular
+coefficients taken using normalized angular measure. Put
+$v_D=\sqrt{HB}\,g_D$. Then
+\[
+ \frac{A_0(h)}{96\pi}=\sum_D\|v_D\|_2^2,\qquad
+ \frac{\D(h)}{96\pi}=\sum_D\ip{v_D}{(I-T_D)v_D}.
+\]
+\end{prop}
+\begin{proof}
+Different degrees are orthogonal under common rotations. For one degree
+the cross terms run over $12$ ordered pairs. The diagonal part can
+also be summed over these pairs, dividing by two because each positive
+coordinate has exactly two positive partners. The respective factors
+are $12\cdot16\pi$ and $12\cdot16\pi/2$. Thus the diagonal integral
+after division by $96\pi$ is $\int HB|g_D|^2$, and the subtracted
+term is $\iint C_D H(t)H(u)\overline{g_D(t)}g_D(u)\dd t\dd u$.
+The bounds for $B$ make $g\mapsto\sqrt{HB}\,g$ an isomorphism
+from $L^2(H\rho_t\dd t)$ onto $L^2(dt)$. Boundedness and density
+now give both identities.
+\end{proof}
+
+\papersection{criterion}{The conditional theorem and two limitations}
+\begin{thm}\label{main}
+Suppose for some $0\le\tau\le1$ that
+\begin{equation}\label{goal}
+ \la_2(T_0)\le\tau,\qquad \la_1(T_D)\le\tau
+                 \quad(D=2,4,6,\ldots).
+\end{equation}
+Then every $f\in V$ satisfies
+\begin{equation}\label{gap}
+ 4Q(f)\ge\frac{1-\tau}{31}
+          \inf_{c\in\C}\int_X W|f-c|^2\dd\mu .
+\end{equation}
+In particular $\tau=1$ suffices for Becker's conjecture.
+If $\tau<1$, equality in $Q(f)\ge0$ holds exactly for constants.
+\end{thm}
+\begin{proof}
+The constant on $\mathcal A$ gives
+$\D(1)=-\int_X(\sum_i H_i)G(a)/W\dd\mu<0$.
+Write $P_0=\1_{(\tau,\infty)}(T_0)$ for the upper spectral projection.
+By Proposition~\ref{blocks},
+$\langle\sqrt{HB},(I-T_0)\sqrt{HB}\rangle<0$.
+Thus the projection above $1$ is nonzero, so $\la_1(T_0)>1$.
+By \eqref{goal} the spectral
+subspace above $\tau$ has dimension one. Any unit vector $e$ in it has
+nonzero inner product with $v_{\rm c}=\sqrt{HB}$, the image of the constant
+in the zero block. Otherwise Proposition~\ref{blocks} would give
+$\D(1)\ge0$.
+
+Subtract the unique constant $c$ from $f$ such that the zero block
+of $h_{f-c}$ in the $v$ coordinates is perpendicular to $e$.
+Explicitly, with $v_0(f)$ denoting the zero block of $h_f$,
+$c=\ip e{v_0(f)}/\ip e{v_{\rm c}}$ and $P_0(v_0(f)-cv_{\rm c})=0$. Indeed the restriction of the common conditional mean of the
+constant $c$ to the annulus equals $c$, so subtracting it changes
+only that block, by $-cv_{\rm c}$.
+The real kernel commutes with complex conjugation, as does its spectral
+projection. We can take $e=P_0 v_{\rm c}/\|P_0 v_{\rm c}\|$ real.
+For real $f$, $v_0(f)$ is real and so is $c$. This argument needs no
+eigenvector assumption on $v_{\rm c}$. Put $f_0=f-c$,
+$h=h_{f_0}$. Since $T_{-D}=T_D$, Proposition~\ref{blocks} gives
+$\D(h)\ge(1-\tau)A_0(h)\ge(1-\tau)S(h)/31$.
+From \eqref{variance} we get $S(h)\le(1-(1-\tau)/31)J(f_0)$,
+also valid if $S(h)=0$. Applying \eqref{variance} again and using
+$Q(f_0)=Q(f)$ gives \eqref{gap}. The constants are closed in
+$L^2(W\dd\mu)$, and $W>0$ almost everywhere. In fact, for $\tau<1$ and $Q(f)=0$
+the chosen $f_0$ already has $J(f_0)=0$, hence $f=c$ almost
+everywhere. Conversely constants
+annihilate every difference in \eqref{eq:q}.
+\end{proof}
+
+\paragraph{The computational split.}
+Set $\ts=4999/5000$. We use three separately checkable hypotheses.
+\begin{align*}
+ \cert{L}:&\quad \la_2(T_0)\le63/64,\qquad
+       \la_1(T_D)\le\ts\quad(D=2,4,\ldots,14),\\
+ \cert{M}(\eta):&\quad \la_1(T_D)\le\eta\quad(D=16,18,\ldots,158),\\
+ \cert{H}:&\quad \|\,|T_D(\cdot,\cdot)|\,\|_{2\to2}\le\ts
+                    \quad (D\in\R,\ |D|\ge160).
+\end{align*}
+Here the absolute value is taken on the kernel. With these assumptions,
+$\tau=\max(\ts,\eta)$ works if $\eta\le1$. In particular
+$\eta\le\ts$ gives $1/155000$ in \eqref{gap}.
+An upper form bound suffices for \cert{M}. No bound on the negative
+spectrum is required. Failure of these tests would not by itself refute
+the conjecture, since we weakened both signs of the variance formula.
+In using \cert{H} one first takes absolute values inside the form,
+$\left|\ip v{T_Dv}\right|\le\ip{|v|}{|T_D|_{\rm kernel}|v|}$.
+The real parameter here belongs to the kernel formula only.
+
+\paragraph{No unweighted gap.}
+Concentration and small spectral values were already discussed in
+\cite[p.~9, (19)]{NOT} and \cite[p.~2146]{B}. The following argument
+does not require an asymptotic formula for any eigenvalue.
+Let $E_b=\{p>8-b\}$ and $f_b=\1_{E_b}$ for $0<b<1$.
+This belongs to $V$ and has total degree zero. Its support has positive measure by continuity
+near three equal points, and measure tending to zero as $b\downarrow0$.
+In the four variance integrals the contribution where $t_i>8-b$
+vanishes, since $f_b=1$ on such a fiber. Drop negative terms and
+bound the remaining variances by second moments. On $E_b$ all other
+positive values are at most $b$. Thus
+\[
+ 4Q(f_b)\le 2F(b)\mu(E_b),\qquad
+ \inf_c\|f_b-c\|_2^2=\mu(E_b)(1-\mu(E_b)/\mu(X)).
+\]
+This precludes any positive uniform lower bound with unweighted
+distance, independently of the computational tests.
+
+\paragraph{Simultaneous evenness alone fails.}
+Identify the circle with the complex unit circle. The function
+$\1_{\{|\Phi|<1/2\}}(1+\Re((x_1x_2x_3)^2))$ is permutation invariant,
+nonnegative and even under simultaneous negation. Its variance is
+positive on a set of sums of positive area. Indeed, the triple
+$(1,\zeta,\zeta^2)$ with $\zeta=e^{2\pi i/3}$ and its rotation by $\pi/6$
+have sum zero and values $2$ and $0$. The sum map is a submersion at
+both triples. In small neighborhoods the two ranges stay separated,
+and local product coordinates give both neighborhoods positive
+conditional mass for almost every sum in a common disk. Only negative
+weights occur on the support, so \eqref{eq:q} is strictly negative.
+
+\papersection{finite}{Certificates for a single mode}
+This section gives two finite tests for bounds on the continuous
+operator. All terminating decimals in the tests are rational numbers.
+The replacement $(F,G,H,W)\mapsto(2/\pi)(F,G,H,W)$ in a test leaves
+$B,T_D$ unchanged and multiplies $C_D$ by $\pi/2$. We use this
+convention in Sections~5 and 6. The density $\rho_t$ in
+\eqref{marg} and the weight in \eqref{gap} always have their original
+normalization.
+
+\subsection{A finite matrix and a continuous remainder}
+Take a partition $I_i$ of $(0,8)$ and a real symmetric matrix $P$.
+Treat $P$ as a step kernel. Require $P_{ij}=0$ unless the whole cell
+pair belongs to $\overline\Omega$. Require the two end rows to be zero.
+Put
+\[
+ w(t)=\frac{1+(8/5)(t/8)^3}{\sqrt{t(8-t)}},\qquad
+ E(t)=\frac1{w(t)}\int_0^8|C_D(t,u)-P(t,u)|H(u)w(u)\dd u .
+\]
+Let $\beta<1$ and suppose $q(t)=E(t)/B(t)<\beta$ almost everywhere.
+For each retained cell (all except the two end cells) supply
+\begin{equation}\label{cellmass}
+ L_i\ge\int_{I_i}\frac{H(t)}{\beta B(t)-E(t)}\dd t,\qquad
+ 0<L_i<\infty .
+\end{equation}
+Use the corresponding submatrix of $P$ in what follows.
+
+\begin{lem}\label{matrix}
+The spectral dimension of $T_D$ above $\beta$ is at most the
+strict negative index of $\operatorname{diag}(1/L_i)-P$.
+If $q\le q_*<\beta$ and
+$M=\operatorname{diag}(\sqrt L)P\operatorname{diag}(\sqrt L)
+\preceq(1-\xi)I$ with $0<\xi<1$, then
+$T_D\preceq (\beta-\xi(\beta-q_*))I$.
+\end{lem}
+\begin{proof}
+With Schur weight $\sqrt{HB}\,w$, symmetry and the weighted
+arithmetic--geometric mean inequality bound the absolute remainder
+form by $\int q|v|^2$. Put $m_i=\int_{I_i}v\sqrt{H/B}$.
+Then
+\[
+ \ip v{T_Dv}\le\int q|v|^2+m^*Pm,\qquad
+ \sum_i|m_i|^2/L_i\le\int(\beta-q)|v|^2 .
+\]
+The latter is Cauchy--Schwarz with \eqref{cellmass}.
+The map to $m$ is injective on every subspace strictly above $\beta$
+and its image is strictly negative for the stated matrix.
+The second assertion follows by bounding $m^*Pm$ by
+$(1-\xi)\sum |m_i|^2/L_i$. No entrywise ordering of indefinite
+matrices is used.
+\end{proof}
+
+\paragraph{One exceptional direction.}
+If $\la_2(T_D)\le\beta$, take a real test $g$, $v=\sqrt{HB}\,g$,
+and define
+\begin{align}
+ R(t)&=B(t)g(t)-\int C_D(t,u)H(u)g(u)\dd u,\nonumber\\
+ J_D&=\int H\left(R^2/B-(1-\beta)gR\right)\dd t
+       =\ip v{(I-T_D)(\beta I-T_D)v}.\label{probe}
+\end{align}
+The equality follows from $(I-T_D)v=\sqrt{H/B}\,R$.
+If $J_D\le-\delta<0$, there must be a spectral point in $(\beta,1)$.
+The spectral projection above $\beta$ then has rank exactly one, so
+that point is $\la_1(T_D)$. If $\|v\|^2\le N$,
+\begin{equation}\label{probe2}
+ 1-\la_1(T_D)\ge\frac{\delta}{(1-\beta)N}.
+\end{equation}
+Indeed the negative contribution to the polynomial form is bounded
+in magnitude by $(1-\la_1)(1-\beta)N$. We apply this only to the
+three positive degrees $4,6,10$.
+
+\subsection{Two matrix checks}
+\paragraph{Low modes.}
+Use $P_{ij}\in2^{-32}\Z$, $L_i=N_i2^{-72}$ with positive integers
+$N_i$. Start with the integer lower bound
+\[
+ \operatorname{diag}(\lfloor2^{152}/N_i\rfloor)-2^{80}P
+ \preceq 2^{80}(\operatorname{diag}(1/L_i)-P).
+\]
+In natural order take a nonzero pivot $s$ with off-diagonal
+column $b$ and remaining block $C$ of size $m$. Count the pivot's
+sign and replace the exact Schur complement by
+$C+\lfloor -bb^T/s\rfloor_{\rm entry}-mI$. This is a lower bound
+because the symmetric fractional-part matrix has absolute row sums
+at most $m$, even for $s<0$. Congruence and induction show that the
+number of negative pivots bounds the required index from above.
+A zero pivot fails this test. For an additional check we independently
+form the mass numerators from the same row intervals, reverse the
+order, use $2^{96}$ in place of $2^{80}$ (hence $2^{168}$ in the
+diagonal numerator), and update by $C-\lfloor bb^T/s\rfloor_{\rm entry}-mI$.
+The same row-sum argument handles this other rounding direction.
+Agreement of the two counts tests implementation consistency. Each
+count on its own is only an upper bound.
+
+\paragraph{Middle modes.}
+Use $\beta=.999$, $P_{ij}=p_{ij}2^{-26}$ and round $\sqrt{L_i}$
+up to $a_i2^{-26}$. For $n_0$ retained cells form the integers
+\[
+ A_{ij}=(2^{44}-2^{34})\1_{i=j}
+            +\lfloor-p_{ij}a_i a_j/2^{34}\rfloor .
+\]
+Supply an integer lower triangular $U$ and verify
+$b_*=\max_{i,j}(|A_{ij}-(UU^T)_{ij}|+1)$.
+The extra unit covers the entrywise floor error.
+Use the enlarged $L_i=(a_i2^{-26})^2$ in $M$ and
+Lemma~\ref{matrix}. By the absolute row sums,
+\[
+ \|2^{44}((1-2^{-10})I-M)-UU^T\|\le n_0 b_*.
+\]
+Thus $\xi=2^{-10}-n_0b_*/2^{44}$ is available in Lemma~\ref{matrix}
+if positive. In particular $q_*\le.869$ and $\xi\ge.00036$ give
+$\la_1(T_D)\le.9989532$. The residual must be subtracted from the
+reserved margin.
+
+\papersection{enclosures}{Enclosing the continuous rows}
+\subsection{Scalar tables and geometry}
+For $a,b>0$ set
+$I(a,b)=\int_0^\infty((x^2+a^2)(x^2+b^2))^{-1/2}\dd x$.
+The substitution $y=x-ab/x$ followed by evenness and rescaling gives
+$I(a,b)=I((a+b)/2,\sqrt{ab})$. Indeed the original denominator is
+$x\sqrt{y^2+(a+b)^2}$ and $dx/x=dy/\sqrt{y^2+4ab}$.
+Since $\K(q)=I(1,\sqrt q)$ and $I(c,c)=\pi/(2c)$, the smaller and larger of the two
+exact iterates bracket the arithmetic--geometric mean and hence give
+two-sided integral bounds. For interval iterates take
+the smaller of the lower endpoints and the larger of the upper
+endpoints. Each update is monotone in both inputs.
+With $x=\sqrt{1+v}$, $y=\sqrt{1-v}$,
+the scaled tables are
+\[
+ F(v)=\frac{4v}{\operatorname{AGM}(\sqrt x,\sqrt{(x-1)^3(3+x)/16})},
+ \qquad
+ G(v)=\frac{16v}{\operatorname{AGM}(\sqrt{A(y)},\sqrt{C(y)})}.
+\]
+Both finite-mode tests use $208$ fractional bits internally and $13$
+outward steps, with the zero argument stored separately. Convergence
+to any prescribed tolerance is unnecessary. Monotonicity gives
+cell bounds between nodes, and the two arguments of the minimum in
+$H$ must each be enclosed before taking their minimum.
+
+In a fine rectangle $[A,B']\times[C,E']$ intersected with $\Omega$,
+bound $s,d,Z$ by interval arithmetic, truncating $d$ below by zero.
+Use monotonicity of $tu/s$ in both coordinates and of the positive root
+of $a(a+d)=dtu/s$ in $d$ and $tu/s$ separately. For $H(r)$ use
+$8-r=s-a$. Write $b=H(u)+H(r)-G(a)$. Lower bounds for $W$ include
+each of the three positive branch weights by \eqref{compare}.
+Bound $b/W$ using $b/(H(t)+b)$ with $b\ge0$. Both implementations
+can safely use the weaker lower bound $1/301$.
+
+\paragraph{Low-mode integer arithmetic.}
+Write $M_0=2^{80}$. In the following formulas all coordinate
+endpoints denote integers in units $1/M_0$. With
+$s_-=A+C$, $s_+=B'+E'$, $d_-=(8M_0-s_+)_+$ and $d_+=8M_0-s_-$,
+the interval for $M_0/\sqrt{sZ}$ has endpoints
+\[
+ \left\lfloor\sqrt{\frac{M_0^5}{s_+(s_+d_++4B'E')}}\right\rfloor,\quad
+ \left\lfloor\sqrt{\frac{M_0^5}{s_-(s_-d_-+4AC)}}\right\rfloor+1.
+\]
+For $M_0 a$ use
+$\lfloor(\sqrt{d_-^2+4d_-AC/s_-}-d_-)/2\rfloor$ below,
+and substitute $d_+,B',E',s_+$ and add one above.
+These operations use $\lfloor\sqrt{\lfloor x\rfloor}\rfloor
+=\lfloor\sqrt x\rfloor$. On a column $[C,E']$ the lower
+bound on $M_0w$ uses the numerator at $C$ and a ceiling on
+$\sqrt{E'(8M_0-C)}$ in the denominator, with the scale restored.
+An upper bound on $M_0 H w$ uses the upper numerator, the upper
+bound for $H$ and a floor on $\sqrt{C(8M_0-E')}$.
+For $C=0$ replace $C$ under this last root by $E'$ as justified by
+\eqref{small} below. Products with uncertain sign always use the
+extremal endpoint for that sign. All step heights have denominator
+$M_0$ and their integrated bounds have denominator $M_0^2$.
+
+\paragraph{Phase enclosure.}
+Let $z=(s-2)/(2\sqrt{(1+t)(1+u)})$. The signs of the two derivatives
+of $z$ are those of $4+t-u$ and $4+u-t$. Thus the largest $z^2$
+occurs at a corner, since both derivatives are positive where $z<0$.
+For the minimum take zero if $s$ crosses $2$ and the upper right corner
+if $s\le2$ throughout. If $s\ge2$ throughout, take
+\[
+ t_*=\operatorname{clip}(C-4,A,B'),\quad
+ u_*=\operatorname{clip}(A-4,C,E').
+\]
+For instance if $A\le C$, decrease the larger coordinate to the
+diagonal or its lower endpoint. On the diagonal $z(t,t)$ increases,
+so a minimum occurs on $u=C$, where the derivative gives $t_*$.
+Interchange variables for $C\le A$. Bounds on the entire rectangle
+are safe on its intersection with the triangle.
+
+The low-degree sweep uses an abbreviated corner test. The two intervals
+are identical or $B'\le C$, and their widths are at most $1/256$.
+Thus $z$ increases in the second variable throughout. When the rectangle
+crosses $s=2$, both coordinates are at most $2+2/256$ throughout and
+both derivatives are positive. The extreme squares are therefore
+bounded above using just $(A,C)$ and $(B',E')$. When $s\le2$ the largest
+square is at $(A,C)$. When $s\ge2$ it suffices to maximize at $u=E'$.
+Take $t=B'$ if $E'-A\le4$, take $t=A$ if $E'-B'\ge4$, and compare
+both endpoints otherwise. In the last case the only interior turning
+point is a minimum.
+
+For $D=2m$ use the Chebyshev polynomial $\mathsf T_m(2z^2-1)$.
+For low modes one can evaluate by doubling and by endpoint values
+together with all intervening critical values. For degrees $3,5,7$
+the positive critical points are $1/2$, the roots in
+$(.309,.310),(.809,.810)$, and those in
+$(.222,.223),(.623,.624),(.900,.901)$, respectively.
+One verifies the brackets by sign changes of the derivatives,
+using $\mathsf T_m'=m\mathsf U_{m-1}$, and counts their reflections.
+The successive critical values from the left alternate from $+1$.
+Here degree refers to $m$. Degree $6$ is a composition of $3$ and $2$.
+For degrees five and seven the derivatives divided by the degree
+are $16x^4-12x^2+1$ and $64x^6-80x^4+24x^2-1$. Round the
+displayed brackets outwards on the $1/M_0$ lattice. Bisect to
+adjacent lattice points, verifying strict opposite signs there
+and disjointness of all reflected intervals. Include the critical
+value whenever the argument enclosure intersects the corresponding
+closed bracket. For $X=M_0 x$, evaluate the floor of
+$M_0\mathsf T_m(X/M_0)$ by signed integer shifts of $160,320,480$
+bits for $m=3,5,7$, respectively, after separating the integer
+linear term. Adding one gives an upper bound even at integral values.
+The integer test uses the exact scaled numerators of
+$\mathsf T_3,\mathsf T_5,\mathsf T_7$ and doubles by $x\mapsto2x^2-1$,
+taking zero for the minimum square on intervals containing zero.
+The symmetric sweep uses $A\le C$ and advances the two ordered rows
+separately, with a counter checking each next column. In particular
+the fourth-degree cosine changes sign within the triangle. Indeed
+$2\mathsf T_4(z)=(4z^2-2-\sqrt2)(4z^2-2+\sqrt2)$ and
+$(t,u)=(1,1),(4,1/2)$ give opposite signs. Its sign cannot be
+fixed when choosing an endpoint.
+
+For the middle test let $R_0=2^{30}$ and use an integer center $c$
+with radius $w_0$ for $R_0(2z^2-1)$, and let $Z_0$ bound the absolute
+value of that scaled variable. At the center start with $R_0,c$ and
+use the recurrence $y_j=\lfloor 2cy_{j-1}/R_0\rfloor-y_{j-2}$.
+Its error relative to $R_0\mathsf T_j(c/R_0)$ is at most $j(j-1)/2$,
+since an error of size one propagates by
+$|\mathsf U_i(x)|\le i+1$ on $[-1,1]$. Add the radius bound
+\[
+ m\min\left(mw_0,\left\lceil
+ \frac{w_0R_0}{\lfloor\sqrt{R_0^2-Z_0^2}\rfloor}\right\rceil\right)
+\]
+using only the first term if the denominator vanishes.
+This follows from $|\mathsf T_m'(x)|\le m\min(m,(1-x^2)^{-1/2})$.
+
+\paragraph{The sloping boundary.}
+Extract the factor $d^{-1/2}$ from every integrand. In the remainder
+this changes $P_{ij}$ to $P_{ij}\sqrt d$ inside the absolute difference.
+A single upper bound on $H(u)w(u)/w(t)$ may multiply the entire
+absolute difference. For step heights $f_j$ at increasing left
+endpoints $u_j$, $f_{-1}=0$, the weighted integral is exactly
+\begin{equation}\label{steps}
+ \int_0^{8-t}\frac{f(u)\dd u}{\sqrt{8-t-u}}
+ =2\sum_j(f_j-f_{j-1})\sqrt{(8-t-u_j)_+}.
+\end{equation}
+Select the root endpoint according to the sign of the increment and
+the direction of the desired bound. This is monotone in each
+increment separately, including when its enclosure crosses zero.
+The final partial cell is included. Indeed integration on a cell
+subtracts its right endpoint root from its left endpoint root. The
+terminal right endpoint gives zero, so telescoping gives \eqref{steps}. For mirrored meshes of $m$ cells,
+row $i$ needs precisely $0\le j<m-i$ in zero-based indexing.
+In the first column use monotonicity of $F(u)/\sqrt u$ near zero,
+proved below. The column ending at $8$ is never needed for interior
+rows. For \eqref{probe} integrate a signed enclosure of $R$, use a
+lower bound on $B$, then take the larger value at the two endpoints
+of the $R$ interval by convexity. Multiply a negative upper bound
+by the lower bound for $H$. Explicitly, on a fine interval of length
+$\Delta$ use the exact rational operations
+\[
+ U=\max_{z\in\{R^-,R^+\}}\left\{z^2/B^--(1-\beta)gz\right\},\quad
+ \left\lceil 2^{60}\Delta\max(UH^-,UH^+)\right\rceil .
+\]
+The second quantity is the contribution to the signed integer sum.
+The coarse mass numerator receives
+$\lceil 2^{72}\Delta H^+/(\beta B^--E^+)\rceil$.
+Here $R^\pm$ bound the entire signed row, computed by enclosing
+$g(t)$ times the diagonal integrand minus $C_D(t,u)H(u)g(u)$
+before applying \eqref{steps}.
+If $b^\pm$ bracket the stripped diagonal and $c^\pm$ bracket
+$\sqrt d\,C_D H(u)$, the lower stripped residual takes the lesser of
+$g_i b^\pm$ minus the greater of $g_j c^\pm$. Use the opposite
+choices above. The subtracted term uses the probe on the column,
+even when the same rectangle contributes to the transposed row.
+
+\subsection{Endpoint estimates shared by the tests}
+Put $b_0=2^{-36}$. For $0<v\le100b_0$,
+\begin{equation}\label{small}
+ \frac{d\log F}{d\log v}>.95,\qquad G(v)\le1.001 F(v).
+\end{equation}
+Indeed $-b\K'(b)\le1/2$ by replacing $\sqrt{1+u^2}$ by $u$ in the
+differentiated tangent integral. Also $\K(b_+)\ge1.5\log(1/v)$
+since $b_+\le v^3$. The derivative is at least
+$1-v/(4(1+v))-1/\log(1/v)>.95$.
+Use $4\sqrt{x/A(y)}$ from Lemma~\ref{scalar} with $x\le1.000001$,
+$y\ge.999999$ for the other bound.
+
+For any positive row weight $g$ define
+\[
+ \mathcal R_D(t;g)=\frac1{B(t)}
+ \int_0^{8-t}\frac{2K H(u)g(u)}{Wg(t)}|\cos(D\gamma)|\dd u .
+\]
+For the finite tests with $g=w$ this equals $E/B$ on the two
+end rows, where $P=0$. We also give the bounds needed for the
+infinite test of Section~7. Suppose on $0<x<\epsilon$ that
+\[
+ L\le\sqrt x\,g(x)\le U,\qquad
+ L'\le\sqrt x\,g(8-x)\le U',\qquad
+ g\le M\quad\text{on }[\epsilon,8-\epsilon].
+\]
+We scale $g$ throughout each row test as indicated in the table.
+\[
+\begin{array}{c|cc|ccccc}
+ g & b & \epsilon& L&U&L'&U'&M\\\hline
+ \sqrt8\,w&2^{-36}&10^{-6}&1&1.001&2.599&2.601&1000\sqrt8\\
+ g_{\infty}&2^{-48}&2^{-20}&.029&.031&.079&.084&200
+\end{array}
+\]
+The first line follows by substitution (on the middle interval
+$w\le2.6/\sqrt{\epsilon(8-\epsilon)}$). The second line is a
+requirement on the supplied test weight.
+
+For $t\le b$ and $100t\le u\le1$ or $100t\le8-u\le1$,
+$W\ge H(u)\ge F(100t)>50F(t)$ by \eqref{small}.
+On the first interval $K\ge.97/(8u)$ by $Z\le8s$.
+On the second, writing $v=8-u$, we have $Z\le8(v+3t)$ and
+$K\ge.97/(8v)$. Hence
+\[
+ B(t)\ge .98\cdot.97\,\log(1/(100b))/4>4.82 .
+\]
+On $u<\epsilon$ use $K\le1/(7(t+u))$ from $Z\ge sd$.
+On $v=8-u<\epsilon$ use $K\le1/(7\sqrt{v(v-t)})$
+from $s\ge7$ and $Z\ge7v$. Elsewhere
+$K\le2/(u(8-u))$, whose middle integral is
+$\frac12\log((8-\epsilon)/\epsilon)<(23/2)\log2<8$. Thus, using $H(u)/W\le1$ and
+$\int_0^\infty z^{-1/2}(1+z)^{-1}\dd z=\pi$,
+\[
+ B(t)\mathcal R_D(t;g)\le
+ \frac{2\pi(U+U')}{7L}+\frac{16 M\sqrt b}{L}<3.58 .
+\]
+For $v=8-t\le b$, both $u,r\le v$ and $u+r=v+a$. By \eqref{small}
+and monotonicity of $F(x)/x$,
+\[
+ \frac{H(u)+H(r)-G(a)}{F(v)}
+ \ge 1+a/v-1.001(a/v)^{.95}>.97,\qquad
+ H(u)\le F(v)\sqrt{u/v}.
+\]
+Here $\max_{[0,1]}(x^{.95}-x)<.02$ by differentiation.
+Pointwise comparison gives $\mathcal R_D\le2U/(.97 L')<.82$.
+Thus both ends cost less than $.82$ in either test.
+
+Finally, in \eqref{probe} the test function vanishes on these
+finite-mode end intervals and has modulus at most one.
+Then $|R|\le2\int K\dd u\le62B$. For $y=\min(t,8-t)<b_0$,
+$H\le600y(1+\log(1/y))$ and $B\le100(1+\log(1/y))/24$.
+Indeed $b_+(x)\ge x^3/1024$ for $x\le6b_0$ with $x$ here denoting
+the argument of $F$. Split the tangent integral at $1$ and
+$1/\sqrt{b_+}$ to obtain $\K(b_+)\le2+\log(1/\sqrt{b_+})$.
+For $t$ close to $8$, use $\rho_t\le\rho_y$.
+The two ends together contribute less than $10^{-8}$, since
+\[
+ 2\cdot62^2\cdot2500\int_0^{b_0} y(1+\log(1/y))^2\dd y<10^{-8}.
+\]
+
+\papersection{tail}{An absolute-kernel certificate for the infinite tail}
+Use the original unscaled weights. Let $D_0=160$, $\ts=.9998$.
+By the symmetric Schur test with weight $\sqrt{HB}\,g_\infty$
+it suffices to prove $\mathcal R_D(t;g_\infty)\le\ts$ almost everywhere
+for every real $|D|\ge D_0$. The weight must be strictly positive,
+obey the second line of the endpoint table and be fixed independently
+of $D$. The certificate specifies $\sqrt t\,g_\infty(t)$ as a positive
+step function in the interior. Put $g=g_\infty$ in this section.
+
+\subsection{Changing variables and paying for oscillation}
+Fix an interior row interval of $t$ and one common lower bound
+$0<g_-\le g(t)$ throughout it. Put
+\[
+ \ell=x^2+(1-x)^2,\quad u=(8-t)x^2/\ell,\quad
+ d=(8-t)(1-x)^2/\ell,\qquad 0<x<1.
+\]
+Then $du/dx=2\sqrt{ud}/\ell$ and
+$\gamma_u=-(4+u-t)/(2(1+u)\sqrt Z)$.
+With $w(u)=\sqrt u\,g(u)$ locally, write
+\begin{align*}
+ f&=\frac{4H(u)w(u)}{\ell\sqrt{sZ}\,Wg_-},&
+ b&=\frac{2\sqrt u\,(H(u)+H(r)-G(a))}{\ell\sqrt{sZ}\,W},&
+ k&=\frac{|4+u-t|\sqrt{ud}}{(1+u)\ell\sqrt Z}.
+\end{align*}
+We have $k=|\gamma_x|$, $B=\int_0^1 b\dd x$ and
+$B\mathcal R_D\le\int_0^1 f|\cos(D\gamma)|\dd x$.
+Enclose $\int(f-\ts b)$ above and deduct a lower bound on
+$\int f(1-|\cos(D\gamma)|)$. The same $g_-$ must be used for both.
+
+For $0\le m\le1-2/\pi$ and any interval of length $z$,
+\begin{equation}\label{fee}
+ \int_I(1-|\cos y|)\dd y\ge mz-
+ 2\left(\sqrt{2m-m^2}-(1-m)\arccos(1-m)\right).
+\end{equation}
+Whole periods have nonnegative excess. The residual loss is at most
+the integral over one period of $(|\cos y|-(1-m))_+$, giving
+\eqref{fee}. Take increments
+\[
+ (c_j)=(5000,11000,11000,9330)/10^5,\qquad
+ (e_j)=(2114,10054,14661,15261)/10^5 .
+\]
+For every prefix, $m=\sum c_j<1-2/\pi$ and $\sum e_j$ bounds the
+fee in \eqref{fee} above. These four comparisons can be checked by
+bisecting $[0,1]$ for $\arccos(1-m)$ with the alternating cosine
+series through degrees 22 and 24. For a positive lower endpoint $L$
+check $(\sum e_j/2+(1-m)L)^2>2m-m^2$.
+Since $e_j/c_j$ increases, the largest of zero and the four
+prefix lines is $\sum_j(c_jz-e_j)_+$.
+
+Separate the monotone branches according to the sign of $4+u-t$.
+Discard the savings on every cell where that sign is uncertain.
+The remaining branches are initial and final intervals since $u$
+increases. On each, supply consecutive step heights $h_i\ge0$
+with $h_i k\le f$ and $\kappa_i\le\int_{\text{cell }i}k\dd x$,
+$\kappa_i\ge0$. Take zero heights on any omitted interior cells.
+Define $\operatorname{inc}(w)=w_1+\sum_i(w_{i+1}-w_i)_+$.
+The savings on each branch are at least
+\begin{equation}\label{credit}
+ \sum_{j=1}^4\max_{C\in\mathcal C}
+ \left[c_j\sum_i\min(C,h_i)\kappa_i
+      -\frac{e_j}{D_0}\operatorname{inc}(\min(C,h))\right]
+\end{equation}
+for any finite set of nonnegative caps containing zero. Indeed, integrate
+over heights of the step function. For each component of a superlevel
+set change variable to $D\gamma$ and apply the positive-part bound above,
+dividing by $|D|$. For increment $j$ retain its linear lower bound
+below a chosen height $C$ and zero above. The integrated number of
+components below $C$ is the initial clipped height plus the positive
+clipped increments. This proves \eqref{credit}, including independent
+choices of cap for each increment. A turn must be charged separately on
+both sides.
+
+\subsection{Finite data sufficient for the test}
+Take the integer scale $Q_0=2^{112}$, with $2^{180}$ for the internal
+AGM bounds. The unscaled table uses
+$16\arctan(1/5)-4\arctan(1/239)=\pi$ and alternating partial sums.
+The interior bins for $\sqrt t\,g(t)$ split each dyadic octave of
+$\min(t,8-t)$ from $2^{-48}$ to $4$ into $2048$ pieces on each side.
+Their positive integer values divided by $Q_0$ are free data.
+At $t<2^{-48}$ use $\lfloor .03Q_0\rfloor/(Q_0\sqrt t)$ for $g(t)$,
+and at $8-t<2^{-48}$ use $.082/\sqrt{8-t}$. In an interior row
+$u\le8-2^{-48}$, so the latter branch is never queried in its integral.
+The finite bin extrema must be checked against the endpoint table.
+For real $t$ use the bin containing $\min(t,8-t)$, left closed
+in that variable, with $4$ assigned to the last left bin.
+The index is nondecreasing in $t$ after reversing the right bins.
+Endpoint bounds on $g$ follow by squaring at bin endpoints.
+
+For a row $I=[n/Q_0,N/Q_0]$, let $c_I$ be the minimum integer
+value $Q_0 w$ over the indicated range of bins, and set
+\[
+ R_I=\lfloor\sqrt{NQ_0}\rfloor+1,\qquad
+ g_-:=c_I/R_I\le (c_I/Q_0)/\sqrt{N/Q_0}\le g(t).
+\]
+This defines one exact rational number. Both the upper integral
+and the lower credit use precisely $R_I/c_I$, even when $NQ_0$
+is a square. Replacing the reciprocal only in the subtracted
+term by a larger rounded value would invalidate the argument.
+
+On each $x$ cell use monotonicity of $x^2/\ell$ and split at $1/2$
+for $\ell$. Enclose $u,d$ separately and use the geometry of
+Section~6. For the upper integral combine the two numerators of
+$f-\ts b$ before division by $\ell\sqrt{sZ}W$, choosing a lower
+denominator for a nonnegative upper numerator, an upper denominator
+otherwise. Obtain $h_i$ by rounding down a lower bound on
+\[
+ f/k=\frac{4H(u)w(u)(1+u)}{\sqrt{sud}\,W g_-|4+u-t|}.
+\]
+A cell meeting a zero of the denominator may always use zero savings.
+Use lower bounds on $k$ times cell lengths for $\kappa_i$.
+
+For clarity let $J=\ell\sqrt{sZ}W$, $P_f=4H(u)w(u)R_I/c_I$,
+$P_b=2\sqrt{u}(W-H(t))$. Choose integers
+$p\ge Q_0^2 P_f$, $0\le c\le Q_0^2 P_b$,
+$0<j_-\le Q_0^4J\le j_+$. With cell length $\Delta/Q_0$ use
+\[
+ z=p-\lfloor9998c/10000\rfloor,\qquad
+ V=\sum\left\lceil\frac{z\Delta Q_0^2}{j(z)}\right\rceil,\qquad
+ L_B=\sum\left\lfloor\frac{c\Delta Q_0^2}{j_+}\right\rfloor ,
+\]
+where $j(z)=j_-$ if $z\ge0$ and $j_+$ otherwise.
+Then $V\ge Q_0\int(f-\ts b)$ and $0<L_B\le Q_0 B$, with
+positivity tested on each row. To obtain $j_\pm$ note that $Z$
+is bounded at scale $Q_0^2$ and the root of the product of the
+integer bounds for $s,Z$ and $Q_0$ represents $\sqrt{sZ}$ at
+scale $Q_0^2$. The other two factors contribute $Q_0^2$.
+In $f/k$, use the lower bounds of $H(u),w(u),1+u$ and the upper
+bounds of $\sqrt{sud},W,|4+u-t|$ with the exact ratio above.
+The root uses the product of three coordinate integers and $Q_0$,
+hence has scale $Q_0^2$. For $k$ use the lower absolute difference
+and lower root of $ud$, with upper denominator. Round $Q_0h_i$
+and $Q_0\kappa_i$ down.
+
+In each branch write $y_i=\min(M,Q_0h_i)$ for integer cap $M$,
+$y_0=0$ before the first cell. Then the two sums used for each
+increment in \eqref{credit} are
+$D_0\sum y_i(Q_0\kappa_i)$ and $Q_0\sum(y_i-y_{i-1})_+$,
+multiplied by $10^5c_j$ and $10^5e_j$, respectively.
+The zero cap is implicit. Appendix~\ref{app:replay} lists the
+twenty-one positive cap parameters. Grouping
+by heights uses $\min(M,h)=h$ below $M$ and $M$ above it.
+For each rise register both ends with opposite signs, since
+clipping preserves their order.
+With $\mathrm{val}\ge Q_0\int(f-\ts b)$ and $\mathrm{budget}$
+a lower bound on the sum of both branch credits multiplied by
+$10^5 D_0 Q_0^2$, the test is
+\[
+ \mathrm{budget}-10^5 D_0Q_0\,\mathrm{val}>0 .
+\]
+It must hold on every row interval of both sides. Failed rows may
+be bisected with no gaps, and the new $x$ grids checked separately.
+The certificate's positive integer indicator divides this difference
+by $10^5D_0 Q_0 L_B/10^9$ and rounds down.
+Its sign suffices. Its size does not give an improved norm bound.
+Taking the essential supremum leaves the non-strict bound $\ts$.
+
+\papersection{record}{Computational record and conclusion}
+The following tables report the three tests for Theorem~\ref{main}.
+For \cert{L} and \cert{M} the scalar tables include the factor $2/\pi$.
+For \cert{H} they use the original density. In either convention the
+operator is the same. The reported comparisons require the enclosures
+to be valid on every stated cell and the implementations to evaluate
+them faithfully. Appendix~\ref{app:replay} distinguishes the required
+calculations from diagnostic checks.
+
+\paragraph{Finite grids.}
+In the two finite tests let $(k,f_0,t_0)$ denote grid parameters.
+The coarse half mesh has the interval $[0,2^{-12}]$, then each octave
+$[2^j,2^{j+1}]$ for $-12\le j\le1$ split into
+$\max(4,\lfloor k/2^{\lfloor\max(0,-j)/2\rfloor}\rfloor)$ intervals.
+The fine half mesh begins with $32$ equal pieces of $[0,2^{-36}]$,
+then splits each octave from $j=-36$ to $1$ into
+$\max(t_0,\lfloor f_0 2^j\rfloor)$ intervals. Reflect both at $4$.
+Each coarse edge must be a fine edge. The two end coarse cells
+are excluded from the matrix throughout.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\hline
+Degrees & $k$ & $f_0$ & $t_0$ & Fine cells & Test\\
+\hline
+$0$ &32&256&32&4160& one pivot allowed at $63/64$\\
+$2,8,12,14$ &32&256&32&4160& no negative pivot at $63/64$\\
+$4,6,10$ &16&512&32&6144& one at $53/64$, then \eqref{probe}\\
+$16,18,\ldots,126$ &32&128&32&3200& residual, order $344$\\
+$128,130,\ldots,318$ &64&256&32&4160& residual, order $648$\\
+$320,322,\ldots,382$ &128&256&64&6336& residual, order $1272$\\ 
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Input \cert{L}.}
+The two data files are finite lists of integers. For each degree
+a record gives $D$, then the entries $2^{32}P_{ij}$ with
+$1\le i\le j\le n-2-i$ in row order (zero-based, $n$ coarse cells),
+then the values $2^{20}g_i$ or an empty list when no probe is needed.
+Reflect the entries and set all unspecified entries to zero.
+No accuracy property of the search for these integers is assumed. The probes are
+rounded to multiples of $2^{-20}$, bounded by one and zeroed in the
+first and last $32$ fine cells. Directed intervals enclose \eqref{steps}
+and the integrand in \eqref{cellmass}. Round each mass increment up
+in units $2^{-72}$. The interior row ratios were below $.768$.
+
+The sweep shares geometry in two groups, $\{0,2,8,12,14\}$ and
+$\{4,6,10\}$. With $m$ fine cells it visits $0\le i<m/2$,
+$\max(i,32)\le j<m-\max(i,32)$. Update row $i$ for $i\ge32$,
+then row $j$ if $i\ne j$. The column check in each interior row
+starts at zero and ends after $m-i$ updates by reflection.
+The numbers of ordered updates per degree are $8\,521\,728$ and
+$18\,680\,800$. This shares $4\,327\,424$ and $9\,439\,200$
+geometric computations respectively. The row-dependent factors,
+step increments, residuals and matrix tests are computed in the
+appropriate orientation for each degree.
+The replay counted one negative pivot for each of $0,4,6,10$ and
+zero for the other four modes. For the probes the reported integers
+give $J_D\le-m/2^{60}+10^{-8}$ and $\|v\|^2\le n/2^{48}$.
+For the latter, on $[x,y]$ inside the mesh use
+$B\le\pi F(x)/(48x)<11F^+(x)/(168x)$ in the scaled convention,
+rounding each contribution up. For the final column compute
+\[
+ U_D=1-\frac{m\,2^{-60}-10^{-8}}{(11/64)n\,2^{-48}}
+\]
+from \eqref{probe2} and round strictly upwards by
+$(1+\lfloor10^6 U_D\rfloor)10^{-6}$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\hline
+$D$&$m$&$n$&strict upper bound\\
+\hline
+4&2106781272294810&2648081106187356&.998870\\
+6&13901617769624564&2724927247588638&.992754\\
+10&33861075463845560&2413552879507317&.980072\\
+\hline
+\end{tabular}
+\end{center}
+For the common threshold $\ts$ one can dispense with the separate
+probe norm computation. Exactly three signs out of four give positive
+$t_i$, so $\pi\int_0^8\rho_t\dd t=3(2\pi)^3/4$. Since $|g|\le1$,
+in the scaled convention
+\[
+ \|v\|^2\le\frac{32}{\sqrt3}\frac{6\pi^2}{24}<46 .
+\]
+All three signed upper bounds, including the two ends, are below
+$-.0017$. This suffices in \eqref{probe2}, since
+$46(11/64)/5000<.0017$. Thus the extra norm check is relevant only
+to the sharper individual bounds.
+
+\paragraph{Sensitivity at degree ten.}
+As a diagnostic, keep the same witnesses and grids and omit the
+bisection of the fifth-degree critical brackets. Using the outward
+thousandth brackets directly gives $m=33861075432933024$ for
+$D=10$, with the same $n$ and the same rounded strict spectral
+bound. The primary table uses the narrow brackets throughout.
+
+\paragraph{Two rounding checks on the same intervals.}
+For each row write $\Delta=\delta/M_0$, $H^\pm=h^\pm/M_0$,
+$g_i=a/2^{20}$, and let $b,e,r^\pm$ denote $M_0^2$ times
+$B^-,E^+,R^\pm$. Put $T=2^{20}$ and $k=64\beta$.
+The second implementation of the row sums uses
+\[
+ \left\lceil\frac{2^{78}\delta h^+}{kb-64e}\right\rceil,\qquad
+ \left\lceil\frac{2^{60}\delta
+  \max_{r,h}rh(64Tr-11ab)}{64TbM_0^4}\right\rceil,
+\]
+for the mass and signed probe numerators respectively, taking all
+four endpoint pairs $(r,h)$ in the second expression. The norm
+numerator is accumulated as
+$\lceil 2^{48}11\delta h^+a^2f/(168xM_0^2T^2)\rceil$ with $x$
+the integer left endpoint and $f=M_0 F^+(x/M_0)$.
+These follow by clearing denominators before taking each ceiling.
+All coarse numerators, both probe totals and both inertia counts
+must agree with the direct run. The two tests share the same interval bounds on the continuous
+rows, so their agreement does not verify the geometry.
+
+A rounding pitfall illustrates why
+we compute the signed endpoint expressions as fractions.
+Let $\downarrow$ and $\uparrow$ denote rounding to nearest binary64
+(ties to even) followed by one step toward the indicated infinity.
+With
+\[
+ g=\frac{210271}{1048576},\quad
+ z=-\frac{6341879394205695}{288230376151711744},\quad
+ b=\frac{7856436152729599}{2251799813685248},\qquad a=11g/64 ,
+\]
+the expression
+$\uparrow(\uparrow(\uparrow(z^2)/b)-\downarrow(\downarrow(a)z))$
+is strictly \emph{below} $z^2/b-az$. The negative factor reverses
+the inner rounding. The rational simulation in \texttt{checks.py}
+reproduces the deficit. No conclusion rests on this discarded rule.
+The verification starts from fixed integer witnesses and source code.
+It does not run an optimization procedure, load state snapshots or use
+floating-point quadrature.
+
+\paragraph{Input \cert{M}.}
+We use $72$ even degrees from $16$ through $158$ and additionally
+check $112$ even degrees from $160$ through $382$ as an overlap.
+The row integrals are rounded outwards at scale $2^{56}$ after
+accumulating the signed step increments. With geometric scale $2^{54}$,
+a fine interval of width $\Delta$ and an integer lower bound
+$b_i>0$ on $2^{56}(\beta B-E)$ contributes at most
+$\lceil(2^{54}\Delta)(2^{54}H^+)/b_i\rceil$ units of $2^{-52}$
+to the coarse mass. Take the upper integer square root of the sum
+as $a_i$. The table lists separate maxima, which need not occur in the same row.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\hline
+Even degrees& Interior ratio (ppm)& $n_0b_*$\\
+\hline
+$16$--$126$&782221&2927820808\\
+$128$--$158$&767452&5431741416\\
+$160$--$318$&868445&5498992800\\
+$320$--$382$&737839&10679181576\\
+\hline
+\end{tabular}
+\end{center}
+The hypotheses in Section~5 hold including the $.82$ endpoint
+allowance. In the primary range the weakest resulting upper bound
+occurs at $144$, and in the overlap at $366$. The overlap supplies
+an upper spectral bound only. It cannot replace \cert{H} beyond $382$
+or imply an absolute-kernel bound.
+The Rust verifier uses checked arithmetic, with signed right shifts
+for floors at powers of two. The Cholesky proposal itself can use
+truncation toward zero because its residual is checked by multiplication.
+
+\paragraph{Input \cert{H}.}
+The following counts include both sides. The octave intervals refer
+to $\min(t,8-t)$. The last column lists the smallest positive integer
+indicator in each group.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Range&Initial rows&Final rows&Integration cells&Minimum\\
+\hline
+$[2^{-48},2^{-9}]$&1248&1248&950976&170677643\\
+$[2^{-9},2^{-3}]$&1152&2455&11338382&16597\\
+$[2^{-3},1]$&4416&4416&34427136&480199\\
+$[1,4]$&3712&3873&40579516&1592\\
+\hline
+\end{tabular}
+\end{center}
+The four grids use $(n,m)=(16,20),(96,96),(736,736),(928,928)$,
+with $n$ initial row intervals per octave per side.
+For the $x$ grid at bisection depth $j$ start at zero, divide each
+octave $[2^i,2^{i+1}]$, $-30\le i\le-2$, into
+$\max(12,\lfloor m2^j/2^{\max(0,-i-5)}\rfloor)$ pieces,
+include $1/2$ and reflect. Grid points are rounded down at scale
+$Q_0$ before reflection. Bisection uses one shared integer midpoint.
+The maximum permitted depth is four. The replay used integer
+arithmetic across the entire interior.
+Each batch must have a unique key and verified coverage of its initial
+intervals by all leaves, with positive indicators. This is an
+all-frequency phase estimate, independent of any frequency sampling.
+
+\paragraph{Sensitivity check.}
+For each section and side we selected the least two indicators
+among the batch minima. A second summation over all caps on
+these $16$ rows reproduced the four-increment results. On the
+row giving $1592$, using just the last prefix in \eqref{fee} gives
+$-1362388$ and retaining the second and last prefixes gives
+$-333786$, on the same mesh and with the same caps. Thus these
+simplifications do not certify this row. This check shares the
+scalar tables and does not enter the proof.
+
+\begin{cor}[Computer-assisted bound for the original form]\label{conditional}
+With the original
+weight \eqref{weight}, every $f\in V$ satisfies
+\[
+ 4Q(f)\ge \frac1{155000}\inf_{c\in\C}\int_X W|f-c|^2\dd\mu .
+\]
+In particular $Q(f)\ge0$, and $Q(f)=0$ if and only if $f$ is
+constant almost everywhere. For real $f$ the nonnegativity assertion
+is \cite[Conjecture 1.1]{B} for the space defined above.
+\end{cor}
+\begin{proof}
+The integer computations reported above verify \cert{L},
+\cert{M} through $158$ and \cert{H} on the stated domains.
+The checks were rerun from source, with the procedure in
+Appendix~\ref{app:replay}. The second run uses the same enclosure
+code and is not an independent implementation of all the integrals.
+Lemma~\ref{matrix} and the low-mode pivots bound $\la_2(T_0)$
+and the upper levels of $2,8,12,14$ by $63/64$.
+For $4,6,10$ the pivot count bounds only the second level by
+$53/64$ before \eqref{probe2}. The three signed tests then
+give the stated strict first-level bounds. For $16$ through $158$
+use the residual estimate in Section~5. For $160$ and above
+use the absolute-kernel estimate of Section~7, with both endpoint
+intervals from Section~6. Therefore \eqref{goal} holds with
+$\tau=\ts$ and Theorem~\ref{main} applies.
+\end{proof}
+
+\appendix
+\papersection{signcheck}{A sign check for the earlier formulation}\label{app:sign}
+Use $d\Sigma=\delta(\sum_{i=1}^6x_i)\prod_i d\sigma(x_i)$ and
+write $x_i=e^{i\theta_i}$. On pp.~7--8 of \cite{NOT}, Conjecture~1
+uses the difference $\Lambda(f^2,1)-\Lambda(f,f)$.
+The sign of the weight on p.~8 is opposite to that in (17) on
+p.~7. This matters even at coordinate bandwidth two.
+Take $f(x_1,x_2,x_3)=\cos(2\theta_1)-\cos(2\theta_2)$.
+It belongs to $V$. Exchanging $x_1,x_2$ kills the cross term.
+With $s=x_1+x_2$, average $|s|^2+2s\cdot x_3$ over the four
+interchangeable coordinates $x_3,\ldots,x_6$. Their sum is $-s$,
+so in the sign convention of \eqref{eq:q},
+\[
+ Q(f)=\tfrac12\int f^2|s|^2\dd\Sigma>0.
+\]
+Indeed the marginal of $(x_1,x_2)$ has density
+$\sigma^{*4}(-s)$ with respect to the two arc lengths. This is
+positive almost everywhere for $0<|s|<2$ by convolving the two-circle
+density of Section~2 with itself. Thus the reversed sign fails this
+test, independently of any positive measure normalization. Our
+observation concerns the cited preprint only.
+
+\clearpage
+\papersection{replay}{Reproducing the finite checks}\label{app:replay}
+\subsection{Scalar grids and clipping parameters}
+An octave $j$ means $[2^j,2^{j+1})$, subdivided uniformly.
+The table gives the number of pieces per octave, before the small-node
+adjustment below. Adjoin $0$ and the terminal point $8$ for $F$ or
+$1$ for $G$. For $G$ omit the octaves with $j\ge0$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrll@{}}
+\hline
+Test & First $j$ & AGM bits & Output bits & Octave counts & Breaks\\
+\hline
+\cert{L}&$-68$&208&80&$128,1024,8192$&$-16,-7$\\
+\cert{M}&$-54$&208&54&$128,1024,8192$&$-16,-7$\\
+\cert{H}&$-84$&180&112&$32,256,4096$&$-50,-10$\\
+\hline
+\end{tabular}
+\end{center}
+At a break use the new count from that octave onward.
+For \cert{M} replace a count $N$ by $\min(N,2^{j+54})$.
+Its five-column binary stream stores the two $G$ bounds at $1$
+for coordinates above $1$. Only distinct positive arguments are
+counted below. Each primary table uses thirteen outward AGM steps.
+The two finite-degree programs use the adjacent bracketing nodes,
+including the node itself on an exact hit. The tail program may
+use the next node for an upper bound even at a grid point.
+
+In the tail calculation $L_B$ is the integer from Section~7 for
+the entire row. Besides zero, use exactly
+\[
+ M=\lfloor jL_B/2\rfloor,\quad
+ j\in\{2,3,4,5,6,7,8,10,12,14,16,18,20,24,28,32,40,48,64,96,128\}.
+\]
+The actual cap in \eqref{credit} is $M/Q_0$. Maximize separately
+for each of the four increments and each monotone branch.
+The integer data defining the step weight are the list
+\texttt{nodes} and the functions \texttt{tune}, \texttt{wvalue} and
+\texttt{build\_w} in \texttt{tail/tables\_exact.py}. Their only required
+properties are the verified bounds of Sections~6--7. The two low-mode
+JSON files supply proposals only. Their construction has no accuracy
+requirement.
+
+\subsection{A diagnostic with different scalar arithmetic}
+As a separate check of scalar entries we used $384$ fractional bits,
+$18$ AGM iterations and, with $x=\sqrt{1+v}$, $y=\sqrt{1-v}$,
+\[
+ b_+=\frac{v^3(3+x)}{16x(1+x)^3},\qquad
+ b_-=\frac{v^3(3+y)}{(1+y)^6(3-y)}.
+\]
+At fixed $v$, each expression decreases in its displayed root
+variable over the relevant interval. These formulas avoid the
+subtraction of nearly equal quantities at the origin. For the
+unscaled entries we used $\pi=4(\arctan(1/2)+\arctan(1/3))$
+with alternating series bounds. At every positive node the new
+interval was contained in the one used by the corresponding verifier.
+This checks $171010$, $165888$ and $116866$ entries respectively,
+counting both signs in each test. It shares the AGM identity and
+does not replace any geometric argument.
+
+\subsection{Execution and failure criteria}
+Run \texttt{python -B audit.py} to check the distribution manifest.
+The file \texttt{sources.json} identifies the seventeen inputs
+used by the build and replay drivers. The reference logs supply no
+data to the calculations.
+
+Use a fresh writable copy of the supplied package, an installed
+Python interpreter (3.10 or later, assertions enabled) and a local
+Rust toolchain supporting integer square roots. The run needs no
+network, stored tables or prior binary. In the package directory use
+the following commands, in order, with an unused label.
+\begin{verbatim}
+python -B compile.py fresh
+python -B replay.py fresh mid
+python -B replay.py fresh low 2
+python -B replay.py fresh tail 5
+python -B check.py run-fresh
+python -B audit.py run-fresh
+\end{verbatim}
+The first command checks the fixed input digests and builds the Rust verifier
+with overflow checks. The middle table is sent through standard input.
+The low groups and tail workers regenerate their own inputs.
+Worker counts may change the order of records. Every required
+process must exit successfully. On interruption use a new label.
+A failed sufficient comparison leaves the respective bound unproved.
+
+Coverage is a property of the executed loops. The low sweep checks
+successive columns, the middle driver requires consecutive even
+degrees and the tail routine \texttt{job} visits each initial interval.
+It accepts that interval or recurses on both children with a shared
+integer midpoint. No row is inferred from a nearby sample.
+The transcript checker \texttt{check.py} tests the keys, counts,
+selected inequalities and rational comparisons. The separate
+\texttt{audit.py} compares the printed probe totals, group maxima
+and tail summaries with the records. Neither checker reconstructs
+every leaf or verifies individual enclosures. Reference logs, additional
+overlap degrees and the sensitivity checks are aids to review.
+
+The arithmetic assumptions are exact integer and rational operations,
+including integer roots, signed shifts, divisions and conversions,
+and faithful execution by the compiler, interpreter and hardware.
+No bound relies on floating-point accuracy. The correspondence between
+the mathematical enclosures and their implementation must be
+checked separately from the numerical transcript. We make no priority claim.
+
+For diagnosis retain the first failing degree or batch key.
+The largest raw middle ratio occurs at $318$, distinct from either
+weakest final bound. Tail counts by depth $0,\ldots,4$ were
+$10014,529,547,902,0$. See \texttt{AUDIT.md} for additional checks.
+
+\begin{thebibliography}{9}
+\pdfdest name {bib} xyz\pdfoutline goto name {bib} {References}
+\small\raggedright
+\bibitem{BTZ} J. Barker, C. Thiele and P. Zorin-Kranich.
+Band-limited maximizers for a Fourier extension inequality on the circle, II.
+\emph{Experimental Mathematics} \textbf{32} (2023), 280--293.
+Matrix and computational references follow \url{https://arxiv.org/abs/2002.05118v5}.
+\bibitem{B} L. Becker.
+Sharp Fourier extension for functions with localized support on the circle.
+\emph{Rev. Mat. Iberoam.} \textbf{41} (2025), 2145--2166.
+\url{https://doi.org/10.4171/RMI/1532}.
+\bibitem{CFOT} E. Carneiro, D. Foschi, D. Oliveira e Silva and C. Thiele.
+A sharp trilinear inequality related to Fourier restriction on the circle.
+\emph{Rev. Mat. Iberoam.} \textbf{33} (2017), 1463--1486.
+\url{https://doi.org/10.4171/RMI/978}.
+\bibitem{NOT} G. Negro, D. Oliveira e Silva and C. Thiele.
+When does $e^{-|\tau|}$ maximize Fourier extension for a conic section?
+Preprint, 8 September 2022. \url{https://arxiv.org/abs/2209.03916v1}.
+See also \emph{Harmonic Analysis and Convexity} (2023),
+\url{https://doi.org/10.1515/9783110775389-009}.
+\bibitem{OTZ} D. Oliveira e Silva, C. Thiele and P. Zorin-Kranich.
+Band-limited maximizers for a Fourier extension inequality on the circle.
+\emph{Experimental Mathematics} \textbf{31} (2022), 192--198.
+Page numbers follow \url{https://arxiv.org/abs/1806.06605v2}.
+\bibitem{W} Y. Wang. Sharp endpoint Stein--Tomas inequality on the circle.
+Preprint, 27 November 2026. \url{https://arxiv.org/abs/2611.01318v2}.
+\end{thebibliography}
+\end{document}
