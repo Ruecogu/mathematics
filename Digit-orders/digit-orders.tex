@@ -1,0 +1,1566 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.22in}
+\setlength{\oddsidemargin}{.14in}
+\setlength{\evensidemargin}{.14in}
+\setlength{\textheight}{8.91in}
+\setlength{\topmargin}{-.40in}
+\setlength{\headheight}{14pt}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,55,76}
+\pdfinfo{/Title (Digit orders and mixtures of signed intervals)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user
+  {/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}%
+  {\color{ink}#2}\pdfendlink}
+\pagestyle{myheadings}
+\markright{\small\itshape Digit orders and signed intervals}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[thm]{Question}
+\newcommand{\I}{\mathcal I}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bOne}{\mathbf 1}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\ord}{\prec}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\her}{\operatorname{herdisc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}[1]{\bOne_{\{#1\}}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Digit orders and mixtures of signed intervals\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+Consider convex mixtures of matrices in which each column is a signed
+interval in a common row order. The order may change between summands.
+Is the worst one-sided discrepancy on $r$ rows $O(\log r)$?
+We reduce this question, within a factor of two in the asymptotic
+coefficient, to ordinary prefix discrepancy on one explicit sequence
+of permutation families. Each family uses the same alphabet order
+in every position of a word. With a paired difference of two prefixes,
+the reduction recovers the coefficient exactly. No optimization over
+point subsets is needed. We give an entropy formula and use
+variable lengths to handle arbitrary common interval trees, even very
+unbalanced ones. We also show why a proposed cut-norm game and an
+approach based on uniformly bounded subdeterminants encounter different
+obstructions. On the full ternary cube we find the exact prefix
+discrepancy $1+\ceil{d/3}$ and optimal mean square $2d/27+O(1)$
+for the six orders. At depth 51 the maximum formula contradicts
+the numerical bound in Proposition 2.1 of Franks's 2018 preprint,
+while preserving the logarithmic lower bound. We give an exact
+mean square formula for every odd
+alphabet size at least three. The finiteness of the coefficient remains open here.
+\end{abstract}
+
+\section{A fixed sequence of permutations}\label{s:intro}
+Write $[r]=\{1,\ldots,r\}$. All logarithms are to base two except $\ln$.
+An \emph{atom} on $r$ rows and $m$ columns has a linear order on the
+rows. In that order each column is the indicator of an interval,
+possibly empty, multiplied by its own sign. Throughout, counts and depths are positive integers unless specified.
+Let $\I(r,m)$ be the
+convex hull of all such atoms, over all orders. Put
+\[
+ v(A)=\min_{x\in\sg^m}\max_{i\in[r]}(Ax)_i,\qquad
+ I(r)=\sup_{m\ge1,\ A\in\I(r,m)}v(A),\qquad
+ \sigma=\sup_{r\ge2}\frac{I(r)}{\log r}.
+\]
+\begin{question}\label{q:main}
+Is $\sigma$ finite?
+\end{question}
+For a single row $v(A)=-\sum_j|A_{1j}|$ and $I(1)=0$.
+The sign of the winning row matters. For instance, the identity matrix
+has $v=-1$ and absolute discrepancy one. We write
+$\her(A)=\max_{S\subseteq[m]}\min_{x\in\sg^S}\|A_{:,S}x\|_\infty$.
+Stacking a restriction and its negative with weights $1/2$ gives
+$\her(A)\le 2I(2r)$ for $A\in\I(r,m)$.
+
+A permutation of a finite set supplies all its prefixes, including the
+empty set and the whole set. The discrepancy of a family is the least,
+over a single signing of the points, of the largest absolute prefix
+sum in any member. Using all intervals instead changes this by at most
+a factor of two. Spencer, Srinivasan and Tetali \cite{SST} give an
+$O(\sqrt{k}\log n)$ upper bound for $k$ permutations on $n\ge2$ points
+in the logarithmic regime. Newman and Nikolov \cite{NN} give a
+logarithmic lower bound with three permutations. Franks
+\cite[Conjecture 1.3]{Franks} asks about a coefficient growing with $k$.
+The quantifier relevant here is whether, for every $L$, one can
+\emph{first} fix $k=k(L)$ and then obtain discrepancy at least
+$L\log n$ for every sufficiently large $n$.
+
+For $\pi\in S_b$ let $<_\pi$ be its alphabet order. On $[b]^d$ compare
+words at their first different letter using $<_\pi$, in every position.
+Let $H_b(d)$ be the maximum over $E\subseteq[b]^d$ of the discrepancy
+of these $b!$ orders restricted to $E$. These are the digit orders of
+\cite[Definition 1]{Franks}, with the whole set included. Each order
+may choose its own prefix after the signs are known.
+
+For $b=2a$ split the alphabet into $C=[a]$ and $T=[2a]\setminus C$.
+Our fixed point set $E_{a,d}$ consists of a continuing word followed
+by one terminal letter, padded with the letter $1$ to length $d$.
+\[
+ E_{a,d}=\bigcup_{\ell=1}^d C^{\ell-1}T\,1^{d-\ell},\qquad
+ |E_{a,d}|=a(1+a+\cdots+a^{d-1}).
+\]
+Here juxtaposition means concatenation. Equivalently use all nonempty
+words of length at most $d$ ending at the first terminal letter.
+No such unpadded word is a prefix of another. Let $F_a(d)$ be the
+\emph{ordinary} discrepancy of all $(2a)!$ digit orders on this set.
+For a signing write $S_\pi(w)$ for the sum strictly before $w\in C^d$.
+Let $P_a(d)$ be the minimum over signings of the maximum of
+$S_{\pi^+}(w)-S_{\pi^-}(w)$ over $w$ and all order pairs that agree
+on $C$. The maximum includes both orientations. Clearly
+$P_a(d)\le2F_a(d)\le2H_{2a}(d)$.
+
+There is a second finite object on just $b$ vertices. For a random
+total order on $[b]$ define
+\[
+ P_{ij}=\Pr(j\ord i)-\tfrac12\quad(i\ne j),\qquad P_{ii}=0 .
+\]
+Let $\T_b$ be the set of such matrices and $V_b=\max_{P\in\T_b}v(P)$.
+The distribution is arbitrary. Requiring a distribution on total
+orders imposes joint constraints beyond skew symmetry.
+
+\begin{thm}[A prescribed family and an exact paired test]\label{t:main}
+Let $J(a)=\max_{A\in\I(a,a)}v(A)$. For every fixed $a\ge2$,
+$\lim_{d\to\infty}P_a(d)/d=J(a)$. In particular, with $d_a=a^4$,
+\begin{equation}\label{e:exact}
+ \lim_{a\to\infty}\frac{P_a(d_a)}{d_a\log a}
+ =\lim_{a\to\infty}\frac{J(a)}{\log a}=\sigma .
+\end{equation}
+For the ordinary discrepancy and the comparison model we have
+\begin{align}
+ \frac{\sigma}{2}
+ &\le \liminf_{a\to\infty}\frac{F_a(d_a)}{d_a\log a}
+ \le \limsup_{a\to\infty}\frac{F_a(d_a)}{d_a\log a}\le\sigma ,
+ \label{e:fixed}\\
+ \frac{\sigma}{2}
+ &\le \liminf_{b\to\infty}\frac{V_b}{\log b}
+ \le \limsup_{b\to\infty}\frac{V_b}{\log b}\le\sigma , \label{e:order}\\
+ \frac{\sigma}{2}
+ &\le\liminf_{b\to\infty}\liminf_{d\to\infty}\frac{H_b(d)}{d\log b}
+ \le\limsup_{b\to\infty}\limsup_{d\to\infty}\frac{H_b(d)}{d\log b}
+ \le\sigma .\label{e:digit}
+\end{align}
+The denominator in \eqref{e:fixed} can be replaced by
+$\log|E_{a,d_a}|$. In \eqref{e:digit} the lower bound holds even
+for the joint lower limit as $b,d\to\infty$.
+\end{thm}
+
+Thus for every $a$ one can write down the points and permutations
+before seeing any input matrix. If $\sigma=\infty$, the fixed-$k$
+question above has a
+positive answer. The converse for arbitrary permutations is not
+asserted. Section~\ref{s:tree} gives a converse for families with a
+common tree of intervals, with no loss for long chains of nested
+intervals. Section~\ref{s:entropy} expresses the \emph{exact} $\sigma$
+through label entropy, and Section~\ref{s:stops} gives a sharp
+obstruction to choosing an input law using only a few prefixes.
+Sections~\ref{s:game} and~\ref{s:det} examine two concrete alternatives
+to attacking the full discrepancy directly.
+
+\paragraph{Scale of the problem.}
+The elementary lower bound is $I(2^h)\ge h/2$. Use the leaves of a
+complete binary tree for rows and its internal nodes for columns.
+A column is $1/2$ on the left descendants, $-1/2$ on the right and
+zero elsewhere. This is the average of two atoms in depth-first order.
+A path can take the positive contribution at every step. Conversely,
+$I(r)=O((\log(2r))^{3/2})$. Pad the row order of an atom to the next
+power of two. Give each row its vector of memberships in dyadic blocks
+and each column a signed decomposition into maximal dyadic blocks.
+There are at most two blocks per level in a column and one in a row.
+For mixtures take orthogonal sums with both sides scaled by the square
+root of each weight. Thus row and column lengths are $O(\sqrt{\log(2r)})$.
+The vector balancing bound below gives the assertion, also for every
+column restriction.
+\begin{lem}\label{l:ban}
+If $A_{ij}=\ip{u_i}{w_j}$, $\|u_i\|_2\le a$ and $\|w_j\|_2\le c$,
+some signing gives $\|Ax\|_\infty\le 5ac\sqrt{2\ln(4r)}$.
+\end{lem}
+\begin{proof}
+After normalization use Banaszczyk's theorem in the form stated in
+\cite[p.~1]{BDGL}. The intersection of the $r$ symmetric strips
+with normals $u_i/a$ and half-width $\sqrt{2\ln(4r)}$ has Gaussian
+measure at least $1/2$ by the union bound. Project onto the span of
+the normals and discard zero normals. Zero factors are immediate.
+\end{proof}
+
+\section{The same two orders give both reductions}\label{s:proof}
+\begin{lem}[Substitution]\label{l:power}
+Given integers $r\ge2$, $m,t\ge1$ and $A\in\I(r,m)$, there is
+$B\in\I(R,M)$ with
+\[
+ R=r^t,\qquad M=m\frac{R-1}{r-1},\qquad v(B)\ge t v(A).
+\]
+In particular $\lim_{r\to\infty}I(r)/\log r=\sigma$, allowing infinity.
+\end{lem}
+\begin{proof}
+Use fresh copies of the $m$ columns at all internal vertices of the
+complete $r$-ary tree of height $t$. Each leaf reads, at every ancestor,
+the row indexed by the child on its path, and is zero on other columns.
+For an atom of $A$, use its row order recursively for the children.
+Each column then occupies whole consecutive child subtrees within one
+interval of leaves. Average over the atoms with the original weights.
+For any signing, descend through a maximizing child at each vertex.
+This uses the one-sided minimum. For the limit pad with repeated rows
+and take $t=\floor{\log n/\log r}$ for fixed $r$ and $n\to\infty$.
+\end{proof}
+
+\begin{lem}[Two alphabet orders]\label{l:alphabet}
+If $R,M,d\ge1$, $B\in\I(R,M)$ and $b\ge R+M$, then
+\[
+ V_b\ge v(B)/2,\qquad H_b(d)\ge d\,v(B)/2\quad(d\ge1).
+\]
+The second bound uses exactly $M(1+R+\cdots+R^{d-1})$ words.
+\end{lem}
+\begin{proof}
+Reserve $R$ continuing letters and $M$ terminal letters. For each atom
+$U$ of $B$, make two orders $\pi^+,\pi^-$ of the same alphabet.
+The continuing letters have the atom's row order in both. Put terminal
+letter $j$ immediately before its interval in $\pi^+$ and immediately
+after it in $\pi^-$. Swap the two gaps for a negative column. Use one
+common gap for an empty column and break ties arbitrarily within gaps.
+Append any unused letters at the end in both orders. Thus for a
+continuing $i$ and a terminal $j$,
+\begin{equation}\label{e:gap}
+ \one{j<_{\pi^+}i}-\one{j<_{\pi^-}i}=U_{ij}.
+\end{equation}
+Sample the atom, then choose with equal probability $\pi^+$ or the
+\emph{reverse} of $\pi^-$. The centered comparison matrix has zero
+continuing-by-continuing block, zero continuing-by-unused block and
+continuing-by-terminal block $B/2$. This proves the first claim for
+every choice of the other signs.
+
+For the second claim use $\pi^+$ and $\pi^-$ themselves. Keep each
+word consisting of a continuing prefix of length less than $d$, a
+terminal letter, and padding to length $d$ by a fixed continuing letter.
+At each continuing prefix $u$ the $M$ terminal words supply genuine
+signs $x(u)\in\sg^M$. For an all-continuing word $a$, let $S_\pi(a)$
+be the signed sum strictly before $a$ in the restricted order.
+This is a valid prefix even though $a$ is absent. Partitioning by the
+first different letter gives
+\begin{equation}\label{e:cancel}
+ S_{\pi^+}(a)-S_{\pi^-}(a)
+   =\sum_{\ell=1}^d U_{a_\ell}\,x(a_{<\ell}).
+\end{equation}
+Indeed the continuing siblings encountered in full are the same sets
+in both sums. Their internal order is immaterial. The terminal siblings
+give exactly \eqref{e:gap}. Now average \eqref{e:cancel} over the atoms.
+For the given signing choose $a$ successively to make each summand
+with $B$ in place of $U$ at least $v(B)$. The averaged difference
+is at most twice the largest absolute prefix sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+First, $J(a)\le I(a)$. For fixed $r,m,A$ with $r\ge2$, use the largest $t$ in
+Lemma~\ref{l:power} with $\max(R,M)\le a$. Then $t/\log a\to1/\log r$.
+Pad $B$ to a square by repeating rows next to their originals and
+adding zero columns. This preserves membership and value. Hence
+$\lim J(a)/\log a=\sigma$. In particular we may work with exactly
+$a$ terminals and $a$ continuing letters for every $a$.
+
+For any pair of orders agreeing on $C$, the left side of
+\eqref{e:gap} is an atom, since the two terminal positions give
+two thresholds in the same row order. Conversely all atoms arise.
+By \eqref{e:cancel}, $P_a(d)$ is precisely the minimum over assignments
+$x(u)\in\sg^a$ to the internal nodes of the complete $a$-ary tree of
+\[
+ \max_{U\ {\rm atom},\ w\in C^d}
+          \sum_{\ell=1}^d U_{w_\ell}x(w_{<\ell}).
+\]
+One atom is used along the entire path. Averaging as in
+Lemma~\ref{l:alphabet} gives the lower bound in
+\begin{equation}\label{e:pair}
+ dJ(a)\le P_a(d)\le dJ(a)+a\sqrt{2d\ln((2a)!^2)} .
+\end{equation}
+For the upper bound, at a node give each atom weight proportional to
+$\exp(\eta s_U)$ where $s_U$ is its cumulative sum so far. Their
+average belongs to $\I(a,a)$, so there is a local signing making the
+mean increment at most $J(a)$ for every next letter. Actual increments
+are in $[-a,a]$. Hoeffding's bound increases the natural logarithm
+of the sum of exponentials by at most $\eta J(a)+\eta^2a^2/2$.
+The initial sum is at most $((2a)!)^2$. Optimize $\eta>0$ after
+$d$ steps. All local signings are compatible since terminal points
+at different nodes are distinct. This proves \eqref{e:pair}.
+For $d=a^4$ the error divided by $d$ is $O(\sqrt{\ln a/a})$,
+which proves \eqref{e:exact}.
+
+The lower bound for $F_a$ follows from $P_a\le2F_a$.
+For every $b\ge4$ set $a=\floor{b/2}$. By Lemma~\ref{l:alphabet},
+$V_b\ge J(a)/2$ and $H_b(d)\ge dJ(a)/2$, uniformly in $d$.
+For \eqref{e:order}, a deterministic comparison matrix is the
+average of a positive strict tail and a negative strict initial
+segment in each column, in one common order. Hence $\T_b\subset\I(b,b)$.
+
+For \eqref{e:digit}, fix the retained words. We show
+\begin{equation}\label{e:finite}
+ H_b(d)\le d(I(b)+1)+b\sqrt{2d\ln(2b!)}+1 .
+\end{equation}
+Assign a target sum zero to even subtrees and $+1$ or $-1$ to odd
+subtrees, choosing the root sign arbitrarily when needed. At a vertex
+with target fixed, pair its odd children arbitrarily with opposite
+signs in each pair. A leftover odd child inherits the target.
+The block of the vertex is an interval in every order. Write $s_\pi$
+for the sum before this block, already determined by the ancestors.
+Give directions $(\pi,e)$, $e=\pm1$, weights proportional to
+$\exp(\eta e s_\pi)$, where $\eta>0$.
+
+For entry into child $i$, the increment in direction $(\pi,e)$
+from a pair $(j,l)$ has coefficient
+$e(\one{j<_\pi i}-\one{l<_\pi i})$ on its free sign. These columns
+are signed intervals as $i$ runs through the alphabet in order $\pi$.
+The weighted average is therefore in $\I(b,\cdot)$. Choose the free
+signs to give mean directed increment at most $I(b)+1$ simultaneously
+at all children, including the possible leftover. With no pairs the
+bound holds directly. Every actual increment has modulus at most $b$.
+Hoeffding's exponential bound shows that the logarithm (natural) of
+the sum of exponentials increases by at most
+$\eta(I(b)+1)+\eta^2b^2/2$ at every child.
+Continue separately below all children. The leaf signs realize the
+targets, since the assigned sums are consistent. Every proper prefix
+ends just before a retained leaf. The whole sum has modulus at most one.
+Starting with $\ln(2b!)$, summing along a path and optimizing $\eta$
+gives \eqref{e:finite}. First let $d\to\infty$ with $b$ fixed for
+\eqref{e:digit}. For \eqref{e:fixed} take $b=2a$, $d=a^4$ directly.
+The error divided by $d$ is again $O(\sqrt{\ln a/a})$ and
+$\log |E_{a,d}|=d\log a+O(1)$.
+\end{proof}
+
+\paragraph{A finite recursion.}
+For a real $a$ by $a$ matrix $M$, let $R_0(M)=\max_U\ip{U}{M}$ over
+atoms. It is computed by ordering the rows and summing the ranges of
+column partial sums, including zero, then maximizing over orders.
+Define
+\[
+ R_{l+1}(M)=\min_{z\in\sg^a}\max_{i\in[a]}R_l(M+e_i z^\top).
+\]
+Then $R_d(0)=P_a(d)$. The assignment at a node is exactly the next
+move $z$, and each history has its own node. Concatenating two
+strategies and using subadditivity of $R_0$ gives
+$P_a(d+e)\le P_a(d)+P_a(e)$. Hence $J(a)=\inf_{d\ge1}P_a(d)/d$ by
+\eqref{e:pair}. For a uniform upper bound one successful depth per
+alphabet suffices. For a lower bound the explicit error in
+\eqref{e:pair} must be deducted if using only one depth.
+
+If $\sigma=\infty$, choose a finite alphabet with strict slack in the
+lower bound, then use $d=\floor{\log n/\log b}$ and pad each order at
+the end to $n$ points. All old prefixes survive. This proves the
+fixed-$k$ implication with $k\le b!$. Our fixed set $E_{a,d}$ already
+implements the required deletion. A terminal subtree in the full cube would
+supply a sum of signs and could have modulus larger than one.
+
+
+\section{An exact formula using a law on signings}\label{s:entropy}
+
+For $r\ge2$ and a surjection $F:\sg^m\to[r]$, let $\mu$ be any probability law on
+the cube, $X\sim\mu$, and set
+\[
+ p_i=\Pr(F(X)=i),\qquad z_i=\E[X\one{F(X)=i}],\qquad
+ H(p)=-\sum_i p_i\log p_i .
+\]
+Zero masses contribute zero. Equivalently $z_i\in p_i\co F^{-1}(i)$,
+independently for each $i$ once $p$ is fixed. For a list $\pi$ of
+the labels put $S_j(t)=\sum_{a\le t}z_{\pi_a,j}$ and define
+\[
+ W_s(z)=\max_{\pi,D}\sum_{j=1}^m
+ \left(\max_{t\in D\cup\{0\}}S_j(t)-\min_{t\in D\cup\{0\}}S_j(t)\right),
+ \qquad D\subseteq[r],\quad |D|\le s .
+\]
+Both the order and the set of stops are common to all coordinates.
+A coordinate can select its own two endpoints among those stops.
+
+\begin{thm}[Variable lengths and duality]\label{t:dual}
+For $r\ge2$ and positive row probabilities $q_i$ summing to one,
+\begin{equation}\label{e:dual}
+ \sigma
+ =\sup_{r,m,A,q}\min_{x\in\sg^m}\max_i
+       \frac{A_ix}{\log(1/q_i)}
+ =\sup_{r,m,F}\inf_\mu\frac{W_r(z)}{H(p)} ,
+ \qquad A\in\I(r,m).
+\end{equation}
+Here $0/0=0$ and a positive number divided by zero is infinite.
+For $\lambda>0$, put $D_\lambda(F)=\min_\mu(W_r(z)-\lambda H(p))$.
+Writing $m_i(A)=\min_{F(x)=i}A_ix$, one has
+\begin{equation}\label{e:gibbs}
+ D_\lambda(F)=-\lambda\log
+       \min_{A\in\I(r,m)}\sum_i 2^{-m_i(A)/\lambda}.
+\end{equation}
+All minimizing laws in $D_\lambda(F)$ have the same strictly positive
+label probabilities $q^*$. Every optimizing $A$ in \eqref{e:gibbs}
+satisfies $m_i(A)=D_\lambda(F)+\lambda\log(1/q_i^*)$ for all $i$.
+\end{thm}
+\begin{proof}
+Uniform $q$ recovers the original ratio. Conversely, if the first
+variational quantity exceeds $\lambda$, take a finite witness whose
+ratio exceeds $\lambda+\delta$ for some $\delta>0$. In the tree
+construction stop each path when the cumulative length
+$\ell_i=\log(1/q_i)$ first reaches $T$. All lengths are positive.
+Each leaf has product probability at least $2^{-T-\max_i\ell_i}$,
+so there are at most $2^{T+\max_i\ell_i}$ leaves. The same ordering
+argument as in Lemma~\ref{l:power} works for this nonuniform tree.
+There is a path with value at least $(\lambda+\delta)T$ for every
+signing. This proves the first equality by letting $T$ grow.
+
+For fixed $\mu$, maximizing $\E[A_{F(X)}X]$ over atoms gives $W_r$,
+since each column chooses the two endpoints and the sign separately
+after the row order is fixed. Use the finite-dimensional convex
+minimax theorem on $\E[A_{F(X)}X]-\lambda H(p)$, convex in $\mu$
+and affine in $A$, over compact convex sets. For fixed $A$ minimize
+in each fiber and then in $p$. With
+$Z=\sum_i2^{-m_i(A)/\lambda}$ and $q_i=2^{-m_i(A)/\lambda}/Z$,
+\[
+ \sum_i p_i m_i(A)-\lambda H(p)
+ =-\lambda\log Z+\lambda\KL(p\Vert q).
+\]
+This proves \eqref{e:gibbs}. Any pair of primal and dual optimizers
+forms a saddle point, so equality in the relative entropy term proves
+the uniqueness assertions.
+
+For fixed $F$, $\inf W_r/H>\lambda$ is equivalent to $D_\lambda(F)>0$.
+Indeed in the forward direction the continuous difference is positive
+even at zero entropy, hence has positive minimum. In the reverse
+direction use $H\le\log r$. A positive minimum gives a variable-length
+witness by the formula for $m_i$. Conversely if $\sigma>\lambda$,
+take $v(A)>\lambda\log r$ and assign to every $x$ a maximizing row.
+Discard unused rows. At least two remain since a single linear form
+cannot be positive on the whole cube. Then $W_r-\lambda H$ is uniformly
+positive, with $r$ here reduced to the number of used labels.
+\end{proof}
+
+\paragraph{A finite test at the first failure.}
+The formula also constrains every small counterexample. Suppose
+$\sigma>\lambda>0$ and take a positive $D_\lambda(F)=D$ with as few
+input bits as possible. Fix an optimal $A$ and the common $q^*$.
+For any nonempty set $J$ of bits, fix their signs at $y$ and optimize
+the restricted problem on the remaining bits, removing unused labels.
+Denote its value by $D_y\le0$ and its label law, extended by zeros,
+by $p_y$. The one-label problem has value zero by averaging uniform
+signs, also when no bits remain. Applying the fiber lower bound to an
+optimal restricted law and bounding the contribution of the remaining
+columns by its full range gives
+\begin{equation}\label{e:delete}
+ D-D_y+\lambda\KL(p_y\Vert q^*)\le
+                  \sum_i p_{y,i} A_{i,J}y .
+\end{equation}
+In particular, for this \emph{one} matrix and law, simultaneously for
+all choices of $J,y$,
+\[
+ \sum_i q_i^* 2^{A_{i,J}y/\lambda}\ge 2^{D/\lambda}.
+\]
+This follows by tilting $q^*$ by the displayed exponential in
+\eqref{e:delete}. For one bit put $t=\|p_+-p_-\|_1/2$.
+The right side averaged over the two signs is at most $t/2$ since a
+column has range at most one. The averaged relative entropy is at
+least $t^2/(2\ln2)$ by Pinsker's inequality applied about the midpoint
+and the relative entropy decomposition. Consequently
+\[
+ 0<t<\frac{\ln2}{\lambda},\qquad
+ D-\tfrac12(D_++D_-)\le\frac{t}{2}-\frac{\lambda t^2}{2\ln2}
+ \le\frac{\ln2}{8\lambda}.
+\]
+The two laws here solve separate optimization problems. They need
+not be the conditional laws of any optimizer for $F$.
+
+\section{Common interval trees of arbitrary height}\label{s:tree}
+
+A family of $k$ permutations shares an interval tree if its points
+are the leaves of a rooted tree and the descendants of each vertex
+are an interval in every permutation. Local child orders may differ
+at every vertex and in every permutation. Write $D(k,b,n)$ for the
+worst prefix discrepancy of such families on $n$ leaves with $b\ge2$ and
+between two and $b$ children at each internal vertex. Repetitions
+among the $k$ orders are allowed and do not change the maximum. Deleting leaves and
+suppressing unary vertices preserves this class.
+
+Let $\lambda_{k,b}$ be the first supremum in \eqref{e:dual} restricted
+to $2\le r\le2(k+1)b$. Then $1/2\le\lambda_{k,b}\le\sigma$ and
+$\lambda_{k,b}$ is finite even if $\sigma$ is infinite. Indeed the
+two-row binary example gives the lower bound. Starting at zero in the
+cube $[-1,1]^m$, move along the kernel of $A$ until at most $r$ entries
+are unfixed, always fixing at least one entry and freezing it. Round
+each remaining entry in favor of the most probable row. That row is
+nonpositive, all others have length at least one and value at most $2r$.
+
+\begin{thm}\label{t:tree}
+For integers $n,b\ge2$ and $k\ge1$, put $L=\log n$, $J=\log b$ and $K=k^3\log(2k)$. Then
+\begin{equation}\label{e:tree}
+ D(k,b,n)\le C\lambda_{k,b}
+  \left(L+K\sqrt{JL\ln(2k)}\right)
+\end{equation}
+with an absolute constant $C$. In particular
+\[
+ \frac{\sigma}{2}
+ \le\sup_{k\ge1,\,b\ge2}\limsup_{n\to\infty}\frac{D(k,b,n)}{\log n}
+ \le C\sigma .
+\]
+The upper conclusion still holds if for each fixed $k$ one allows any
+sequence $b(n)$ with $\log b(n)=o(\log n)$.
+\end{thm}
+For $n=1$ the only nonempty prefix is the singleton and $D(k,b,1)=1$.
+In \eqref{e:finite} a constant can be spent at each level. A tree with
+$n$ leaves may have height $n-1$. We instead treat a whole path
+following largest subtrees as one step. Within this step a single
+weighted sum of all directions must have uniformly bounded error on
+every initial segment. Individual directions can afford a larger error.
+
+\begin{lem}[One distinguished coordinate]\label{l:priority}
+Given any finite sequence $(a_j,w_j)\in[-1,1]\times[-1,1]^k$,
+there are signs $\epsilon_j$ with, for every $t$,
+\[
+ \left|\sum_{j\le t}\epsilon_j a_j\right|\le6,\qquad
+ \left\|\sum_{j\le t}\epsilon_j w_j\right\|_\infty\le12k^2 .
+\]
+\end{lem}
+\begin{proof}
+Set $p=\ceil{\log k}$. At round $h=0,\ldots,p-1$, the current
+bounds on the individual entries are $2^{-h}$ and $2^h$.
+Select items with scalar modulus greater than $2^{-h-1}$, flip
+each whole item as needed to make that scalar positive, and pair
+consecutive selected items. Replace each pair by its difference at
+the later position. Fix and remove any unmatched selected item.
+The unselected items stay in place. The new bounds are $2^{-h-1}$
+and $2^{h+1}$. When lifting any final signing, each prefix has at
+most one split pair and one removed singleton per round. Its two
+errors at this round are bounded by $2\cdot2^{-h}$ and $2\cdot2^h$.
+
+At the end multiply the scalar by $2^p$ and divide the vector by
+$2^p$. In dimension $k+1$ with entries bounded by one, every prefix
+can be kept within $2(k+1)$ in the maximum norm. Append each vector
+with coefficient zero. While unfixed vectors are dependent move along
+a dependence to freeze a coefficient at an endpoint of $[-1,1]$.
+The running vector sum stays zero. At each prefix at most $k+1$
+coefficients can still change, by at most two each. Finish arbitrarily.
+Undoing the scaling gives bounds
+$4(1-2^{-p})+2(k+1)2^{-p}\le6$ and
+$2(2^p-1)+2(k+1)2^p\le12k^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:tree}]
+Write $\lambda=\lambda_{k,b}$. Start from a subtree of size $N\ge2$
+with prescribed sum $c=0$ for even $N$, $c=\pm1$ for odd $N$. Follow
+a largest child at each vertex, breaking ties arbitrarily, until a
+leaf. Call the other children on this path and the last leaf the
+\emph{exits}. They partition the subtree. An exit $i$ of size $n_i$
+has $n_i\le N/2$. Put $t_i=\min\{\log(N/n_i),J\}\ge1$.
+
+Fix probabilities $p_{\pi,e}$ on the $2k$ directed permutations for
+the whole path, and set $f(w)=\sum_{\pi,e}p_{\pi,e}e\,w_\pi$.
+We assign each exit a sum zero for even size and $\pm1$ for odd size,
+with total $c$. Let $W_i$ be the vector of sums in the subtree before
+exit $i$ in the $k$ orders. We claim that the assignments can achieve
+simultaneously
+\begin{equation}\label{e:exit}
+ |f(W_i)|\le C_0\lambda t_i,\qquad
+ \|W_i\|_\infty\le C_1 K\lambda t_i .
+\end{equation}
+
+\emph{Pairs at one vertex.}
+At each vertex of the path pair the odd off-path children, assigning
+opposite signs within each pair. Set aside a possible unmatched one.
+For any child $i$, including the chosen largest child $h$, let $U_i$
+denote the vector of sums of just these paired contributions before
+$i$ in the child orders. With $a$ children and relative sizes $s_i$
+at this vertex use probabilities $q_i=(s_i+1/a+\one{i=h})/3$.
+The following row groups are linear forms in the free pair signs.
+\[
+\begin{array}{c|c|c}
+ \text{forms in a group}&\text{number of groups}&
+             \text{probability of row }i\text{ in one group}\\ \hline
+ \pm f(U_i)/4 &2&q_i/4\\
+ \pm (U_i)_\pi/(4k)&2k&q_i/(4k)
+\end{array}
+\]
+The stacked matrix is in the interval hull. Before scaling, each
+individual order gives signed intervals by the pair argument in
+\eqref{e:finite}. Extend a single group by zero rows outside it,
+mix directions for the first two groups, and then mix groups with
+their indicated scaling factors. The row count is at most $2(k+1)b$.
+The definition of $\lambda$ yields signs with
+\[
+ |f(U_h)|\le4\lambda\log12,\qquad
+ \|U_h\|_\infty\le4k\lambda\log(12k).
+\]
+For any off-path child $i$ the corresponding bounds hold with $t_i$
+added to each logarithm, since $s_i\ge n_i/N$ and $a\le b$. If there
+are no pairs, take all $U_i=0$. We are free to flip all pairs at this
+vertex together.
+
+\emph{Accumulation on the path.}
+Apply Lemma~\ref{l:priority} to the successive $(f(U_h),U_h)$, dividing
+each component type by its own bound above. The resulting flips keep
+all accumulated scalar sums within $24\lambda\log12$ and the vector
+sums within $48k^3\lambda\log(12k)$.
+
+\emph{Unmatched children.}
+List the set-aside children in path order and append the last leaf.
+Pair successive items with opposite signs. A final singleton, if any,
+receives $c$. Every initial segment of this list has sum of modulus
+at most one. For an item let $w$ record in each permutation whether
+it comes before the largest child at its vertex. Use zero for the
+last leaf. Apply Lemma~\ref{l:priority} to the differences of paired
+$w$'s and their $f$-values, both divided by two, to choose orientations.
+The contributions from earlier vertices to any exit are bounded by
+$12+1$ in the scalar and $24k^2+1$ in the vector. The extra one allows
+a split pair or a singleton.
+
+\emph{Leaving the path.}
+For an off-path exit add the local $U_i$ and possibly the local
+unmatched child. If the largest child precedes the exit, add its
+entire sum as well. This sum is $c$ minus all off-path sums through
+this vertex, hence has modulus at most two. For the last leaf only
+the earlier contributions occur. This proves \eqref{e:exit} since
+$\lambda\ge1/2$. The intermediate largest child can have sum two.
+We require the smaller parity bound only at exits.
+
+\emph{Recursion.}
+At the start of a path let $s_\pi$ be the sum before its subtree.
+Use $p_{\pi,e}$ proportional to $\exp(\eta e s_\pi)$ and recurse
+separately at every nonleaf exit. The prescribed sums are consistent.
+The new vector is $s+W_i$ because every exit is an interval. By
+\eqref{e:exit} the natural logarithm of the sum of exponentials grows
+by at most
+\[
+ \eta C_0\lambda t_i+\tfrac12\eta^2(C_1K\lambda)^2 t_i^2 .
+\]
+Along any path of recursion $\sum t_i\le L$ by telescoping and
+$\sum t_i^2\le JL$. Start at $\ln(2k)$, divide by $\eta$ and optimize.
+Every proper prefix precedes a leaf, and the full sum has modulus at
+most one, absorbed since $\lambda L\ge1/2$. This proves \eqref{e:tree}. For the lower bound use the
+retained words of Lemma~\ref{l:alphabet} with their prefix tree,
+suppressing unary vertices. Their actual size is at most $b^d$
+and tends to infinity for fixed $R\ge2$, $M\ge1$. Use
+Lemma~\ref{l:power} as in Theorem~\ref{t:main}.
+\end{proof}
+
+Thus if $\sigma$ is finite and a fixed $k$ yields a coefficient
+strictly larger than $C\sigma$ on a sequence of instances, every
+common interval tree on those instances must have a vertex of degree
+$n^{\Omega_k(1)}$, with the exponent also depending on the excess.
+The star tree is available for every family and gives no uniform
+conclusion in \eqref{e:tree}.
+
+
+\section{How many stops suffice to choose the law?}\label{s:stops}
+
+One way to approach \eqref{e:dual} is to select the law using a
+shorter list of shared stops. There is a sharp distinction between
+polynomial and subpolynomial budgets for this use of the law.
+
+\begin{thm}\label{t:stops}
+For every vector list $z$ and $2\le s\le r$,
+\begin{equation}\label{e:inter}
+ W_s(z)\le W_r(z)\le4\ceil{\log r/\log s}\,W_s(z).
+\end{equation}
+Conversely, let $B=B(r)\ge1$ be integer-valued with
+$\log(1+B)=o(\log r)$. There are surjections $F$ with
+$r=3\cdot2^{h-1}$ labels, $h\to\infty$, such that
+\[
+ \inf_\mu W_r/H\longrightarrow0,\qquad
+ \inf_{\mu\ {\rm undominated}} W_r/H\longrightarrow\infty .
+\]
+Here a law is undominated if no other law weakly decreases all
+$W_1,\ldots,W_B$ and weakly increases $H$, with at least one strict
+improvement. Even a fixed-factor approximate minimizer of $W_s/H$
+for any one $s\le B$ has diverging $W_r/H$ in this example.
+\end{thm}
+
+\begin{proof}[Proof of the interpolation bound]
+Let $K_s$ be the maximum, over the same orders and stops and additional
+signs $\epsilon_i$ on the rows, of
+\[
+ \sum_j\max_{t\in D\cup\{0\}}
+       \left|\sum_{a\le t}\epsilon_{\pi_a}z_{\pi_a,j}\right|.
+\]
+Then $W_s\le2K_s$ and $K_s\le2W_s$. For the latter, split the positive
+and negative rows, putting each group in turn first in its induced
+order and projecting the stops to that group. Also
+\begin{equation}\label{e:end}
+ K_1=U:=\max_{\epsilon_i=\pm1}\Big\|\sum_i\epsilon_i z_i\Big\|_1,
+ \qquad K_s\le(1+\ceil{\log s})U .
+\end{equation}
+Omitted rows can be given independent fair signs without decreasing
+the expected norm. For the second inequality compress the signed list
+into the successive blocks ending at the chosen stops, dropping the
+unused tail. Pad to a power of two. Each prefix is a union of at most
+one dyadic block per scale. At a fixed scale the sum over coordinates
+of the largest absolute block entry is at most $U$. Indeed independently
+flip whole blocks. For each coordinate, averaging over the sign of a
+largest block gives expected modulus at least that entry's modulus.
+
+To bound $K_r$, pad the signed row list to length $s^a$ with
+$a=\ceil{\log r/\log s}$. In the complete $s$-ary subdivision each
+coordinate's chosen prefix is a sum over levels. At one level it uses
+an initial segment of the children of at most one parent. At that level
+order all first children of the parents, then all second children,
+and so on, keeping each child block intact. Stop after each batch.
+Flip each parent by an independent fair sign. At the stop chosen for
+a coordinate, averaging out the other parents leaves expected modulus
+at least that of its chosen piece. These are the same flips and stops
+for all coordinates. Thus each level costs at most $K_s$. Remove the
+padding and apply the two comparisons with $W_s$.
+\end{proof}
+
+\begin{lem}[Reading paths with few stops]\label{l:path}
+Suppose some coordinates correspond to the internal nodes of a binary
+tree of height $k$. Labels of total mass $\beta$ specify paths
+$a\in\sg^k$ and force $X_{a_{<j}}=a_j$ along their paths.
+No condition is imposed off the path. If
+$q=\min(k,\floor{\log(1+s)})$, then
+\[
+ K_s\ge \frac{\beta\sqrt{kq}}{2\sqrt6}.
+\]
+\end{lem}
+\begin{proof}
+Split the levels into $q$ consecutive groups of sizes differing by at
+most one. Give all nodes independent fair test signs $\theta_u$.
+Encode a path by one bit per group, zero when the sum of
+$a_j\theta_{a_{<j}}$ over that group is positive, one otherwise.
+Sort the specified labels lexicographically by their codes and put
+the remaining labels last. Use stops after every code except the
+all-ones code, discarding duplicates and empty prefixes. There are
+at most $2^q-1$ stops.
+
+For node $u$ in group $l$, its ancestors determine the earlier code
+bits $w$. Read through the last code with prefix $w0$, i.e., use
+threshold $w0\,11\cdots1$ even if that code is absent. Lower bound
+the absolute coordinate sum by its product with $\theta_u$. A label
+whose path misses $u$ has inclusion indicator independent of
+$\theta_u$, since the code uses only its path and the threshold uses
+only strict ancestors of $u$. Its expected contribution is zero,
+regardless of its conditional mean. On a visiting path the node is
+read exactly when the group sum is positive. A group of length $l'$
+therefore earns $\E|S_{l'}|/2$ per unit path mass, where $S_{l'}$
+is a sum of independent fair signs. By the second and fourth moments
+and H\"older, $\E|S_{l'}|\ge\sqrt{l'/3}$. Each group has size at least
+$k/(2q)$.
+\end{proof}
+
+\begin{proof}[Proof of the obstruction in Theorem~\ref{t:stops}]
+Let $n=2^h$, $1\le k<h$ and $D\ge1$ an integer. Use $h-1$ pairs of
+signs whose products encode $i\in[n/2]$, $D$ rows of $n$ data signs
+$x_{aj}$, the node signs of Lemma~\ref{l:path}, and $h-1-k$ additional
+pairs encoding a supplementary index by their products. Define
+\[
+ g_i(x)=\sum_{a=1}^D\sum_{j>i} x_{aj}.
+\]
+If $|g_i|\ge Dh/4$, give the input a label of type A recording
+$(i,\operatorname{sgn}g_i)$. Otherwise follow the node signs down the
+tree and give it a label of type B recording the path and supplementary
+index. There are $n$ labels of type A and $n/2$ of type B. Constant
+and alternating data realize the two types for large $h$.
+
+For any law let $\alpha$ be its type A mass. Then
+\begin{equation}\label{e:forced}
+ W_r\ge \alpha Dh/8,\qquad
+ W_s\ge \frac{(1-\alpha)\sqrt{k\min(k,\floor{\log(1+s)})}}{4\sqrt6}.
+\end{equation}
+For the first inequality put type A first in increasing $i$, flip
+each such row by the sign in its label, and read column $(a,j)$
+through all $i<j$. Summing the signed readings gives the integral of
+$|g_i|$ on type A. Use $K_r\le2W_r$. The second follows from the
+path lemma.
+
+One law uses only type B, uniformly over its labels. Use fair index
+pairs, alternating data with a random overall sign, and fair signs
+off the forced path. Given a specified pair product, choose uniformly
+between its two realizations. The only nonzero conditional means
+are on the path. Consequently $H=h-1$ and $W_r\le k$ by the sum
+of row $\ell_1$ norms.
+
+Another law uses only type A, uniformly, so $H=h$. Given $(i,\eta)$
+make each data row have conditional mean $\eta Z_{ij}$, where
+\[
+ Z_{ij}=(j-i)^{-1}\ (j\ne i),\qquad Z_{ii}=0 .
+\]
+All other means can be zero. To verify support, absorb $\eta$ and
+consider all coordinates with $j>i$. Their target sum is at least
+$D(h-1)\ln2$. Decompose the target vector in the cube section of
+that fixed sum into vertices. Each vertex has at most one fractional
+coordinate. Round that coordinate preserving its mean, losing at most
+two in the sum on every outcome. For large $h$ the threshold is still
+met. All remaining data signs can be sampled with their prescribed
+means independently.
+
+The matrix $Z$ has spectral norm at most $\pi$. Indeed the multiplier
+$\mathrm i(\pi-t)$ on $(0,2\pi)$ has Fourier coefficients $1/a$
+at nonzero integers $a$ and zero at zero. Compress to the first $n$
+modes, transpose if necessary and restrict rows. By duality for
+$\ell_1$ and Cauchy--Schwarz on the $n/2$ indices, this law has
+$U\le\sqrt2\pi D$. By \eqref{e:end} it simultaneously satisfies
+\begin{equation}\label{e:cheap}
+ W_s\le C D\log(1+s)\qquad(s\ge1).
+\end{equation}
+
+Finally let $u=\log(1+B)$, $k=\ceil{\sqrt{hu}}$ and
+$D=\floor{(h/u)^{1/8}}$. Then $k=o(h)$, $D\to\infty$ and
+$D^2u/k\to0$. The type B law makes the full ratio tend to zero.
+If $\alpha\le1/10$, the type A law strictly improves every short
+reading by \eqref{e:forced} and \eqref{e:cheap}. It also increases
+entropy since
+$H\le h-1+H_2(\alpha)+\alpha<h$, with $H_2$ binary entropy.
+Every undominated law thus has $\alpha>1/10$, so its full ratio
+diverges by \eqref{e:forced}. A fixed-factor approximate minimizer
+at any $s\le B$ has $1-\alpha=O(D\sqrt{u/k})=o(1)$ by comparing to
+the type A law and using $H\le\log r$. This proves the last assertion.
+\end{proof}
+
+The obstruction concerns reusing an optimizer on the \emph{same}
+partition. It leaves open transformations which change the labels.
+In particular the example supplies no large lower bound on $\sigma$.
+
+\section{The cut-norm proposal for the digit game}\label{s:game}
+In the game of \cite[pp.~4--5]{Franks}, a defender first announces
+$z\in(2\Z+1)^b$ and an opponent then picks $i\in[b]$, adding
+$e_i z^\top$ to an initially zero matrix $M$. The final score is
+$\max_{T\in\mathcal A}\ip{T}{M}$ with the entrywise inner product.
+The original tests are both signs of
+$(\one{j<_\pi i})_{ij}$. Remark 2.6 there suggests the cut norm on
+the upper right rectangle instead. We can compute its order of growth.
+
+\begin{prop}\label{p:game}
+For any nonempty finite symmetric test set $\mathcal A$ and fixed nonempty
+move set $Z\subseteq\R^b$, define $G_d$ as the infimum over defender
+strategies of the worst terminal score after $d$ rounds. The infimum
+need not be attained. Then
+\[
+ \lim_{d\to\infty}G_d/d
+ =\sup_{Q\in\co\mathcal A}\inf_{z\in Z}\max_i(Qz)_i .
+\]
+For $b\ge3$ and tests $\pm\bOne_S\bOne_T^\top$ with $S$ in the first
+$\floor{b/3}$ rows and $T$ in the remaining columns, the limit is
+$\Theta(\sqrt{\log b})$ both for odd moves and for sign moves.
+For odd $b$ the same bounds on the lower and upper limits hold if
+the first move must sum to one and every subsequent move must sum
+to the last selected coordinate of the previous move.
+\end{prop}
+\begin{proof}
+Fixing $Q$ and choosing the maximizing row each time gives the lower
+bound in the formula. Denote its right side by $g$. For any $\delta>0$
+the sets where a fixed move gives all rows strictly below $g+\delta$
+form an open cover of the compact test hull. Use a finite subcover.
+With $Q$ the exponential average of the tests as in \eqref{e:finite},
+the selected move has bounded actual increments from a fixed finite
+list. This gives $G_d\le d(g+\delta)+O_\delta(\sqrt d)$ for fixed
+game data. Let $d$ grow first. This argument allows unbounded move
+sets and does not impose compatibility.
+
+For the cut tests, a convex combination with weights $p_l$ and
+orientations $\epsilon_l$ factors into row and column vectors
+\[
+  (\sqrt{p_l}\epsilon_l\one{i\in S_l})_l,\qquad
+  (\sqrt{p_l}\one{j\in T_l})_l
+\]
+of norm at most one. Pair coordinates with opposite signs and let an
+unmatched coordinate inherit the prescribed parent sign if necessary.
+The difference vectors have norm at most two. Lemma~\ref{l:ban}
+bounds every mean row in modulus by $1+10\sqrt{2\ln(4b)}$.
+The exponential argument has actual increments bounded by $b$ on
+these sign moves, proving the upper bound even with compatibility.
+
+For the lower bound choose odd $m\asymp\log b$ with
+$2^m\le\floor{b/3}$. Index that many rows by $s\in\sg^m$ and choose
+$m$ columns in the other part. For uniform $u\in\sg^m$, the matrix
+$\operatorname{sgn}(\ip{s}{u})u_j/4$ extended by zero belongs to
+the test hull by splitting both signs into their two level sets.
+Its expectation has entries
+\[
+ Q_{sj}=\frac{\E|\sum_{j=1}^m u_j|}{4m}s_j .
+\]
+This follows by symmetry after multiplying each $u_j$ by $s_j$.
+Choose $s$ matching the signs of the announced coordinates on these
+columns. The gain against this fixed $Q$ is at least
+$\E|\sum u_j|/4\ge\sqrt{m/3}/4$ every round.
+\end{proof}
+
+For comparison, the original tests with \emph{sign} moves have
+limiting value between $V_b$ and $I(b)$, since a centered comparison
+is half a difference of opposite orders. For odd moves, apply the
+binary example of Section~\ref{s:intro} inside the block construction
+of Lemma~\ref{l:alphabet}. It still earns $h/2$ before the factor of
+two, since every odd entry has modulus at least one. Thus the original
+game already achieves order at least $\log b$ with odd moves.
+The proposed cut test loses even that scale. A general sign witness
+need not survive odd moves. The two rows $\pm(3,-1)/6$ are in the
+interval hull (give each row half the weight and mix the second column
+with zero there). Their sign value
+is $1/3$, but $(1,3)$ annihilates them.
+
+
+
+\section{What a cut can detect in the order game}\label{sec:quot}
+
+\paragraph{Scope and versions.}
+Our reference is Franks \cite[Definition 1, Proposition 2.1, Lemma 2.5,
+Remark 2.6 and Proposition 2.13]{Franks}. We use the arXiv version
+of 27 November 2018. The author's thesis \cite[Chapter 2]{Thesis}
+has the correct skew second moment in (2.9) and the weaker bound
+$d/(2\sqrt6)$ in Proposition 2.7. Remark 2.17 retains the raw
+rectangle. The journal record \cite{Journal} is later. We did not
+verify the corresponding passages of the version of record. All
+comparisons with numbered claims below refer to the specified public
+texts. The cut proposal is separate from the proof of the
+three-permutation theorem. We test the literal statements, without
+inferring what changes the author intended.
+
+For a real $b$ by $b$ matrix $M$ and an alphabet order $\pi$, write
+\[
+ L_\pi(M)=\sum_{j<_\pi i}M_{ij},\qquad
+ N(M)=\max_\pi |L_\pi(M)|,\qquad
+ S=\sum_{i\ne j}M_{ij},\qquad A=M-M^\top .
+\]
+Write $A(U,V)=\sum_{i\in U,j\in V}A_{ij}$ and let
+$C(A)=\max_{U,V\subseteq[b]}|A(U,V)|$. We use unnormalized rectangle
+sums. In the game the defender announces odd integers $z_1,\ldots,z_b$
+and the opponent chooses a row $i$, adding $e_i z^\top$ to $M$, initially
+zero. These are precisely the strict comparisons of Definition 2
+and the row updates on pp.~3--4 of \cite{Franks}. In a compatible
+play $\sum_j z_j$ equals the previously selected
+entry, with a prescribed root sum for the first move. A compatible
+sign play on one path, for odd $b$, extends to a leaf signing.
+In each unvisited subtree, give its odd number of leaves signs with
+the prescribed sum $+1$ or $-1$. More generally the same extension
+works for arbitrary odd sums with odd leaf weights. Compatibility alone
+does not make an unbounded odd strategy a signing. At the last step
+every child total of a signing must be a sign.
+
+\begin{prop}[A reachable kernel element]\label{p:kernel}
+Even on compatible sign plays with initial and final state $+1$,
+the upper-right rectangle of $M$ can have arbitrarily large cut
+norm while $N(M)=0$.
+\end{prop}
+\begin{proof}
+For $b=3$ use the following play, writing $+$ and $-$ for $1$ and $-1$.
+The row index is $i$.
+\[
+\begin{array}{c|c|c|rr}
+ t& z&i&\sum z_j&z_i\\ \hline
+ 1&(+,+,-)&2&1&1\\
+ 2&(+,-,+)&3&1&1\\
+ 3&(+,-,+)&3&1&1\\
+ 4&(-,+,+)&1&1&-1\\
+ 5&(-,-,+)&1&-1&-1\\
+ 6&(-,+,-)&2&-1&1
+\end{array}
+\qquad
+ M=\begin{pmatrix}-2&0&2\\0&2&-2\\2&-2&2\end{pmatrix}.
+\]
+This matrix is symmetric and the three unordered off-diagonal
+entries sum to zero. Each order reads exactly that sum. But
+$M(\{1\},\{3\})=2$. Repeat the six moves. The obstruction survives
+any positive normalization of the rectangle norm and the convention
+using two sign vectors in place of indicators. On the upper right
+one-by-two block $(0,2)$ the absolute sign test is
+$|u(0v_1+2v_2)|=2$ for every $u,v_1,v_2\in\sg$. Even exchanging rows and columns
+cannot fix the comparison, since $M$ is symmetric.
+\end{proof}
+
+\begin{thm}[Sharp comparisons]\label{t:repair}
+For every $M$,
+\begin{align}
+ 2N(M)&=|S|+N(A),\label{r:identity}\\
+ C(A)&\le N(A)\le 4\ceil{\log b}\, C(A) \quad(b\ge2),\label{r:cut}\\
+ \E_\pi L_\pi(M)^2
+ &=\frac{S^2}{4}+\frac{\|A\|_F^2+2\|A\bOne\|_2^2}{24} .
+                                                        \label{r:second}
+\end{align}
+The expectation is uniform. The coefficient one on the left of
+\eqref{r:cut} is optimal. The logarithmic loss on the right is
+necessary even on compatible sign plays, along odd dimensions.
+In particular the best universal constant in
+$N(M)\ge c\|M-M^\top\|_F$ is $1/(2\sqrt6)$.
+\end{thm}
+\begin{proof}
+The reversed order reads $S-L_\pi(M)$, and $L_\pi(A)=2L_\pi(M)-S$.
+This proves \eqref{r:identity}, including the full kernel
+$\{A=0,\ S=0\}$. To bound a rectangle of $A$, place consecutively
+the three blocks $V\setminus U$, $U\cap V$, $U\setminus V$.
+Reverse their block order, leaving all internal orders and all
+outside positions fixed. The difference is $2A(U,V)$, since the
+internal sum on the intersection vanishes. This proves the first
+inequality in \eqref{r:cut}. A single skew edge gives equality.
+
+For the other direction split the given order by a balanced binary
+tree. Each pair contributes at its first separation. On one level
+the contribution is $\sum_j A(R_j,L_j)$ for disjoint sibling pairs.
+Give each pair an independent fair sign and put that sign on its
+two parts in the respective row and column test vectors, zero
+elsewhere. The expected bilinear form is the desired sum. Splitting
+each vector into positive and negative indicators gives the bound
+$4C(A)$ per level.
+
+For \eqref{r:second}, each edge in $L_\pi(A)$ receives a random
+orientation sign. Disjoint edge signs are uncorrelated. Two signs
+oriented from a common vertex have product of mean $1/3$, by the
+three possible ranks of that vertex. Hence
+\[
+ \E L_\pi(A)^2
+ =\sum_{i<j}A_{ij}^2+
+ \tfrac13\sum_i\left[\left(\sum_j A_{ij}\right)^2-\sum_j A_{ij}^2\right].
+\]
+For the strict comparison in Definition 2 the mean is $S/2$,
+or $\operatorname{tr}((J-I)M)/2$ for the all-ones matrix $J$.
+This corrects the mean term in (2) of v3 and (2.8) of the thesis
+with its Definition 2.11. A diagonal matrix already tests the
+distinction. Centering gives \eqref{r:second}. The skew part agrees with
+\cite[Eq.~(2.9)]{Thesis}. In v3 the proof of Lemma 2.5 assigns probability $1/3$ to all
+one-index overlaps in (4). A chain has probability $1/6$, whereas a
+common maximum or minimum has probability $1/3$. Thus the asserted
+cancellation does not apply. A unit directed three-cycle with
+opposite entries negated has row sums zero and every order reads
+$\pm1$. Taking $M$ equal to that cycle gives equality for the
+Frobenius constant and contradicts $1/(2\sqrt2)$.
+
+To check sharpness within the game, any integral skew matrix $B$
+of zero row sums can be realized off the diagonal as $2B$ by
+compatible sign moves for odd $b$. For a fixed row $i$ decompose
+its off-diagonal vector into differences of unit vectors. For
+$e_j-e_k$, use two moves selecting $i$ with $z_i=+1$ in both.
+Put $+1$ at $j$ and $-1$ at $k$ in both, and balance the remaining
+$b-3$ signs oppositely between the moves. Each move sums to one.
+Thus the cycle example also attains both lower constants on reachable
+matrices, since its largest rectangle has modulus one.
+
+For $b=2n+1$ with $n\ge2$ use the skew matrix $H_{ij}=1/(i-j)$ off the diagonal
+on $[n]$, zero on the diagonal. Take
+\[
+ B=\begin{pmatrix}H&-H\\-H&H\end{pmatrix}\oplus(0).
+\]
+It has zero row sums. Clear denominators for the realization above.
+Before scaling, $C(B)\le 2\pi n$ by the spectral bound $\|H\|\le\pi$
+(compress the multiplier $\mathrm i(\pi-t)$ on the circle).
+Listing the two blocks successively in natural order gives
+$2\sum_{k=1}^{n-1}(n-k)/k\asymp n\log n$. Scaling does not change
+the ratio.
+\end{proof}
+
+\paragraph{The repair for a prescribed block.}
+For disjoint row and column sets $R,D$ put
+$C_{R,D}(B)=\max_{U\subseteq R,V\subseteq D}|B(U,V)|$. The correct
+comparison, with a sharp coefficient, is
+\[
+ N(M)\ \ge\ \tfrac12|S|+
+ \tfrac12 C_{R,D}(M-M^\top).
+\]
+In particular if the opponent selects only rows in $R$, the reverse
+block vanishes and the raw rectangle can be used with coefficient
+$1/2$. A single skew edge across the cut, or a three-cycle, shows
+sharpness for the skew rectangle. For the raw rectangle under row
+restriction, sharpness follows from the next example. Without row
+restriction no finite multiplicative correction suffices by
+Proposition~\ref{p:kernel}. These are statements about terminal
+matrices. A strategy can impose extra restrictions on the matrices
+it reaches.
+
+\paragraph{The two-row strategy.}
+For $b\ge3$ the strategy in \cite[p.~5]{Franks} chooses row $1$ if $z_b>0$ and
+row $2$ otherwise. Thus $M_{1b}\ge0$, $M_{2b}\le0$ and
+$M_{1b}-M_{2b}\ge d$ in $d$ rounds. The two singleton rectangles
+give $N(M)\ge |S|/2+d/4$. The coefficient $1/4$ is best possible
+for this strategy even for compatible signs. For $b=3$ announce
+\[
+ (1,-1,1)^3,\quad(-1,1,1),\quad(1,-1,-1)^3,\quad(-1,1,-1)
+\]
+where superscripts denote repetitions. The selected entries maintain
+compatibility and return to $+1$. The rows of the result are
+$(2,-2,4),(2,-2,-4),(0,0,0)$. Here $S=0$ and $N(M)=2$.
+For $R=\{1,2\}$ and $D=\{3\}$ the raw cut is $4$. For the exact
+proportions in Remark 2.6, pad to $b=9$ with six more signs, three
+of each sign in every move. Alternate this auxiliary vector and
+its negative on successive visits to each chosen row. There are four
+visits per row. Place the original third letter last. This keeps the
+scores unchanged with $R=[3]$ and $D=[9]\setminus R$.
+
+\paragraph{What survives at the level of strategies.}
+For any horizon, choosing only rows of $R$ makes the restricted
+rectangle comparison valid on every branch. Without that restriction
+use skew rectangles. Both repairs give at most the square-root
+logarithmic scale per move when $d$ tends to infinity first. In
+particular a correct pointwise lower bound of this type will not
+produce a superlogarithmic rate.
+
+We extend the argument of Proposition~\ref{p:game} to
+the fixed upper-right rectangle and also to
+the full skew cut. Put $R=[\floor{b/3}]$, $D=[b]\setminus R$.
+For $b\ge3$ and the terminal scores $C_{R,D}(M)$, $C_{R,D}(M-M^\top)$ and
+$C(M-M^\top)$, the lower and upper limits of the minimax value
+divided by $d$ are $\Theta(\sqrt{\log b})$ as $b$ grows. Take the
+infimum over defender strategies against worst-case row choices.
+This holds for odd moves or signs, also with compatibility from
+$+1$ for odd $b$. The lower bound uses only rows in $R$.
+
+Indeed let $m$ be odd of order $\log b$ with $2^m\le |R|$.
+Use rows indexed by signs $s\in\sg^m$ and $m$ columns of $D$.
+For uniform signs $u\in\sg^m$, the mean of the matrices
+$\operatorname{sgn}(\ip{s}{u})u_j/4$, extended by zero, is
+$Q_{sj}=s_j\E|\sum u_i|/(4m)$ by symmetry. Each matrix is a convex
+combination of signed rectangles by splitting both sign vectors
+into level sets. Match $s$ to the signs in the chosen columns.
+Then $(Qz)_s\ge\E|\sum u_i|/4\ge\sqrt{m/3}/4$ by the second and
+fourth moments. Sum over rounds, using that the reverse block is zero.
+
+For the upper bound take both signs of all rectangle tests, subtracting
+the transpose for skew cuts. For a convex combination $Q$ of the
+tests, factor $Q_{ij}=\ip{u_i}{v_j}$ with vector norms at most
+$\sqrt2$. Use the two indicators of each rectangle scaled by the
+square root of its weight, putting its sign on one factor, then
+concatenate a second pair for the negative transpose if needed.
+Pair letters and give paired letters opposite signs. For odd $b$
+the leftover inherits the parent sign. The column differences have
+norm at most $2\sqrt2$. The vector balancing bound of Banaszczyk
+as stated in \cite[p.~1]{BDGL} gives choices with
+$\|Qz\|_\infty\le2+20\sqrt{2\ln(4b)}$. Indeed after normalization
+the symmetric strips with the row normals and half-width
+$\sqrt{2\ln(4b)}$ have intersection of Gaussian measure at least
+$1/2$ by a union bound. Work in the span of the normals.
+
+Use weights proportional to $\exp(\eta\ip{T}{M})$ over the tests $T$
+before each step, with $\eta=d^{-1/2}$. The resulting mean test $Q$
+has the preceding response for every possible row. Each individual
+increment has modulus at most $2b$. The inequality
+$e^x\le1+x+x^2e^{|x|}/2$ bounds the log of the weight sum increase
+by $\eta(2+20\sqrt{2\ln(4b)})+O_b(\eta^2)$. Summing and dividing by
+$\eta$ gives the asserted upper rate, including the initial log
+cardinality cost $O_b(\sqrt d)$.
+
+\section{The exact ternary maximum and the other odd alphabets}\label{sec:ternary}
+
+On the entire cube $[b]^d$, use the same alphabet order at every
+position in a lexicographic comparison. For a nonempty family
+$\mathcal P$ of alphabet orders let $\Delta(\mathcal P,d)$ denote
+the minimum over leaf signings of the largest absolute sum on a
+strict prefix (all lengths from zero through $b^d-1$). We consider
+also adjoining the whole set and allowing arbitrary odd integer
+weights in place of signs. These problems do not maximize over
+restrictions of the point set.
+
+\begin{thm}\label{t:exact3}
+For all $d\ge1$ and each of the four conventions just described,
+\[
+ \Delta(C_3,d)=\Delta(S_3,d)=1+\ceil{d/3},
+\]
+where $C_3$ consists of the three cyclic rotations. For every odd
+$b\ge5$, under the same conventions,
+\[
+ \Delta(S_b,d)\ \ge\
+ 1+\ceil{d\max\{2/5,\ \floor{\log_3 b}/3\}} .
+\]
+\end{thm}
+
+For cyclic orders with the whole set, the ternary lower bound is
+the bound of Newman and Nikolov \cite[Theorem 1 and Lemma 2]{NN}.
+We give a common proof to track the strict endpoint and the matching
+upper construction for all six orders. At $d=51$ the latter gives
+$18<51/(2\sqrt2)$, since $8\cdot18^2=2592<2601$. Thus the numerical
+conclusion of \cite[Proposition 2.1]{Franks} fails, even though its
+logarithmic consequence for three permutations holds. For the other
+odd alphabets the displayed lower bound implies its numerical
+conclusion. For this comparison the coefficient $1/3$ is optimal
+uniformly in odd $b\ge3$.
+
+\paragraph{Centering along a single path.}
+Let $W$ be the root sum, positive after a global change of sign.
+At a vertex of weight $w$ with child totals $z_i$ define the gain
+\[
+ g_\pi(i,z)=\sum_{j<_\pi i}z_j-\frac{w-z_i}{2}.
+\]
+It changes sign under reversal. For a path ending at a leaf of
+weight $u$, write $Y_\pi$ for the sum of the gains. The prefix just
+before the leaf has sum $Y_\pi+(W-u)/2$, since each earlier word
+departs from the path exactly once. The larger of the sums just
+before and through the leaf is $Y_\pi+(W+|u|)/2$.
+
+Fix a law on alphabet orders with probability at most $p$ for any
+letter to be last. Suppose that for every odd vector $z$ one can
+choose $i$ with
+\begin{equation}\label{r:gain}
+ \E_\pi g_\pi(i,z)\ \ge\ \gamma+\alpha(|z_i|-|w|),
+ \qquad 0\le\alpha\le1/2,\quad p\le1/2-\alpha.
+\end{equation}
+Choose the path by this rule without seeing the order. The same
+random order is used throughout. By linearity, the mean of the larger
+prefix sums is at least
+$d\gamma+(1/2-\alpha)W+(1/2+\alpha)|u|$.
+If the winning prefix is the whole set, its sum is $W$ and the leaf
+is last. This event has probability at most $p$ by its first letter.
+Even in this case an available singleton has absolute sum at least
+one. The mean maximum absolute strict prefix therefore loses at most
+$p(W-1)$ and is at least $1+d\gamma$. Integer rounding is valid.
+
+\begin{lem}\label{l:3}
+Uniform cyclic order on three letters satisfies \eqref{r:gain} with
+$\gamma=1/3$, $\alpha=1/6$ and $p=1/3$.
+\end{lem}
+\begin{proof}
+Use indices modulo three. The expected gain is
+$(z_{i-1}-z_{i+1})/6$. We need
+\[
+ z_{i-1}-z_{i+1}+|w|-|z_i|\ge2.
+\]
+For three positives the left side is $2z_{i-1}$, and for three
+negatives it is $-2z_{i+1}$. In the mixed case take the index with
+positive predecessor and negative successor. Use $|w|\ge w$ when
+$z_i>0$ and $|w|\ge-w$ otherwise, obtaining the same respective
+lower bounds.
+\end{proof}
+
+\paragraph{A signing that controls all six orders.}
+Index the cyclic orders by their middle letters, so that order $k$
+is $(k-1,k,k+1)$. At any vertex keep its prescribed sign $s$ and
+the three accumulated centered gains $Y$. Start with $(+1,0)$.
+Give child $j$ sign $-s$ and the other two sign $s$, where $j$ will
+be chosen at the vertex. Their sum is $s$. The possible increments
+for children $j+1,j-1,j$ are respectively
+\[
+ -s e_{j+1},\qquad s e_{j-1},\qquad -s e_{j+1}+s e_{j-1}.
+\]
+Each nonzero coordinate forbids just one choice of $j$ if we want
+its modulus never to increase on this step. If there is a zero,
+some choice remains. If all are nonzero with mixed signs, in cyclic
+order there is a coordinate of sign $s$ followed two places later
+by one of sign $-s$. They forbid the same $j$ between them. Again a
+choice remains. In these cases use any remaining choice.
+
+When all coordinates have the same strict sign, the three forbidden
+choices are distinct. Use the one forbidden by a coordinate of
+smallest modulus. Only that coordinate can increase in modulus.
+At time $t$ the absolute sum $|\sum_kY_k|$ is at most $t$, by
+the list of increments. For the maximum modulus to grow from
+$h\ge1$ to $h+1$, all three moduli must therefore have been $h$
+with equal signs, forcing $t\ge3h$. This proves by induction
+$\|Y\|_\infty\le\ceil{t/3}$, including the first increase from zero.
+Reverse orders give the negatives of the same centered values.
+Recursing to depth $d$ realizes every prescribed subtotal by signs.
+The shift to raw prefixes costs at most one. This and
+Lemma~\ref{l:3} prove the equality.
+
+\paragraph{A law on larger alphabets.}
+A full ternary tree on $b$ letters, with uniform cyclic rotations
+at every internal node, gives a law on orders by concatenation.
+When one letter is selected, its gain splits as a sum of gains
+at the consecutive splits on its path inside this alphabet tree.
+Each subtotal is odd. Applying Lemma~\ref{l:3} recursively telescopes
+the potential. Starting with a complete tree of depth
+$\floor{\log_3 b}$ and successively replacing leaves by three
+children gives the bound with $\gamma=\floor{\log_3 b}/3$,
+$\alpha=1/6$, $p\le1/3$.
+
+To improve the small alphabets, let $A,B$ be singletons and $C$
+the remaining $b-2\ge3$ letters. Order the blocks as
+$(C,A,B),(A,B,C),(B,C,A)$ with probabilities $2/5,2/5,1/5$.
+Inside $C$ use the ternary rule. Write $a,h,c$ for the respective
+subtotals of $A,B,C$. At every internal ternary split we may
+replace $(\gamma,\alpha)$ by $(1/5,1/10)$ in the gain inequality
+by multiplying its right side by $3/5$. To see this, choose one index
+that satisfies the original inequality and has nonnegative expected
+gain. If the three subtotals have one sign, every index satisfies
+the inequality and the gains sum to zero. For mixed signs the index
+with positive predecessor and negative successor used in
+Lemma~\ref{l:3} has positive expected gain. In either case the same
+index works after scaling, even if the original right side is negative. Thus some letter in $C$ earns at least
+$1/5+(|z_i|-|c|)/10$ internally. Including block comparisons, ten
+times the maximum of $\E g_\pi(i,z)+(|w|-|z_i|)/10$ is at least
+\[
+ \max\{-3h+c+|w|-|a|,\ 3a-c+|w|-|h|,\ h-a+2+|w|-|c|\}.
+\]
+This is at least four. For $a,h>0$ the second entry is at least
+$4a$, and for $a,h<0$ the first is at least $-4h$. For $a<0<h$
+the third is at least $2+h-a-|a+h|\ge4$. For $a>0>h$ the first
+two sum to $2(a-h)+2|w|$, at least eight except when
+$a=-h=1$ and $|w|=1$. Then $c=\pm1$ and one of them is four.
+This proves \eqref{r:gain} for $(\gamma,\alpha,p)=(2/5,1/10,2/5)$,
+completing the proof of Theorem~\ref{t:exact3}. \hfill$\square$
+
+\section{The quadratic average on the full cube}\label{sec:rms}
+
+Let $R_b(d)$ be the minimum of $\E_{\pi,x} L_\pi(M(x))^2$ over
+signings, with $x$ a uniform word and $\pi$ an independent uniform
+alphabet order. Here $M(x)$ is the sum of the updates along the
+path to $x$, using child subtotals. Thus the score is the strict
+prefix sum at $x$. This is the \emph{square} of the optimal RMS
+discrepancy for the indexed multiset of prefixes. No deduplication
+or averaging over arbitrary intervals is intended.
+
+\begin{thm}\label{t:rms}
+For all odd $b\ge3$ and $d\ge1$, put
+$c_b=(b-2)(b^2-1)/(12 b^2)$. Then
+\[
+ R_b(d)=c_b d+\frac{1-b^{-d}}2+
+ \frac{b+1}{12b}\left(\frac b2\big[1+(2/b-1)^{d-1}\big]+1-\frac2b\right).
+\]
+In particular $c_3=2/27$. The same minimum holds for odd integer
+weights. Adding the full prefix once per order gives the minimum
+$(b^d R_b(d)+1)/(b^d+1)$.
+\end{thm}
+This recovers the order of \cite[Proposition 2.13]{Franks} without
+using its (6). Indeed at $b=3$, $d=1$, with signs $(1,1,-1)$,
+the left side of that comparison is $7/9$ and the expected squared
+Frobenius norm of $A$ is $4$. A direct consequence of
+\eqref{r:second} uses $1/24$ on that squared norm. The target for
+the second moment is linear in $d$.
+
+\begin{proof}
+Put $D=A\bOne$ and $T_{ijk}=A_{ij}+A_{jk}+A_{ki}$ for $i<j<k$.
+Expanding squares gives
+\[
+ \sum_{i<j<k}T_{ijk}^2=b\sum_{i<j}A_{ij}^2-\|D\|_2^2.
+\]
+Indeed each edge square occurs $b-2$ times and each cross term is
+the negative of its contribution to $\|D\|_2^2$. Consequently
+\begin{equation}\label{r:tri}
+ \E_\pi L_\pi(M)^2=\frac{S^2}4+
+ \frac{\sum_{i<j<k}T_{ijk}^2+(b+1)\|D\|_2^2}{12b}.
+\end{equation}
+Along a random path each triangle is a martingale starting at zero.
+At a vertex with child totals $z$ the increment is zero outside
+the triple. Inside it the increments are $z_j-z_k,z_k-z_i,z_i-z_j$,
+each with probability $1/b$. Their conditional mean vanishes.
+Summing conditional second moments over triples gives
+\[
+ \frac{b-2}{b}\sum_{j<k}(z_j-z_k)^2
+ =(b-2)\left(\sum_j z_j^2-\frac{w^2}{b}\right),
+ \qquad w=\sum_j z_j .
+\]
+Write $w_t$ for the path subtotal at depth $t$, with $w_0=W$ and
+$w_d=u$. Orthogonality of martingale increments yields
+\[
+ \E_x\sum_{i<j<k}T_{ijk}^2
+ =(b-2)\left[
+ (b-1/b)\sum_{t=1}^{d-1}\E w_t^2+b\E u^2-W^2/b
+ \right].
+\]
+Also $S=W-u$, so $\E S^2=(1-2/b^d)W^2+\E u^2$.
+In \eqref{r:tri} the net coefficient of $W^2$ is
+$(1-2/b^d)/4-(b-2)/(12b^2)>0$. Replacing all subtotal squares
+by one and dropping the divergence term gives the lower bound
+$c_b d+(1-b^{-d})/2$.
+
+One final step gives a sharp estimate. At depth $d-1$ let $D_0$
+be the current divergence and put $h=D_0-z$. Conditional on this
+vertex, $D=h+w e_i$ for a uniform row $i$. Since $\sum h_j=-w$,
+\[
+ \E[\|D\|_2^2\mid\text{vertex}]
+ =\|h\|_2^2+(1-2/b)w^2
+ \ \ge\ \#\{j:(D_0)_j\text{ even}\}+1-2/b .
+\]
+Each $z_j$ is odd. Each divergence coordinate changes parity exactly
+on steps when its row is not selected. Thus the expected number of
+even coordinates after $d-1$ independent uniform choices is
+$b(1+(2/b-1)^{d-1})/2$. Substitution in \eqref{r:tri} gives the
+claimed expression as a lower bound.
+
+To attain it start with $W=1$. At each vertex of subtotal $w=\pm1$
+let $D_0$ denote its current divergence. Maintain the following
+invariant along \emph{every} path. All coordinates are $0,\pm1$
+except possibly one equal to $-2w$. For each nonzero coordinate
+assign $z_j=\operatorname{sgn}((D_0)_j)$. Complete the remaining
+signs to have sum $w$. This is possible because the prescribed signs
+sum to zero without an exception and to $w$ with an exception,
+using $\sum_j(D_0)_j=0$. The number of remaining positions is
+respectively odd or even.
+
+Now $h=D_0-z$ has only $0,\pm1$ entries. Its squared norm equals
+the number of even coordinates in $D_0$. For each possible child
+$i$, adding $w e_i$ can create an exception only if $h_i=w$.
+This occurs only at a former zero with $z_i=-w$, since a former
+exception gives $h_i=-w$. The new exception is $2w=-2z_i$,
+exactly as required for the child's subtotal. Starting at zero,
+the construction therefore works to every depth. Every subtotal
+square is one, and the last-step bound is attained. This proves
+the equality for both classes of weights.
+
+With $n=b^d$, adding the full prefix once per order changes the
+objective for each assignment to $n/(n+1)$ times the old objective
+plus $W^2/(n+1)$. The same construction minimizes both terms.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check.py} uses Python integers and rational
+arithmetic. Run \texttt{python -B check.py}. It checks the two short
+plays, the sign test and the common gain witness on odd triples in $[-19,19]^3$.
+For the ternary construction it groups paths having the same sign
+and six raw sums before the current subtree. Each successor is computed
+from sibling sums in the six actual orders. Break ties by the least
+eligible child index, also when minimizing the forbidden coordinate's
+absolute value. With this convention the 1247
+states at depth 51 account for $3^{51}$ paths. The two maxima are both 18.
+For $(b,d)=(3,1),(3,2),(5,1)$ direct enumeration of all signings
+gives mean-square minima $7/9,20/27,6/5$, respectively. The script
+also tests the parity construction through depth 60 for six odd
+alphabet sizes. These checks are separate from the proofs.
+
+\section{Large minors already occur among average comparisons}\label{s:det}
+
+The proof of \eqref{e:order} suggests studying the geometry of $\T_b$.
+There is an obstacle to any approach requiring all normalized
+subdeterminants to be bounded by an absolute constant. It persists for
+a comparison matrix whose one-sided value is exactly zero.
+
+\begin{prop}\label{p:det}
+For infinitely many $n$ there is $P\in\T_n$ with $P\bOne=0$ and
+$v(P)=0$, and a square minor of size $s=(1-o(1))n$ with
+$|\det P_{S,T}|^{1/s}\ge c\log\log n$. There also exist
+$Q\in\T_{5n}$ with $v(Q)\ge c'\log\log n$ retaining a minor of this
+same size and order of normalized determinant.
+\end{prop}
+
+\begin{proof}
+Take an integer $H\to\infty$, $M=8H!$, and choose $M^3\le l\le2M^3$
+so $n=lM-1$ is squarefree. Indeed a prime whose square divides $n$
+must exceed $H$, is at most $\sqrt{2}M^2$, and excludes just one
+residue class of $l$ modulo its square. Thus at most
+$(M^3+1)\sum_{a>H}a^{-2}+O(M^2)=o(M^3)$ integers are excluded.
+
+Let $U$ be the units modulo $n$, $s=|U|$, and $\chi$ the Jacobi
+symbol modulo $n$, zero on nonunits. Since $n\equiv7\bmod8$,
+$\chi(-1)=-1$ and $\chi(2)=1$. For odd primes $q\le H$ quadratic
+reciprocity and $n\equiv-1\bmod q$ give $\chi(q)=1$. Hence
+$\chi(a)=1$ for all $1\le a\le H$. Also $s/n\to1$. Indeed $n$ has
+$O(H)$ prime factors since each exceeds $H$. For any fixed $R>1$
+the number of primes in $(H,RH]$ is $o(H)$ by sieving out multiples
+of any fixed initial segment of the primes and then taking the segment
+to infinity (the Euler product diverges). Factors exceeding $RH$
+contribute $O(1/R)$ to the sum of reciprocal factors. Let $R$ grow.
+Finally $\log H\asymp\log\log n$.
+
+Write $e(t)=\exp(2\pi\mathrm i t)$. The elementary character identity
+\begin{equation}\label{e:sum}
+ \sum_{u\in U}\chi(u)e(uz/n)=\tau\chi(z),\qquad
+ \overline\tau=-\tau,\quad |\tau|=\sqrt n
+\end{equation}
+follows by changing variables for units $z$. For nonunits, vary the
+unit component at a common prime factor by the Chinese remainder
+theorem. The additive character stays fixed and the quadratic character
+sums to zero. Oddness and Parseval give the two properties of $\tau$.
+
+Here is a distribution on genuine orders of the residues $x$.
+Draw $u$ uniformly in $U$ and independently perturb each point
+$ux/n$ on the unit circle by a sample of density
+\[
+ F_H(t)=\frac{1}{H+1}\left|\sum_{a=0}^H e(at)\right|^2 .
+\]
+Cut at a uniform independent point and traverse in increasing order,
+reversing the result if $\chi(u)=-1$. Ties have probability zero.
+For distinct points with positive circular difference $t$ from $y$
+to $x$, averaging the centered comparison over the cut gives $1/2-t$.
+Its Fourier coefficients at $a\ne0$ are $1/(2\pi\mathrm i a)$.
+Averaging the two independent perturbations multiplies these by
+$(1-|a|/(H+1))_+^2$, leaving a finite sum. Now average over $u$ with
+the reversal sign. By \eqref{e:sum} and $\chi(a)=1$ for $1\le a\le H$,
+after a possible global reversal the resulting matrix is
+\[
+ P_{xy}=\frac{\Lambda}{\sqrt n}\chi(x-y),\qquad
+ \Lambda=\frac{n}{\pi s}\sum_{a=1}^H
+                \frac{(1-a/(H+1))^2}{a}\asymp\log H .
+\]
+The diagonal is zero on both sides. The finite set of possible orders
+makes this a convex combination. By \eqref{e:sum} the nonzero singular
+values are all $\Lambda$, with multiplicity $s$. Every column and row
+sums to zero, so the all-positive signing and the zero average of every
+output give $v(P)=0$. By Cauchy--Binet the sum of the squared order-$s$
+minors is $\Lambda^{2s}$. Some minor has normalized determinant at least
+$\Lambda/\binom ns^{1/s}\gtrsim\Lambda$.
+
+For the last assertion write $\Pi$ for the projection onto the
+orthogonal complement of the kernel. For a uniform sign vector $X$,
+\[
+ \Pr(\|\Pi X\|_2<\sqrt n/8)\le2^{-0.6n}
+\]
+for large $n$. Cover the radius-$\sqrt n$ ball in the kernel by a
+$\sqrt n/8$-net of size at most $17^{n-s}=2^{o(n)}$ using disjoint
+half-radius balls. On the event, $X$ lies within $\sqrt n/4$ of some
+net point. Its signs differ from those of that point in at most
+$n/16$ coordinates, and $H_2(1/16)<0.34$. This proves the estimate.
+For two independent random diagonal sign matrices $D_1,D_2$, take
+a union bound over $2^n$ signings. There is a choice with
+$\max_j\|PD_j x\|_\infty\ge\Lambda/8$ for every signing $x$, since
+$\|Py\|_2=\Lambda\|\Pi y\|_2$. Stack $\pm PD_1,\pm PD_2$ and divide
+by four. This is a matrix $B\in\I(4n,n)$ by zero extension of atoms.
+It has $v(B)\ge\Lambda/32$ and keeps the minor up to scale. The
+comparison construction in Lemma~\ref{l:alphabet} embeds $B/2$ as an
+actual block of $Q\in\T_{5n}$ and gives the claimed one-sided value.
+\end{proof}
+
+
+\section{What would settle the question?}
+Theorems~\ref{t:exact3} and~\ref{t:rms} concern an entire cube.
+They neither bound the worst restriction $H_b(d)$ from above nor
+give a rate larger than logarithmic in the alphabet for the maximum.
+The RMS formula averages over the paths, whereas the paired test
+takes a worst path on a prescribed restriction.
+
+For $\sigma=\infty$ it suffices to exhibit, for arbitrarily large
+$\lambda$, a partition and a feasible matrix making the sum in
+\eqref{e:gibbs} less than one. For finiteness it suffices to find,
+for each partition, a law with $W_{\ceil{r^\delta}}\le C H$ for
+fixed $C$ and $0<\delta\le1$. Theorem~\ref{t:stops} limits the
+usefulness of optimizing shorter lists.
+
+Equivalently, is $F_a(a^4)=O(a^4\log a)$? A bound
+$H_b(d)\le C d\log b+o_b(d)$ with absolute $C$ would suffice by
+Theorem~\ref{t:main}. The depth matters. At $d=1$ the terminal
+letters realize every order of $a$ points, so $F_a(1)=\ceil{a/2}$
+regardless of the long-depth question.
+
+The smallest nontrivial paired test illustrates the distinction
+between a single depth and a rate. One has $P_2(1)=2$ since a
+single row of an atom can match both signs. Yet $J(2)=1/2$.
+Indeed if a two-row matrix $A$ has $v(A)>0$, testing $x$ and $-x$
+forces $|(A_1-A_2)x|\ge2v(A)$ for every $x$. Each coefficient of
+the difference has modulus at most one. Choosing successive signs
+to decrease the absolute running sum keeps it at most one. The
+binary example with a zero column appended attains equality.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{BDGL}
+N. Bansal, D. Dadush, S. Garg and S. Lovett.
+\emph{The Gram--Schmidt walk: a cure for the Banaszczyk blues}.
+\href{https://arxiv.org/abs/1708.01079v1}{arXiv:1708.01079v1}, 2017.
+\bibitem{Franks}
+C. Franks.
+\emph{A simplified disproof of Beck's three permutations conjecture
+and an application to root-mean-squared discrepancy}.
+\href{https://arxiv.org/abs/1811.01102v3}{arXiv:1811.01102v3}, 2018.
+Numbering refers to this version.
+\bibitem{NN}
+A. Newman and A. Nikolov.
+\emph{A counterexample to Beck's conjecture on the discrepancy of
+three permutations}.
+\href{https://arxiv.org/abs/1104.2922v1}{arXiv:1104.2922v1}, 2011.
+\bibitem{SST}
+J. H. Spencer, A. Srinivasan and P. Tetali.
+\href{https://www.cs.umd.edu/~srin/PDF/disc-unpub.pdf}{\emph{The
+discrepancy of permutation families}}. Manuscript.
+\bibitem{Thesis}
+C. Franks. \href{https://colefranks.github.io/images/site-ThesisPhD.pdf}{Doctoral thesis},
+May 2019, Chapter 2, pp.~12, 16--18.
+See Proposition 2.7, Lemma 2.16, (2.9) and Remark 2.17.
+\bibitem{Journal}
+C. Franks. Journal version of \cite{Franks}.
+\emph{Combinatorics, Probability and Computing} 30 (2021), 398--411.
+\href{https://doi.org/10.1017/S0963548320000474}{doi:10.1017/S0963548320000474}.
+Online 26 October 2020. Bibliographic record only.
+\end{thebibliography}
+\endgroup
+\end{document}
