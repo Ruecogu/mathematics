@@ -2,7 +2,7 @@
 
 [Zhaoqing Wang (Rueco)](https://orcid.org/0009-0002-2079-666X) · Independent Researcher
 
-14 projects · 16 manuscripts · 11 Zenodo records
+14 projects · 16 manuscripts · 15 Zenodo records
 
 [Analysis](#analysis) · [Geometry](#geometry) · [Spectral theory](#spectral-theory) · [Probability](#probability) · [Combinatorics](#combinatorics) · [Evolutionary dynamics](#evolutionary-dynamics)
 
@@ -22,7 +22,7 @@ Choose a paper to read its PDF, or open the project for source files and verific
 | [Eight directions illuminate every four-dimensional cap body](geometry/four-dimensional-cap-bodies/eight.pdf) | [Files](geometry/four-dimensional-cap-bodies/) | [10.5281/zenodo.25756431](https://doi.org/10.5281/zenodo.25756431) |
 | [Illuminating unconditional cap bodies by a single plane rotation](geometry/unconditional-cap-illumination/rotation.pdf) | [Files](geometry/unconditional-cap-illumination/) | [10.5281/zenodo.25756574](https://doi.org/10.5281/zenodo.25756574) |
 | [The expected volume of a random tetrahedron in a solid half-ball](geometry/half-ball-tetrahedron/halfball.pdf) | [Files](geometry/half-ball-tetrahedron/) | [10.5281/zenodo.25756614](https://doi.org/10.5281/zenodo.25756614) |
-| [A dimension threshold for stochastic reversal of random simplex volumes](geometry/random-simplex-reversal/threshold.pdf) | [Files](geometry/random-simplex-reversal/) | — |
+| [A dimension threshold for stochastic reversal of random simplex volumes](geometry/random-simplex-reversal/threshold.pdf) | [Files](geometry/random-simplex-reversal/) | [10.5281/zenodo.25757351](https://doi.org/10.5281/zenodo.25757351) |
 
 ## Spectral theory
 
@@ -36,7 +36,7 @@ Choose a paper to read its PDF, or open the project for source files and verific
 | Paper | Project | Zenodo |
 | :--- | :--- | :--- |
 | [Survival in cones with vanishing drift: Dyadic estimates and two scales at a face](probability/vanishing-drift-cones/dyadic.pdf) · [Supplement](probability/vanishing-drift-cones/survival.pdf) | [Files](probability/vanishing-drift-cones/) | [10.5281/zenodo.25756555](https://doi.org/10.5281/zenodo.25756555) |
-| [Atoms of hitting times in reversible chains and the role of the target degree](probability/hitting-time-atoms/atoms.pdf) | [Files](probability/hitting-time-atoms/) | — |
+| [Atoms of hitting times in reversible chains and the role of the target degree](probability/hitting-time-atoms/atoms.pdf) | [Files](probability/hitting-time-atoms/) | [10.5281/zenodo.25757346](https://doi.org/10.5281/zenodo.25757346) |
 
 ## Combinatorics
 
@@ -44,14 +44,14 @@ Choose a paper to read its PDF, or open the project for source files and verific
 | :--- | :--- | :--- |
 | [Local label reversal and cycle-Wilf equivalence](combinatorics/cycle-wilf-equivalence/answer.pdf) | [Files](combinatorics/cycle-wilf-equivalence/) | [10.5281/zenodo.25756520](https://doi.org/10.5281/zenodo.25756520) |
 | [Digit orders and mixtures of signed intervals](Digit-orders/digit-orders.pdf) | [Files](Digit-orders/) | [10.5281/zenodo.25756599](https://doi.org/10.5281/zenodo.25756599) |
-| [Sharp asymptotics for runs of log-concavity failures in trees](combinatorics/tree-log-concavity/sharp.pdf) | [Files](combinatorics/tree-log-concavity/) | — |
+| [Sharp asymptotics for runs of log-concavity failures in trees](combinatorics/tree-log-concavity/sharp.pdf) | [Files](combinatorics/tree-log-concavity/) | [10.5281/zenodo.25757364](https://doi.org/10.5281/zenodo.25757364) |
 
 ## Evolutionary dynamics
 
 | Paper | Project | Zenodo |
 | :--- | :--- | :--- |
 | [Optimal directed amplifiers for the Moran process under degree and arc constraints](evolutionary-dynamics/directed-moran-amplifiers/directed.pdf) | [Files](evolutionary-dynamics/directed-moran-amplifiers/) | [10.5281/zenodo.25756603](https://doi.org/10.5281/zenodo.25756603) |
-| [Sharp extinction asymptotics for the Moran process on megastars](evolutionary-dynamics/moran-megastars/megastars.pdf) | [Files](evolutionary-dynamics/moran-megastars/) | — |
+| [Sharp extinction asymptotics for the Moran process on megastars](evolutionary-dynamics/moran-megastars/megastars.pdf) | [Files](evolutionary-dynamics/moran-megastars/) | [10.5281/zenodo.25757342](https://doi.org/10.5281/zenodo.25757342) |
 
 ## Version history
 
