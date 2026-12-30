@@ -1,6 +1,6 @@
 # Mathematics
 
-[Zhaoqing Wang (Rueco)](https://orcid.org/0009-0002-2079-666X) · Independent Researcher
+[Rueco](https://orcid.org/0009-0002-2079-666X) · Independent Researcher
 
 14 projects · 16 manuscripts · 15 Zenodo records
 
