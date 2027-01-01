@@ -1,0 +1,7 @@
+# License scope
+
+Copyright 2027 Zhaoqing Wang (Rueco)
+
+- paper.tex, paper.pdf and the paper text including the abstract in README.md — [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Credit the author, link to https://creativecommons.org/licenses/by/4.0/ and indicate changes.
+- reproduction documentation, .gitattributes and SHA256SUMS — [Apache-2.0](LICENSES/Apache-2.0.txt).
+- LICENSES/ contains the unmodified license texts.

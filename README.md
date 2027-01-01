@@ -2,9 +2,9 @@
 
 [Rueco](https://orcid.org/0009-0002-2079-666X) · Independent Researcher
 
-14 projects · 16 manuscripts · 15 Zenodo records
+17 projects · 19 manuscripts · 18 Zenodo records
 
-[Analysis](#analysis) · [Geometry](#geometry) · [Spectral theory](#spectral-theory) · [Probability](#probability) · [Combinatorics](#combinatorics) · [Evolutionary dynamics](#evolutionary-dynamics)
+[Analysis](#analysis) · [Geometry](#geometry) · [Spectral theory](#spectral-theory) · [Probability](#probability) · [Combinatorics](#combinatorics) · [Evolutionary dynamics](#evolutionary-dynamics) · [Information theory](#information-theory) · [Learning theory](#learning-theory)
 
 Choose a paper to read its PDF, or open the project for source files and verification instructions. Cite the version DOI where available.
 
@@ -52,6 +52,19 @@ Choose a paper to read its PDF, or open the project for source files and verific
 | :--- | :--- | :--- |
 | [Optimal directed amplifiers for the Moran process under degree and arc constraints](evolutionary-dynamics/directed-moran-amplifiers/directed.pdf) | [Files](evolutionary-dynamics/directed-moran-amplifiers/) | [10.5281/zenodo.25756603](https://doi.org/10.5281/zenodo.25756603) |
 | [Sharp extinction asymptotics for the Moran process on megastars](evolutionary-dynamics/moran-megastars/megastars.pdf) | [Files](evolutionary-dynamics/moran-megastars/) | [10.5281/zenodo.25757342](https://doi.org/10.5281/zenodo.25757342) |
+
+## Information theory
+
+| Paper | Project | Zenodo |
+| :--- | :--- | :--- |
+| [Encoder Actions and Access to Side Information in Lossy Source Coding](information-theory/encoder-actions/main.pdf) | [Files](information-theory/encoder-actions/) | [10.5281/zenodo.25870124](https://doi.org/10.5281/zenodo.25870124) |
+| [Information in the Pairing: Encoder Actions and Noncausal State Communication](information-theory/information-in-the-pairing/main.pdf) | [Files](information-theory/information-in-the-pairing/) | [10.5281/zenodo.25870127](https://doi.org/10.5281/zenodo.25870127) |
+
+## Learning theory
+
+| Paper | Project | Zenodo |
+| :--- | :--- | :--- |
+| [Profile error and optimal directions in fixed windows for six experts with geometric stopping](learning-theory/six-experts-geometric-stopping/paper.pdf) | [Files](learning-theory/six-experts-geometric-stopping/) | [10.5281/zenodo.25870128](https://doi.org/10.5281/zenodo.25870128) |
 
 ## Version history
 

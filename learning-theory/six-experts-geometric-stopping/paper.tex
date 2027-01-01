@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{159mm}
+\setlength{\textheight}{242mm}
+\setlength{\oddsidemargin}{0.1mm}
+\setlength{\evensidemargin}{0.1mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{26pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape Six experts with geometric stopping}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\prof}{\overline U}
+\newcommand{\B}{\mathcal B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\res}{\overline R}
+\newcommand{\vol}{\mathcal L^6}
+\pdfinfo{/Title (Profile error and optimal directions in fixed windows for six experts with geometric stopping) /Author (\pdfescapestring{Zhaoqing Wang (Rueco)}) /Subject (Mathematics preprint) /Keywords (prediction with expert advice, Bellman equation, geometric stopping)}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Profile error and optimal directions in fixed windows\\[4pt]
+for six experts with geometric stopping\par}
+\vspace{6pt}
+{\normalsize Zhaoqing Wang (Rueco)\par}
+{\small Independent Researcher\par
+\texttt{ruecogu@gmail.com} \quad ORCID 0009-0002-2079-666X\par
+1 January 2027\par}
+\end{center}
+\begin{abstract}
+For the continuous six-expert Bellman equation we estimate the error of
+the one-leader profile of Calder and Drenska. In units in which the
+two-expert correction decays as $e^{-g}$ in the lead $g$, the profile
+error is at most $110e^{-2g}$ and has a matching exponential lower
+bound on every set of bounded follower spread. We identify complementary
+directions and take the representative selecting the leader. At strict
+order the profile ties five representatives. For each nonempty bounded
+open set of strictly ordered follower scores, there is a fixed length
+such that the product of any sufficiently distant leader interval of
+that length and the given set contains a set of positive six-dimensional
+measure on which every optimal representative selects the leader and
+exactly one of ranks three through six. We quantify the measure and
+the losses of the other 28 representatives using a six-pair average at
+a tie for first place, a comparison barrier and tilted test functions.
+\end{abstract}
+
+\section{The equation and the results}
+
+In prediction with expert advice, a binary direction specifies a set of
+experts whose scores move together. We study the continuous limit with
+geometric stopping. Write $u_n$ for the value in
+\cite[(2.1)]{CD}. We use the units
+\[
+ U_n(x)=\sqrt2\,u_n(x/\sqrt2),\qquad U=U_6,\qquad
+ D_v=v\cdot\nabla,\qquad \phi(x)=\max_i x_i .
+\]
+The value is the viscosity solution with bounded correction $U-\phi$ of
+\begin{equation}\label{eq}
+ U-\max_{v\in\{0,1\}^6}D_v^2 U=\phi\quad\text{on }\R^6 .
+\end{equation}
+The coordinates are interchangeable and $U(x+c\one)=U(x)+c$.
+At points of second differentiability $D^2U\,\one=0$, so complementary
+directions have equal curvature. We write $x=(s,z)$, where $s$ is a
+highest score and $z\in\R^5$ lists the followers. Set
+\[
+ M=\max_i z_i,\qquad g=s-M,\qquad d_i=M-z_i .
+\]
+For independent exponential variables $Y_i$ of rate $2$, put
+\begin{equation}\label{profile}
+ H(z)=\tfrac14\,\mathbb E\exp\!\big(\max_{1\le i\le5}(z_i+Y_i)\big),
+ \qquad \prof(s,z)=s+e^{-s}H(z).
+\end{equation}
+Thus $H(z)=\sqrt2\,h_5(z/\sqrt2)$ for the profile of
+\cite[Theorem 2.1]{CD}. The definition of $\prof$ is independent of
+the choice of a highest coordinate in a tie.
+
+Calder and Drenska proved that $e^s(U-s)\to H(z)$ locally uniformly
+in $z$ as $s\to\infty$. They also ruled out a single globally optimal
+rank direction for six or more experts \cite[Theorem 2.7]{CD}.
+Our first result quantifies the difference between the profile and the
+value at finite scores.
+
+\begin{theorem}[Profile error]\label{error}
+For all $s\ge M$, including ties, one has
+\begin{equation}\label{bounds}
+ \frac{1}{2\,500\,000}\exp\!\left(-2g-\sum_{i=1}^5d_i\right)
+ \ \le\ \prof(s,z)-U(s,z)\ \le\ 110e^{-2g}.
+\end{equation}
+\end{theorem}
+
+If $\max z_i-\min z_i\le D_0$, the coefficient of $e^{-2g}$ in the
+lower bound can be taken to be $e^{-4D_0}/(2\,500\,000)$.
+Thus the error has exponential rate $2\sqrt2$ in the original score
+gap. The estimate does not identify a limiting coefficient.
+We will see why a positive uniform lower coefficient is impossible
+over all follower configurations.
+
+For the second result take $s>z_1>\cdots>z_5$ and use exclusively
+the representatives
+\[
+ \V=\{(1,\one_J):J\subseteq\{1,\ldots,5\}\},\qquad
+ R_v=U-s-D_v^2U .
+\]
+Here $\one_J$ is the five-dimensional indicator of $J$.
+At points of second differentiability, a direction is optimal if
+$R_v=0$. For the profile, the zero residual directions are exactly
+$100000$ and the four members of
+\[
+ \B=\{101000,100100,100010,100001\}
+\]
+by \cite[Lemma 4.2 and Remark 4.10]{CD}. In particular the leading
+profile does not distinguish the leader-only representative from
+the four members of $\B$ in the far field.
+
+Here are explicit constants for a fixed window. Given $K>0$, set
+\begin{align}
+ c&=(2\,500\,000)^{-1},\qquad c_* =32/315,\qquad
+ a_K=c e^{-12K},\qquad b_K=110e^{2K},\notag\\
+ T_K&=\max\{2,\,1+\log(16 b_K/a_K)\},\qquad L_K=64 e^{K+2},\label{windowconst}\\
+ m_K&=c_* e^{-9K},\qquad n_K=\tfrac12 e^{-K}(1-e^{-2})^4,\qquad
+ A_K=\left(\frac{200a_K}{\min(m_K,n_K)}\right)^{1/6}.\notag
+\end{align}
+Balls and norms are Euclidean. Write $\omega_6=\pi^3/6$.
+
+\begin{theorem}[Simultaneous exclusion in fixed windows]\label{window}
+Let $S>K+2$ and $A_K e^{-S/6}\le r\le1$. Suppose the closed ball
+$\overline B(z^*,r)$ lies in $[-K,K]^5$ and
+$z_i-z_{i+1}\ge r$ on that ball for $1\le i\le4$.
+There is a measurable set $G$ of points of second differentiability in
+\[
+ (S,S+T_K)\times B(z^*,r)
+\]
+such that
+\begin{equation}\label{volume}
+ \vol(G)\ \ge\ \omega_6\left(\frac{a_K}{256 T_K L_K}\right)^6 e^{-6S},
+ \qquad
+ \min_{v\in\V\setminus\B} e^s R_v\ \ge\ \frac{a_K}{16 T_K}e^{-S}
+ \quad\text{on }G .
+\end{equation}
+At every point of $G$, at least one direction is optimal and all
+optimal representatives belong to $\B$.
+\end{theorem}
+
+Every nonempty bounded open set in the strictly ordered follower
+chamber contains a ball meeting the geometric conditions for some $K$
+and some fixed $r>0$. The lower bound on $r$ then holds for all
+sufficiently large $S$. The window length in the original units is
+$T_K/\sqrt2$. The result also applies to shrinking balls. For example,
+one can take $z^*=r(8,4,0,-4,-8)$ and $r=A_K e^{-S/6}$ for large $S$.
+
+The same set in \eqref{volume} works for all 28 excluded representatives.
+Individual positive-measure failure sets would not by themselves imply
+this intersection property. The theorem makes no assertion on each fixed
+line of follower scores, on the probability of hitting $G$ along a
+controlled path, or on which member of $\B$ wins. We work throughout
+with \eqref{eq}.
+
+\section{Inputs and line comparisons}\label{inputs}
+
+We specify the inputs from \cite{CD} in the units of \eqref{eq}.
+By Lemma 2.3 there, $U$ is $C^{1,1}$ and
+\begin{equation}\label{hess}
+ 0\preceq D^2U\preceq4(U-\phi)\,\mathrm{Id}\quad\text{almost everywhere}.
+\end{equation}
+In particular $U$ is convex, as is seen by local mollification.
+The Lipschitz gradient is differentiable almost everywhere.
+At such points the second-order Taylor polynomial, perturbed by
+$\pm\ep$ times squared distance to the point, gives upper and lower
+tests for \eqref{eq}. Sending $\ep$ to zero proves the equation there.
+
+For $s\ge M$ introduce
+\begin{equation}\label{defE}
+ V(s,z)=e^s(U(s,z)-s),\qquad E(s,z)=H(z)-V(s,z)=e^s(\prof-U).
+\end{equation}
+By \cite[Proposition 4.5, Lemma 4.6 and Corollary 3.5]{CD},
+$0\le E\le H$ and $E$ is nonincreasing in $s$ at fixed $z$.
+We have $E(s+c,z+c\one)=e^c E(s,z)$.
+Lemmas 4.1 and 4.2 of \cite{CD} give $H\in C^2$,
+$H(z+c\one)=e^cH(z)$ and $H(z)\le(64/63)e^M$.
+
+Translate to $M=0$, choose $z_1=0$ and put
+$I_0=\{2,3,4,5\}$. No order among these four followers is needed.
+Write $x_i=e^{-2d_i}$ for $i\in I_0$ in the next two sections,
+$\sigma_j$ for the elementary symmetric polynomials of these four
+numbers, and $D(d)=\sigma_2$. Formula (4.2) of \cite{CD} reads
+\begin{equation}\label{expansion}
+ H=\tfrac12+\tfrac16\sigma_1-\tfrac1{30}\sigma_2
+             +\tfrac1{70}\sigma_3-\tfrac1{126}\sigma_4 .
+\end{equation}
+
+\begin{lemma}\label{lines}
+Along $(s+t,z+t\one_J)$, with $J\subseteq I_0$, on any interval
+where $s+t\ge0$ and all followers stay at or below zero, $V$ is concave
+in $y=e^{2t}$. For $|J|=1$, $E$ is convex in $y$. Moreover, for
+each $i\in I_0$,
+\begin{equation}\label{drop}
+ 0\le E(s,z)\le \frac16\sum_{k\in I_0\setminus\{i\}}x_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the exponential coordinate from the proof of
+\cite[Lemma 4.7, p.~22]{CD}. On any subinterval interpolate the two endpoint values of $U$
+by $s+t+A e^t+B e^{-t}$. This solves the linear equation in the
+given direction with right hand side $s+t$. By the segment comparison
+in \cite[Lemma 3.1(ii)]{CD}, $U$ lies above this interpolant.
+After subtracting $s+t$ and multiplying by $e^{s+t}$ the interpolant
+is affine in $y$. For one moving follower \eqref{expansion} is also
+affine in $y$. Ties at the endpoints are allowed.
+
+Keep the leader, the zero follower and follower $i$. By permutation
+symmetry and the lower inequality of \cite[Lemma 3.4]{CD}, $U$
+dominates the three-expert value on these coordinates. For three
+experts the profile is exact by \cite[Proposition 4.5]{CD}, so
+$V\ge1/2+x_i/6$. Now $3\sigma_3\le2\sigma_2$ by summing each pair
+product times the sum of the two remaining variables. This proves
+\eqref{drop} from \eqref{expansion}.
+\end{proof}
+
+In particular, at fixed $g$ one may send the four followers in $I_0$
+to $-\infty$. Inequality \eqref{drop} then rules out a uniform positive
+lower bound depending on $g$ alone.
+
+\section{The upper bound by averaging six pairs}
+
+\subsection{A first-order identity at a tie}
+Keep $M=z_1=0$ and put $F(d)=E(0,(0,-d))$, where $d$ now lists
+the four depths in $I_0$. At a tie for first place we take derivatives
+of the fixed-label expression $H(z)-e^s(U(s,z)-s)$, which extends
+smoothly to first order across that tie. Write $E_i=\partial_{z_i}E$
+and similarly for $H$. The negative right derivative of $\prof$
+along the line increasing $s$ and decreasing $z_1$ at unit speed is
+\[
+ \gamma=H+H_1-1=2H-1-\sum_{i\in I_0}H_i
+       =\tfrac1{15}\sigma_2-\tfrac2{35}\sigma_3+\tfrac1{21}\sigma_4 .
+\]
+Indeed $\sum_{i=1}^5 H_i=H$, and differentiating in the four low
+coordinates multiplies a monomial of degree $j$ in \eqref{expansion}
+by $2j$ after summation. By $3\sigma_3\le2D$ and $\sigma_4\le D$,
+\begin{equation}\label{cusp}
+ D/35\le\gamma\le4D/35 .
+\end{equation}
+At $s=z_1=0$, symmetry gives $U_s=U_{z_1}$. Thus
+\[
+ E_s-E_1=E-\gamma,\qquad E_s+E_1+\sum_{i\in I_0}E_i=E .
+\]
+Use angle brackets for the uniform average over the six unordered
+pairs in $I_0$. Each index appears in half of them, whence
+\begin{equation}\label{average}
+ \av{E_s+E_i+E_j}=F(d)-\gamma/2 .
+\end{equation}
+The term $E$ in the difference identity comes from differentiating
+the factor $e^s$ in \eqref{defE}.
+
+\subsection{One forward step and two half steps back}
+\begin{lemma}\label{top}
+For every $d\in[0,\infty)^4$, $F(d)\le9D(d)$.
+\end{lemma}
+\begin{proof}
+Set $h=\log 2$. If some $d_i<2h$, then $x_i>1/16$, and
+\eqref{drop} gives $F\le(16/6)D$. Assume henceforth that $d_i\ge2h$
+for all four indices.
+
+For a pair $i,j$, increase $s,z_i,z_j$ together by $t$ from $0$ to
+$h$. Denote the endpoint value of $E$ by $E^{ij}$. In the variable
+$y=e^{2t}$ the quadratic coefficient of $H$ is
+\[
+ x_i x_j\left(-\frac1{30}+\frac{x_k+x_l}{70}
+                         -\frac{x_kx_l}{126}\right)\ge -x_ix_j/30,
+ \qquad \{k,l\}=I_0\setminus\{i,j\}.
+\]
+The right tangent of the concave function $V$ at $y=1$ bounds it from
+above at $y=4$. Since $dy/dt=2$ initially, Lemma~\ref{lines} gives
+\[
+ E^{ij}\ge F(d)+\tfrac32(E_s+E_i+E_j)-\tfrac9{30}x_i x_j .
+\]
+Averaging and using \eqref{average} and \eqref{cusp} gives
+\begin{equation}\label{forward}
+ \av{E^{ij}}\ge\tfrac52 F(d)-\left(\tfrac3{35}+\tfrac3{10}\right)D(d).
+\end{equation}
+
+At this endpoint interpolate along the direction moving only $s$
+and $z_i$, between a retreat of $h/2$ and an advance until $z_i=0$.
+The current, retreat and zero values of the exponential coordinate
+are $4x_i,2x_i,1$. By convexity the weight on the zero endpoint is
+\[
+ \lambda_i=\frac{2x_i}{1-2x_i}\le\frac{16}{7}x_i .
+\]
+There retain $i$ in \eqref{drop}. Each other exponential coordinate
+is at most four times its initial value. The weighted contribution
+is at most $(16/7)(4/6)D$. On the retreat branch make the same
+interpolation for $j$. The other coordinates are now at most twice
+their initial values, so the new zero endpoint costs at most
+$(16/7)(2/6)D$. The two retreats leave $s=0$ and
+$d^{ij}=d-(h/2)(e_i+e_j)$, using unit vectors indexed by $I_0$.
+The weight on this branch is at most one and $F\ge0$. Consequently
+\[
+ E^{ij}\le F(d^{ij})+\tfrac{16}7D(d),\qquad
+ \tfrac52 F(d)\le3D(d)+\av{F(d^{ij})},
+\]
+where the second inequality follows from \eqref{forward} and
+$3/35+3/10+16/7=187/70<3$.
+
+Each fixed monomial of $D$ acquires factors $4,2,2,2,2,1$ over the
+six retreats. Hence $\av{D(d^{ij})}=(13/6)D(d)$.
+Induct on $\lfloor\sum_{i\in I_0} d_i/h\rfloor$.
+Every successor has nonnegative depths and its index drops by one.
+The shallow case above starts the induction. The induction closes
+since $3+9(13/6)=9(5/2)$. The strict gain $5/2-13/6=1/3$ occurs
+after averaging. A single chosen pair can multiply a monomial by four.
+\end{proof}
+
+\subsection{Returning to a single leader}
+Fix $a>0$. For $0\le k\le4$ let $Q_k$ be the supremum of $E$ for
+$M=0$, $s\ge(4-k)a$ and $k$ specified followers at depth at least
+$a$. The labels of the specified followers do not matter. Monotonicity
+in $s$ and Lemma~\ref{top} give $Q_4\le54e^{-4a}$.
+
+For $k<4$ set $m=5-k$. If another depth is at least $a$ we already
+have $E\le Q_{k+1}$. For an unspecified depth in $(0,a)$,
+interpolate using Lemma~\ref{lines} between depths $a$ and zero.
+The deep endpoint uses at most $a$ of the lead and is bounded by
+$Q_{k+1}$. The other endpoint increases $s$ and the number at zero.
+Iteration leaves only the case of $m$ unspecified followers at zero.
+
+For fixed $s$ in this case, maximize
+$E+\ep\sum_{i\ \mathrm{specified}}z_i$ over the specified coordinates
+$z_i\le-a$. Boundedness of $E$ and the penalty give a maximizer.
+At it $E_i\ge-\ep$ for those coordinates, also at a right endpoint
+by the left derivative. Symmetry, translation and $E_s\le0$ imply
+for any unspecified $j$ that
+\[
+ E_s+E_j=(1-1/m)E_s+
+       \frac{E-\sum_{i\ \mathrm{specified}}E_i}{m}
+       \le \frac{E+k\ep}{m}.
+\]
+Retreat $s,z_j$ together by $a$. Another follower stays at zero
+since $m\ge2$. The tangent lower bound for $E$ in $y$ yields
+\[
+ Q_{k+1}\ge E-(1-e^{-2a})\frac{E+k\ep}{2m}.
+\]
+As $\ep\downarrow0$ the unpenalized values at the maximizers tend to
+the fixed-$s$ supremum, by comparison with each fixed finite point.
+Taking the supremum in $s$ gives
+$Q_k\le(1-1/(2m))^{-1}Q_{k+1}$. Therefore
+\[
+ Q_0\le\prod_{m=2}^5(1-1/(2m))^{-1} Q_4
+       =\tfrac{128}{63}Q_4 .
+\]
+Take $a=s/4$ for $s>0$. We get $E\le(54\cdot128/63)e^{-s}
+<110e^{-s}$. Continuity covers $s=0$. Multiplying by $e^{-s}$ and
+undoing the translation proves the upper bound in \eqref{bounds}.
+
+\section{A lower bound by comparison}
+
+\subsection{Residuals of the profile}
+Return to arbitrary $M$ and first suppose $s>M$. Write
+$v=(1,\one_J)$, $D_J=\sum_{i\in J}\partial_{z_i}$ and
+$\res_v=\prof-s-D_v^2\prof$. Direct differentiation gives
+\begin{equation}\label{residual}
+ e^s\res_v=2D_J H-D_J^2H
+   =\sum_{i\in J}(2H_i-H_{ii})-2\sum_{\{i,j\}\subseteq J}H_{ij}.
+\end{equation}
+The pair sum is unordered. Put $\rho_i(t)=e^{-2(t-z_i)}$ for $t\ge M$.
+In our units \cite[(4.6), (4.9)]{CD} give
+\begin{align}
+ 2H_i-H_{ii}
+ &=\begin{cases}
+  \frac12 e^M\prod_{\ell\ne i}(1-\rho_\ell(M)),
+       &z_i\text{ is the unique maximum of }z,\\
+  0,&\text{otherwise},
+ \end{cases}\label{diagonal}\\
+ -H_{ij}
+ &=\int_M^\infty e^t\rho_i(t)\rho_j(t)
+            \prod_{\ell\ne i,j}(1-\rho_\ell(t))\,dt\qquad(i\ne j).
+ \label{mixed}
+\end{align}
+Thus $\res_v\ge0$. For any distinct $i,j\in J$ we have
+\begin{equation}\label{pair}
+ \res_v\ge c_* e^{-g-2(d_i+d_j)},\qquad
+ c_* =2\int_0^\infty e^{-3u}(1-e^{-2u})^3\,du=\frac{32}{315}.
+\end{equation}
+Indeed, with $u=t-M$ in \eqref{mixed}, each of the three remaining
+factors is at least $1-e^{-2u}$. Expanding the cube gives
+$2(1/3-3/5+3/7-1/9)$.
+
+\subsection{A correction with ten supporting terms}
+Let $N=\log\sum_{i=1}^5 e^{z_i}$ and define
+\begin{align*}
+ B_0&=\exp\!\left(-2s+\sum_i z_i-3N\right)
+     =\exp\!\left(-2g-\sum_i d_i-3(N-M)\right),\\
+ B_I&=\exp\!\left(-3s+2\sum_{i\in I} z_i-3N\right)
+     =\exp\!\left(-3g-2\sum_{i\in I}d_i-3(N-M)\right)
+        \quad (|I|=3),\\
+ B&=B_0+4\sum_{I\subseteq\{1,\ldots,5\},\ |I|=3}B_I,\qquad
+ W=\prof-\delta B,\qquad \delta=(20\,000)^{-1} .
+\end{align*}
+The right sides in terms of depths show that $B$ is bounded and
+translation invariant. The expressions on the left show smoothness
+even at follower ties. Extend $W$ by choosing any highest coordinate
+as $s$. Exchanging two tied leaders leaves the multiset of followers
+unchanged, so the extension is continuous.
+
+\begin{lemma}\label{super}
+$W$ is a viscosity supersolution of \eqref{eq} on $\R^6$.
+\end{lemma}
+\begin{proof}
+Suppose first that the leader is unique. It suffices to treat
+$v\in\V$ by translation equivariance. Set
+\[
+ k=|J|,\quad h_I=|I\cap J|,\quad w=\sum_{i\in J}e^{z_i-N},
+ \qquad p(q,w)=(q+3w)^2-1-3w(1-w).
+\]
+Since $D_v N=w$ and $D_v^2N=w(1-w)$, we obtain
+\[
+ (D_v^2-1)B_0=p(2-k,w)B_0,\qquad
+ (D_v^2-1)B_I=p(3-2h_I,w)B_I .
+\]
+For $0\le w\le1$ we have $p\ge-7/4$, and $p\ge3w$ if $q\ge1$.
+We must show that $\res_v+\delta(D_v^2-1)B$ is nonnegative.
+
+For $h_I\ge2$ take two indices of $I\cap J$ in \eqref{pair}.
+Then $B_I\le\res_v/c_*$. For $h_I\le1$ the contribution of $B_I$
+is nonnegative. The main term $B_0$ has nonnegative contribution
+when $k\le1$. For $k\ge2$, let $L$ be the sum of the two smallest
+depths among indices in $J$. If $g+\sum_i d_i\ge2L$, then
+$B_0\le\res_v/c_*$ as well. This condition always holds for $k\ge4$.
+
+In the remaining case $k=2$ or $3$, take the two deepest members
+$a,b$ of $J$ and put $I=\{1,\ldots,5\}\setminus\{a,b\}$. Then
+\[
+ \log(B_I/B_0)=2(d_a+d_b)-g-\sum_i d_i>0.
+\]
+For $k=2$ this gives $h_I=0$ and $4p(3,w)\ge32$, which covers
+the possible loss from $B_0$. For $k=3$ we have $h_I=1$ and
+\[
+ p(-1,w)+4p(1,w)=3w+60w^2\ge0 .
+\]
+Here $p(1,w)\ge0$, so replacing $B_I$ by $B_0$ in the positive
+contribution is legitimate. In both cases this term is separate from
+those with $h_I\ge2$. Since the sum of all coefficients in $B$ is
+$1+4\binom53=41$, the residual is at least
+\[
+ \left(1-\delta\,\frac{7\cdot41}{4c_*}\right)\res_v\ge0 .
+\]
+
+It remains to check a tie for first place. Translate to $s=z_1=0$
+and split these scores into $t,-t$, keeping all others fixed.
+Among the remaining four depths let $L'$ be the sum of the smallest
+two. Then $\sum_i d_i\ge2L'$ and every triple of followers has total
+depth at least $L'$. Each exponential term in $B$ is at most
+$e^{-2L'}\le D$. Its right derivative along the split has absolute
+value at most eight times that term, since the absolute derivative of
+$N$ is at most one. By \eqref{cusp} the right derivative of $W$ is at most
+\[
+ (-1/35+8\cdot41\delta)D<0.
+\]
+This also holds with further tied leaders. The restriction to this
+line is even, so no differentiable function touches $W$ from below
+at the tie. This verifies the supersolution condition everywhere.
+\end{proof}
+
+Both $W$ and $U$ have at most linear growth. The whole-space comparison
+principle \cite[Lemma 3.3]{CD} gives $U\le W$. Since $0\le N-M\le\log 5$,
+\[
+ \prof-U\ge\delta B_0\ge\frac{\delta}{125}
+                    \exp\!\left(-2g-\sum_i d_i\right).
+\]
+This completes the proof of Theorem~\ref{error}.
+
+\section{A common set of strict losses}\label{last}
+We prove Theorem~\ref{window}. The profile has zero residual for moving
+the leader alone. We use the decrease in the size of its error across a
+fixed window to obtain a strict loss for that direction, while retaining
+the other strict inequalities of the profile.
+
+\subsection{Contact in the interior}
+Use the constants of \eqref{windowconst}, write $T=T_K$ and put
+$A=a_K e^{-S}$. For $s\ge S$ and $z\in[-K,K]^5$ we have
+\begin{equation}\label{box}
+ a_K e^{-s}\le E(s,z)\le b_K e^{-s}.
+\end{equation}
+Indeed $2M-\sum_i d_i\ge-12K$ and $2M\le2K$ in \eqref{bounds}.
+On the closed cylinder $[S,S+T]\times\overline B(z^*,r)$ set
+\[
+ f(t)=1-\frac{t}{2T}-\tfrac12 e^{t-T},\qquad
+ \chi(z)=1-\frac{|z-z^*|^2}{r^2},\qquad
+ \Psi(s,z)=A f(s-S)\chi(z).
+\]
+We have $0\le f\le1$ on $[0,T]$. On the initial face $\Psi\le A\le E$,
+and $\Psi=0$ on the other faces. At $x_0=(S+T-1,z^*)$,
+$f(T-1)>1/4$ and $E(x_0)\le A/16$ by \eqref{box} and the choice of
+$T$. In particular $\Psi(x_0)-E(x_0)\ge3A/16$.
+
+We adapt the slope perturbation and gradient-image argument in
+\cite[proof of Lemma 6.3, pp.~35--36]{CD}. Here the size of the slope
+ball will give a volume bound for the common set of strict losses.
+For each $|\ell|\le A/(256T)$ maximize
+\begin{equation}\label{tilt}
+ \Psi(x)-E(x)-\ell\cdot(x-x_0)
+\end{equation}
+on the closed cylinder. Its diameter is at most $2T$, so the tilt
+changes values by at most $A/128$. All maximizers are interior and
+satisfy $\chi\ge1/8$. At any such point where the gradient of $U$ is
+differentiable we have
+\[
+ \nabla E=\nabla\Psi-\ell,\qquad D^2 E\succeq D^2\Psi .
+\]
+For $v\in\V$, the first bit is one. Differentiating $U=\prof-e^{-s}E$
+therefore yields
+\begin{align}
+ e^s R_v
+ &=e^s\res_v+(D_v^2-2D_v)E \notag\\
+ &\ge e^s\res_v+(D_v^2-2D_v)\Psi+2v\cdot\ell .\label{loss}
+\end{align}
+
+\subsection{Excluding the other 28 representatives}
+For $100000$, use $\res_v=0$ and
+$f''(t)-2f'(t)=1/T+e^{t-T}/2$. Inequality \eqref{loss} gives
+\[
+ e^s R_v\ge A/(8T)-2|\ell|\ge A/(16T).
+\]
+For any representative the last two terms on the right of
+\eqref{loss} have absolute sum bounded by $100 A/r^2$. Indeed
+$|f'|,|f''|\le1$, $|\nabla\chi|\le2/r$, $\norm{D^2\chi}=2/r^2$,
+$|\one_J|\le\sqrt5$ and $|v|\le\sqrt6$. Expanding the derivatives
+gives the sufficient coefficient $13+8\sqrt5+2\sqrt6$ since $r\le1$.
+
+For the 26 directions with $|J|\ge2$, \eqref{pair} gives
+$e^s\res_v\ge m_K$ since $M\ge-K$ and $d_i\le2K$. The remaining
+direction to exclude is $110000$. By \eqref{diagonal},
+\[
+ e^s\res_{110000}
+ =\tfrac12 e^{z_1}\prod_{i=2}^5(1-e^{-2(z_1-z_i)})
+ \ge n_K r^4,
+\]
+using $1-e^{-2r}\ge(1-e^{-2})r$ for $0\le r\le1$.
+The radius condition says $r^6\min(m_K,n_K)\ge200 A$.
+Thus these 27 directions retain a residual after normalization of at
+least $100A/r^2$, which exceeds $A/(16T)$. All inequalities hold
+simultaneously at the same contact points.
+
+\clearpage
+\subsection{Volume of the contact set}
+We record a Lipschitz bound to make the volume constant explicit.
+All matrix norms below are operator norms. Write $q=U-s$.
+On the cylinder and at all its translates by vectors of length at most
+one, the designated leader remains first since $S>K+2$. Consequently
+for any $x=(s,z)$ in the cylinder,
+\[
+ 0\le q(x)\le2e^{K-s},\qquad
+ 0\le q(x+\xi)\le2e^{K+2-s}\quad (|\xi|\le1).
+\]
+These follow from $U\le\prof$ and the bound on $H$.
+Convexity, using difference quotients in opposite unit directions,
+gives $|\nabla q(x)|\le2e^{K+2-s}$. By \eqref{hess} we obtain
+\[
+ \norm{D^2(e^s q)}\le 10e^K+4e^{K+2}
+ \quad\text{almost everywhere}.
+\]
+Since $H$ is coordinatewise nondecreasing by \cite[Lemma 4.2]{CD},
+$0\le H_i\le H\le2e^K$ by translation. From
+\eqref{diagonal} and \eqref{mixed}, $|H_{ii}|\le 4e^K$ and
+$|H_{ij}|\le e^K/3$ for $i\ne j$ (discard the product in the integral).
+Hence $\norm{D^2H}\le6e^K$ by row sums. Finally
+$\norm{D^2\Psi}\le7 A/r^2\le7$, using the radius condition.
+As $E=H-e^s q$, the weak Hessian of $\Psi-E$ has norm bounded by
+$L_K$ from \eqref{windowconst}. The functions are locally $C^{1,1}$.
+Mollification on interior convex subdomains and passage to the limit
+show that $\nabla(\Psi-E)$ is $L_K$-Lipschitz throughout the cylinder.
+
+The union of the maximizing sets in \eqref{tilt} is compact, as the
+projection of the closed graph of maximizers over the compact slope
+ball. Its image under $\nabla(\Psi-E)$ contains that ball. Remove
+a Borel null set covering the points where $\nabla U$ is not
+differentiable. The remaining set $G$ is measurable. A Lipschitz
+map in dimension six increases outer volume by at most the sixth
+power of its Lipschitz constant, as follows directly by applying the
+map to covers in the definition of six-dimensional Hausdorff measure.
+Thus the discarded image is null and
+\[
+ L_K^6\,\vol(G)\ge \omega_6 \left(\frac{A}{256T}\right)^6 .
+\]
+At each retained point \eqref{eq} holds by the Taylor test in
+Section~\ref{inputs}. Hence at least one representative is optimal
+and every such representative lies in $\B$. This proves Theorem~\ref{window}.
+
+{\small\noindent\textbf{Disclosure.} The author directed the research, designed the methodology, corrected the course of some exploratory work, and carried out checks. Generative AI assisted with the mathematical research and preparation of the manuscript. The author takes responsibility for the results.\par}
+\medskip
+\begin{thebibliography}{CD}
+\bibitem[CD]{CD}
+J.~Calder and N.~Drenska,
+\emph{On prediction from expert advice with more than five experts},
+arXiv:2610.05186v1 [math.AP], 2026.
+\newblock \texttt{https://arxiv.org/abs/2610.05186v1}.
+\end{thebibliography}
+\end{document}

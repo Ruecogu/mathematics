@@ -1,0 +1,1040 @@
+\documentclass[11pt,a4paper]{article}
+\setlength{\textwidth}{156mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{1.6mm}
+\setlength{\evensidemargin}{1.6mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{13pt}
+\setlength{\topmargin}{-7mm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,63,89}
+\definecolor{link}{RGB}{0,92,105}
+\ifdefined\pdfstartlink
+ \pdfinfo{/Title (Information in the Pairing: Encoder Actions and Noncausal State Communication) /Author (\pdfescapestring{Zhaoqing Wang (Rueco)}) /Subject (Mathematics preprint) /Keywords (encoder actions, noncausal state communication, lossy source coding)}
+ \newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}%
+  user{/Subtype /Link /A << /S /URI /URI (#1) >>}\textcolor{link}{#2}\pdfendlink}
+\else
+ \newcommand{\href}[2]{#2}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Ro}{R_{\mathrm{o}}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\pos}[1]{\left[#1\right]^+}
+\newcommand{\Rb}{R_{\mathrm b}}
+\newcommand{\Cnc}{C_{\mathrm{nc}}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{}{\small\itshape Information in the Pairing}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Information in the Pairing\par}
+\vspace{5pt}
+{\large Encoder Actions and Noncausal State Communication\par}
+\vspace{6pt}
+{\normalsize Zhaoqing Wang (Rueco)\par}
+{\small Independent Researcher\par
+\texttt{ruecogu@gmail.com} \quad ORCID 0009-0002-2079-666X\par
+1 January 2027\par}
+\end{center}
+\begin{abstract}
+An encoder chooses actions from an entire source block before a
+memoryless channel generates side information for the decoder. How can
+an action pattern convey information when every individual observation
+has exactly the same distribution for every message? We encode bits in
+the matching between two lists of positions. Each list alone is
+uninformative, yet the two lists together reveal the matching at a rate
+given by the mutual information of a matched pair. A direct code beats
+the full single-letter auxiliary optimization for lossy source coding
+with encoder actions. A second construction uses only binary actions
+and binary observations, with zero action costs and strictly positive
+channel entries. Its advantage holds throughout a closed interval of
+positive distortions. We certify the comparison over all single-letter
+posterior laws using rational inequalities. Finally, the same construction
+gives a discrete memoryless channel with noncausal state information
+on which an independent message can be sent strictly faster than the
+optimized single-letter state-communication lower bound. For a parallel channel we prove an exact relation between the
+two operational quantities. Both gaps exceed \(0.007\) nats per symbol at a common distortion.
+\end{abstract}
+
+\section{Why the matching can matter}
+Suppose two columns of signs each look like independent fair coin
+tosses. To read a message, compare the columns under different
+permutations of their rows. If one permutation pairs signs that are
+slightly correlated, a decoder can distinguish it from exponentially
+many alternatives. Knowing the permutation can also improve estimates
+of the very symbols used to create that correlation.
+
+There is a constraint in turning this idea into a coding result.
+An encoder can pair positions however it likes, but the decoder sees
+neither the pairing nor the actions. Moreover, any claimed improvement
+must withstand a fresh optimization of the competing code. The
+single-letter encoder can change its auxiliary alphabet, its posterior
+laws, and both its action and reconstruction rules. We give an explicit
+code and a separate bound that allows all these choices.
+
+\subsection{Model and benchmark}
+Consider the open switch of the encoder-action model in
+Permuter and Weissman \cite[Fig.~2]{PW}. All alphabets are finite.
+A source \(S^n\) has law \(P^{\otimes n}\). An independent seed \(G\)
+may be shared. Before measurement the encoder fixes both
+\((A^n,M)=f_n(S^n,G)\), where \(M\in\M_n\). Then
+\[
+ P(o^n|s^n,g)=\prod_{i=1}^n W(o_i|s_i,a_i).
+\]
+The decoder receives \(O^n\) and a single message \(M\). Together
+with \(G\) these determine \(\widehat S^n\). No action sequence or
+other description is supplied. Independent private random maps can
+be included in the seed and ignored at the other terminal.
+For bounded nonnegative loss \(\rho\) and cost \(\Lambda\), require
+\[
+ \limsup_n\frac1n\sum_i\E\rho(S_i,\widehat S_i)\le D,\qquad
+ \limsup_n\frac1n\sum_i\E\Lambda(A_i)\le C .
+\]
+Write \(\Ro(D,C)\) for the infimum of
+\(\limsup_n n^{-1}\log|\M_n|\). We use natural logs, binary entropy
+\(h\), and \([x]^+=\max(x,0)\). We drop \(C\) for free actions.
+The minimum possible distortion is
+\(D_*=\sum_sP(s)\min_z\rho(s,z)\).
+
+Define the signed single-letter value and its positive part by
+\begin{equation}\label{single}
+ J(D,C)=\inf\{I(S;U)-I(O;U)\},\qquad V_1(D,C)=[J(D,C)]^+ .
+\end{equation}
+Here \(S\sim P\), \(U\) is any finite auxiliary drawn given \(S\),
+\(A=f(S,U)\), \(O\sim W(\cdot|S,A)\), and \(\widehat S=g(U,O)\).
+The two expectations obey the stated thresholds. The auxiliary need
+not specify the action. The positive part applies to the overall
+difference. In particular the conditional laws of \(S\) given \(U\)
+are free to vary as long as their average is \(P\).
+
+Randomizing the action given \(S,U\) cannot lower this infimum.
+Given \(U\), independently of \(S\), draw a table of actions with
+the specified distribution in each row. Append the table to \(U\).
+The source information stays fixed, the observation information can
+only increase, and the original decoder can be used. A randomized
+decoder can minimize posterior expected loss deterministically.
+Independent time sharing is also covered by appending the time index.
+For a description of the form \((A,U')\), the signed objective becomes
+\(I(S;A)-I(O;A)+I(S;U'|O,A)\) when \(U'-(S,A)-O\).
+This recovers the expression in \cite[eq.~(79)]{PW} before truncation.
+We allow the larger class in \eqref{single} and prove achievability below.
+
+\subsection{Results and context}
+Section~\ref{sec:direct} encodes part of an independent string of
+source bits by choosing partners. Section~\ref{sec:cert} proves the
+strict comparison for this code. Section~\ref{sec:layout} turns the
+choice of partners into a method for realizing general finite mixtures
+of local laws. Section~\ref{sec:free} uses it to show that one fixed
+full-support channel, with all actions free, satisfies
+\[
+ \Ro(D)<V_1(D)\qquad
+ (0.149208933403\le D\le0.1567).
+\]
+The proof uses a pair distribution different from the physical
+two-letter source distribution. Section~\ref{sec:state} transfers
+the gap to noncausal state communication.
+
+Hybrid coding and empirical coordination yield related achievable
+information differences \cite{CS,LT}. In database alignment
+\cite{CMK} a hidden correspondence between correlated records has to
+be recovered. Here the encoder chooses from a codebook of matchings
+and creates the correlations by physical actions. The matching
+calculation below concerns a deliberately restricted set of possible
+permutations.
+
+For noncausal state information, Choudhuri, Kim and Mitra
+\cite[Sec.~V, eq.~(14)]{CKM} recall a lower bound attributed to
+Sutivong and discuss the difficulty of proving its converse.
+Ahmadipour, Wigger and Shamai \cite[Cor.~4]{AWS} give the corresponding
+achievable region in the absence of an eavesdropper, citing
+Choudhuri and Mitra \cite[Thm.~1]{CM}. The abstract of \cite{CM}
+also reports an improved bound for the encoder-action source problem.
+We have not verified its full text and leave the overlap with its other
+bounds and special cases undetermined. Our comparison is with the
+explicit optimizations in \eqref{single} and \eqref{statevalue}.
+Choudhuri's dissertation \cite[Sec.~4.3, Thm.~17]{Diss}
+gives a converse for the source model without an action cost. Our
+source comparison instead bounds the optimized achievable expression
+from below and constructs a better code. We use the dissertation for
+the specific theorem statements and do not assume identical conference
+and dissertation texts.
+
+\section{A direct code using correlations}\label{sec:direct}
+\subsection{Sending an index by choosing a matching}
+We isolate the information conveyed by the matching. Let \(P_{VW}\)
+be a fixed joint law on two finite sets. On input a permutation
+\(\pi\) of \(k\) indices, the output is two ordered lists with law
+\[
+ P_\pi(v^k,w^k)=\prod_{i=1}^k P_{VW}(v_i,w_{\pi(i)}).
+\]
+Each list separately has the same law for every input.
+
+\begin{lemma}\label{lem:pair}
+For a uniform independent index encoded by a permutation, the supremum
+of asymptotic reliable rates per pair is \(I(V;W)\).
+\end{lemma}
+\begin{proof}
+For any input distribution the joint output entropy is at most
+\(kH(V)+kH(W)\), while conditional on the permutation it is
+\(kH(V,W)\). Data processing and Fano's inequality give the upper
+bound. If \(I(V;W)=0\) it suffices to send a constant.
+
+Let \(Q_k\) be the uniform mixture of all \(P_\pi\), and put
+\(P_0=P_V^{\otimes k}P_W^{\otimes k}\). Under \(P_\pi\), by independence
+of matched pairs,
+\[
+ k^{-1}\log(P_\pi/P_0)\ \longrightarrow\ I(V;W)
+ \quad\text{in probability}.
+\]
+The mixture \(Q_k\) is invariant under separate permutations of the
+two lists. On empirical distributions \(a,b\) it assigns each output
+probability at most \(1/(|\mathcal T_a||\mathcal T_b|)\), where
+\(\mathcal T_a\) denotes a type class. The multinomial bounds give
+\[
+ k^{-1}\log(Q_k/P_0)
+ \le \KL(a\Vert P_V)+\KL(b\Vert P_W)+O(\log k/k).
+\]
+Indeed for \(s\) symbols a length-\(k\) type class has size between
+\((k+1)^{-s}e^{kH(a)}\) and \(e^{kH(a)}\), by evaluating its probability
+under \(a^{\otimes k}\), where its count vector is a mode. The two
+divergences tend to zero in probability under the true matching,
+including on restricted marginal supports.
+
+Fix \(0<r<r'<I(V;W)\). Choose \(2^{\lfloor kr/\log 2\rfloor}\)
+independent uniform permutations. Look for the unique codeword with
+\(P_\pi/Q_k>e^{kr'}\). The true word fails this test with vanishing
+probability. Conditional on the output and transmitted index, the
+ratio for an independent competitor has expectation one. Thus the
+probability of any false hit is at most \(e^{-k(r'-r)}\).
+Averaging fixes a deterministic book with vanishing average error.
+\end{proof}
+
+\subsection{The physical example}
+Let \(S=(T,X,B)\) have three independent components. The type \(T\)
+is uniform on \(\{1,2\}\), and \(X,B\) are fair signs. Write \(L\)
+for the action, also a sign. The output is \(O=(T,Y)\), the
+reproduction is \((Z,\widehat B)\), and all three new symbols
+\(Y,Z,\widehat B\) are signs. Set
+\begin{align*}
+ \Pr(Y=y|T,X,B,L)&=\tfrac12[1+yX(t_T+d_TL)],\\
+ \rho&=\alpha_T(1-XZ)+20\one\{\widehat B\ne B\},\qquad
+ \Lambda(L)=0.016(1+L).
+\end{align*}
+The parameters and thresholds are
+\[
+\begin{array}{c|ccc}
+ T&t_T&d_T&\alpha_T\\\hline
+ 1&0.080&0.2&0.424\\
+ 2&0.038&0.4&0.203
+\end{array}
+\qquad D=0.2084,\quad C=0.016.
+\]
+The pointwise minimum loss is zero. The hidden sign \(B\) never
+enters a channel row directly.
+
+\begin{theorem}\label{thm:direct}
+At the stated thresholds,
+\[
+ \Ro\le\log 2-\tfrac12 F(0.0396)
+ <\log 2-0.00039204<\log 2-0.00034151\le V_1 ,
+\]
+where \(F(v)=\log2-h((1+v)/2)\). In particular \(V_1-\Ro>0.00005053\) nats per symbol.
+\end{theorem}
+
+\paragraph{How a pair is measured.}
+Take one position of each type, indexed in type order, and use
+\(L_1=L_2=X_1X_2\). Conditional on the two signs the means of the
+observations are \(0.08X_1+0.2X_2\) and \(0.038X_2+0.4X_1\).
+For independent fair source signs, the two observed signs are each
+fair. Conditional independence of the noises gives
+\[
+ v=\E Y_1Y_2=0.08\cdot0.4+0.038\cdot0.2=0.0396 .
+\]
+Thus a matched pair has law \((1+vyw)/4\) and mutual information
+\(F(v)\). With the matching known, take \(Z_1=Y_2,Z_2=Y_1\).
+The expected sign loss per position is
+\((0.424\cdot0.6+0.203\cdot0.8)/2=0.2084\), and each action has
+expected cost \(0.016\).
+
+\paragraph{How to omit message bits.}
+For large \(n\) take \(k=\lfloor n/2-n^{2/3}\rfloor\) and
+\(b=\lfloor kr/\log2\rfloor\) for any \(0<r<F(v)\). Use only the last
+\(n-b\) signs of the original \(B^n\) as the explicit message. If at
+least \(k\) positions of each type exist, take the first \(k\) of
+each in their original order. Use the first \(b\) signs of \(B^n\)
+to choose the matching from Lemma~\ref{lem:pair}. Apply the paired
+actions, taking \(L=-1\) elsewhere. On a shortage take all actions
+equal to \(-1\), keeping the same message size.
+
+Given the type sequence on the normal branch, the selected positions
+are known to both terminals. The matching index is uniform and independent
+of the source signs \(X^n\). The paired observations therefore have
+exactly the law in the lemma. Recovering the index gives both the
+missing bits and the partners for cross reconstruction. Use arbitrary
+defaults on failure and for unmatched sign estimates. The shortage
+probability vanishes by the binomial variance bound. On the normal
+branch the unmatched fraction vanishes. Compute the expected loss with
+the true matching first, then add at most the maximum loss times the
+probability of a wrong index. This avoids any independence assumption
+after conditioning on successful decoding.
+
+The rate tends to \(\log2-r/2\). Let \(r\uparrow F(v)\).
+Since \(F(0)=F'(0)=0\) and \(F''(v)=1/(1-v^2)\), one has
+\(F(v)/2>v^2/4=0.00039204\). This proves the operational bound
+directly. We next show why a single-letter design cannot achieve it.
+
+\section{A bound uniform over posterior laws}\label{sec:cert}
+\subsection{Two inequalities per table}
+The same argument will control every single-letter strategy in both
+examples. Let \(X,Y\) be binary, fix the action and decoder tables,
+and write \(w_x=\Pr(Y=1|X=x)\) and \(r_x\) for a conditional expected
+reward. The unknown input prior \(\mu\) may be concentrated on one row.
+For a strictly positive reference prior \(\nu\), put \(q=\sum_x\nu_xw_x\)
+and suppose \(0<q<1\).
+
+\begin{lemma}\label{lem:ref}
+For every \(\mu\) and \(s=\sum_x\mu_xw_x\),
+\begin{align}
+ H(\mu)-h(s)+\sum_x\mu_xr_x
+ &\le \sum_x\mu_x B_x\le \max_x B_x,\label{dual}\\
+ B_x&=r_x-\log\nu_x+w_x\log q+(1-w_x)\log(1-q).\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+The difference in the first inequality is
+\(\KL(\mu\Vert\nu)-\KL(\mathrm{Ber}(s)\Vert\mathrm{Ber}(q))\).
+It is nonnegative by data processing through the fixed binary channel,
+or by applying the log-sum inequality separately to each output.
+\end{proof}
+The reference can be chosen separately for each table. No grid
+approximation to the unknown posterior is involved. Appendix~\ref{app}
+gives the reference points and rational verification for all the
+inequalities used below.
+
+\subsection{Finishing the comparison for the matching code}
+Fix any \(u\) of positive probability in \eqref{single}. In this
+paragraph all entropies and expectations condition on this \(u\).
+Consider the score
+\[
+ J_u=H(T,X,B)-H(T,Y)
+       +\E[\alpha_T XZ-0.016 L-20\one\{\widehat B\ne B\}].
+\]
+The entropy difference is
+\[
+ H(B|T,Y)+H(X|T,B)-H(Y|T,B).
+\]
+At each \(T,Y\), the original estimate of \(B\) has some error
+probability \(e\). Its entropy contribution with the penalty is at
+most \(h(e)-20e\le\log(1+\exp(-20))<10^{-8}\).
+This uses the binary nature of \(B\) and follows by maximizing over
+\(e\). In the remaining terms we can give the sign decoder the true
+\(B\).
+
+Fix \(T=i,B=b\). Encode negative and positive signs by \(0,1\)
+respectively, and denote by \(f,g\) the binary action and decoder
+tables. For an input bit \(x\), let \(\sigma_x=2x-1\).
+The quantities in Lemma~\ref{lem:ref} are
+\begin{align}
+ w_x&=\tfrac12[1+\sigma_x(t_i+d_i\sigma_{f(x)})],\label{signrows}\\
+ r_x&=\alpha_i\sigma_x[(1-w_x)\sigma_{g(0)}+w_x\sigma_{g(1)}]
+          -0.016\sigma_{f(x)}.\nonumber
+\end{align}
+For all sixteen table pairs, the first two columns of the certificate
+give \(\max B_x<0.108081\) for type 1 and \(\max B_x<0.102802\)
+for type 2. In particular these bounds allow different choices at
+every \(u,i,b\). Only after averaging over the auxiliary must the
+two types be equally likely. Thus
+\[
+ \E_U J_U\le(0.108081+0.102802)/2+10^{-8}.
+\]
+Feasibility gives \(\E L\le0\) and
+\(\E[\alpha_T XZ-20\one\{\widehat B\ne B\}]
+ \ge(0.424+0.203)/2-0.2084=0.1051\).
+Subtract the average conditional entropy difference from
+\(H(S)-H(O)\ge\log8-\log4\) to obtain
+\[
+ I(S;U)-I(O;U)\ge\log2+0.1051-\E_U J_U
+ \ge\log2-0.00034151.
+\]
+This proves Theorem~\ref{thm:direct}. \hfill\(\square\)
+
+\paragraph{Removing the noiseless type.}
+Independently flip the reported type with probability
+\(\eps=10^{-9}\), leaving \(Y\) unchanged. Every row now has full
+support. A single-letter design for the noisy observation can be run
+on the clean observation by appending an independent flip to \(U\)
+and flipping at the decoder. The source information is unchanged, and
+\(I(U,\mathrm{flip};T,Y)=I(U;T,Y)\ge I(U;T',Y)\) by degradation,
+where \(T'\) denotes the noisy type. Hence the single-letter lower
+bound persists.
+
+In the direct code include a bin of the true type string in the
+message. Assign strings independently to
+\(\lceil e^{n(h(\eps)+2\gamma)}\rceil\) uniform bins for \(\gamma>0\).
+Given the noisy string, consider only candidates whose flip pattern
+has self-information at most \(n(h(\eps)+\gamma)\). The true pattern
+passes with probability tending to one by the law of large numbers,
+and at most \(e^{n(h(\eps)+\gamma)}\) patterns pass. The expected
+collision probability is at most \(e^{-n\gamma}\). Fix a good binning
+and run the clean decoder after recovering the type. Bounded loss
+makes this sufficient. Sending \(\gamma\) to zero costs at most
+\(h(\eps)\le\eps(1+\log(1/\eps))<3\cdot10^{-8}\) extra nats per
+position. The gap remains greater than \(0.00005050\).
+
+\section{Choosing partners to realize local laws}\label{sec:layout}
+The first code used an independent string of bits to choose a matching.
+The next code will instead need a particular joint distribution
+\emph{within} pairs of source letters. Choosing the assignment from
+the source itself creates such pairs. The decoder can recover that
+assignment from an index and the dependence visible in the output.
+We prove the required coding statement for general finite mixtures.
+
+\subsection{Local experiments}
+An experiment of length \(\ell\) has a prior \(p\) on source strings
+of length \(\ell\), an action map \(a(s^\ell)\), the product physical
+channel, and a reproduction map \(g(o^\ell)\). Its marginal laws are
+the averages over its \(\ell\) positions. Loss and cost are likewise
+per position. For finitely many experiments indexed by \(j\), use
+positive weights \(\lambda_j\) summing to one, measured in fractions
+of positions. Impose the marginal \(P\) on the average source letter
+and the budgets \(D,C\) on average loss and cost. Write \(Q\) for
+the average output law, and let
+\[
+ a_S=\sum_j\frac{\lambda_j}{\ell_j}H_j(S^{\ell_j}),\qquad
+ a_O=\sum_j\frac{\lambda_j}{\ell_j}H_j(O^{\ell_j}),\qquad
+ A=H(P)-a_S,\quad B_0=H(Q)-a_O .
+\]
+Both differences are nonnegative by subadditivity and concavity.
+Write \(V_J\) for the infimum of \([A-B_0]^+\) with all lengths
+at most \(J\). At length one the experiment index is exactly the
+auxiliary of \eqref{single}, by conditioning in one direction and
+using the common marginal in the other.
+
+\begin{proposition}\label{prop:finite}
+Every feasible finite mixture achieves rate at most \([A-B_0]^+\)
+in the operational sense. In particular \(\Ro\le V_J\).
+\end{proposition}
+\begin{proof}
+Discard source letters of zero probability. Fix the mixture while
+\(n\) grows. For each source type whose counts deviate from \(nP(s)\)
+by at most \(n^{2/3}\) in every letter, use a separate codebook.
+There are polynomially many types. Reserve fields in the single
+message for the type and a default flag. The probability of any
+other type tends to zero by Chebyshev's inequality, and bounded
+losses permit arbitrary defaults.
+
+\paragraph{Counting admissible assignments.}
+Set \(r=\lceil n^{3/4}\rceil\) and put
+\(k_j=\lfloor(n-r)\lambda_j/\ell_j\rfloor\) ordered groups of length
+\(\ell_j\) in fixed locations for experiment \(j\). There remain
+\(r+O(1)\) positions. Round each vector \(k_jp_j\) of group counts
+to integers with sum \(k_j\) within one per entry, preserving zeros.
+The total count of source letter \(s\) thus assigned is
+\((n-r)P(s)+O(1)\), since the position marginal is correct. The deficit
+relative to the actual type is \(rP(s)+O(n^{2/3})\), eventually
+nonnegative for every \(s\). Fill the reserved locations by a fixed
+string of the deficits.
+
+Let \(\mathcal B\) be the set of strings with these group counts and
+this fixed filler. If \(\mathcal T\) is the source type class, then
+uniformly over the allowed types
+\[
+ |\mathcal B|=\exp(n(a_S+o(1))),\qquad
+ |\mathcal T|=\exp(n(H(P)+o(1))).
+\]
+The first formula multiplies multinomial counts of sequences of
+whole groups. Only the order of these groups varies within each
+experiment. For fixed \(s^n\in\mathcal T\) a uniform permutation
+\(\pi\) satisfies \(\pi^{-1}s^n\in\mathcal B\) with probability
+\(p_n=|\mathcal B|/|\mathcal T|\).
+
+\paragraph{Selecting a layout.}
+Suppose first that \(A>0\). For fixed \(\gamma>0\) draw
+\(L=\lceil\exp(n(A+\gamma))\rceil\) independent uniform permutations,
+each assigned independently to one of
+\(K=\lceil\exp(n([A-B_0]^++3\gamma))\rceil\) uniform bins.
+Use the first successful permutation without consulting bin indices.
+The chance of no success is at most \(\exp(-Lp_n)=o(1)\).
+Use the local actions in the selected layout and permute them back
+to physical positions, using a fixed action in the filler.
+The message includes the selected bin. All its fields and all actions
+are determined before measurement.
+
+\paragraph{Recovering the layout.}
+Given a successfully arranged source, noises in different groups
+are independent. In each experiment the joint empirical law of
+source and output groups converges to the target law uniformly in the
+arranged source. Indeed, for every input-output cell the count has
+variance at most \(k_j\), so a deviation by \(k_j^{2/3}\) has
+probability at most \(k_j^{-1/3}\). The means incorporate only the
+bounded rounding errors. Test the corresponding output marginals,
+with tolerances obtained by summing these cell bounds. In the fixed
+layout the output acceptance set \(\mathcal D\) has size at most
+\(\exp(n(a_O+o(1)))\) by the multinomial bounds and polynomially
+many types. The filler contributes \(\exp(o(n))\). Every accepted
+output has overall type tending to \(Q\), so its permutation orbit
+has size \(\exp(n(H(Q)+o(1)))\).
+
+The decoder seeks a unique index in the reported bin for which the
+inverse permutation of the observation belongs to \(\mathcal D\).
+Condition on the source, first successful index, selected permutation,
+its bin and the physical observation. Each earlier competitor is
+conditioned only to have missed \(\mathcal B\), since the channel
+depends on the selected layout alone. Its density relative to uniform
+is at most \(1/(1-p_n)\le2\) eventually. Later competitors are
+uniform, and their bins and those of earlier competitors are still
+independent uniform choices. When the true layout passes, each
+competitor collides with probability at most
+\(2\exp(n(-B_0+o(1)))/K\). The union bound tends to zero since
+\[
+ A+\gamma-B_0-[A-B_0]^+-3\gamma\le-2\gamma .
+\]
+After recovery use the group decoders and restore the original order.
+On the event of correct selection, joint typicality and correct recovery,
+cost and distortion converge to the mixture values. By averaging the
+total bad-event probability we can fix all books and bins at once.
+The bounded loss and cost then control both expectations.
+
+\paragraph{Zero covering exponent and limits.}
+If \(A=0\), equality in entropy subadditivity forces independence in
+each prior and strict concavity forces all its position marginals
+to equal \(P\). Thus \(p_j=P^{\otimes\ell_j}\), and the fixed layout
+with no description suffices by independence. In the positive case
+padding to a common message alphabet over the allowed types costs at
+most \([A-B_0]^++3\gamma+o(1)\) in total per position. Letting
+\(\gamma\downarrow0\) along successively longer ranges of lengths
+proves the assertion, even at exact expected thresholds in the limit.
+\end{proof}
+
+For the clean example of Theorem~\ref{thm:direct}, use four equally
+weighted pairs with types in the order \(1,2\), fixed pairs of hidden
+bits covering all four choices, and independent fair source signs.
+Use the paired actions and cross estimates and fill the prescribed
+hidden bits. Each group has source entropy \(2\log2\) and output
+entropy \(2\log2-F(v)\). The average source and output laws are
+uniform on eight and four letters. Thus the same price
+\(\log2-F(v)/2\) follows from the proposition. This explains how the
+two descriptions of the code agree at the level of rate.
+
+\section{Free actions and strictly positive binary observations}\label{sec:free}
+We remove both the action budget and the type component of the
+observation. A new difficulty is that the decoder may now trade
+mistakes in the type for a better estimate of a bit. We will allow
+this trade in the single-letter bound.
+
+\subsection{One fixed channel and one interval}
+Write \(S=(I,R,X)\), where \(T=(I,R)\) is uniform on
+\(\{1,2\}\times\{0,1\}\). Conditional on \(T=(i,r)\) the bit \(X\)
+has probability \(\mu_i\) of one, with
+\((\mu_1,\mu_2)=(0.708,0.732)\). The source letters are i.i.d.
+Both the action \(a\) and the observation \(Y\) are binary and
+\[
+ \Pr(Y\ne R|i,r,x,a)=w_i(x,a).
+\]
+All actions are free. Reproduce \((\widehat T,Z)\) on the source
+alphabet, with loss \(100\) for a wrong tag and
+\(d_i(x)\one\{Z\ne x\}\) for a correct tag. Thus \(D_*=0\).
+The entries of \(w_i\) are in order \(xa=00,01,10,11\), and the
+entries of \(d_i\) are in order \(x=0,1\).
+\[
+\begin{array}{c|rrrr|rr}
+ i&w_i(0,0)&w_i(0,1)&w_i(1,0)&w_i(1,1)&d_i(0)&d_i(1)\\\hline
+ 1&.014&.596&.122&.967&1.157&2.343\\
+ 2&.093&.902&.508&.508&3.405&1.283
+\end{array}
+\]
+Every physical probability is at least \(0.014\). Set
+\[
+ D_b=0.149208933403,\quad D_m=0.149708933403,\quad D_h=0.1567 .
+\]
+
+\begin{theorem}\label{thm:free}
+For this one source and channel, for every \(D\in[D_b,D_h]\),
+\[
+ \Ro(D)\le V_2(D)\le \Rb<1.407629176393,\qquad
+ J(D)=V_1(D)\ge L(D),
+\]
+where \(\Rb\) and \(L(D)\) are given in \eqref{pairprice}
+and \eqref{line}. In particular
+\[
+ V_1(D)-\Ro(D)>0.00005009535 .
+\]
+At \(D_m\) the gap is greater than \(0.00704116\).
+\end{theorem}
+
+\subsection{Achieving the left endpoint}
+For each \(r=0,1\) use one pair experiment, with position weights
+\(1/2,1/2\) for the two experiments. Within the experiment use tags
+\((1,r),(2,r)\) in that order. Draw the pair of bits \(X_1,X_2\)
+with prior
+\[
+ p=(0.179,0.113,0.089,0.619)
+\]
+in the order \(00,01,10,11\). The actions are \(a_1=X_2,a_2=X_1\).
+At the decoder use the prescribed tags. Given
+\(Y'_j=Y_j\oplus r\), reproduce the bits according to
+\[
+\begin{array}{c|cccc}
+ Y'_1Y'_2&00&01&10&11\\\hline
+ Z_1Z_2&00&10&11&11
+\end{array}
+\]
+The known layout determines \(r\) for this decoder. No tag is
+supplied by the physical channel.
+
+To check the arithmetic, write \(b_y(w)=w^y(1-w)^{1-y}\). For
+source bits \(x,z\) and adjusted output bits \(y,t\) use masses
+\[
+ m_{xz,yt}=p_{xz}b_y(w_1(x,z))b_t(w_2(z,x)).
+\]
+Writing \(z_j(y,t)\) for the two decoder entries, direct summation gives
+\begin{align*}
+ Q'&=\left(\sum_{xz}m_{xz,yt}\right)_{yt}
+ =(.200248842,.120466158,.330970158,.348314842),\\
+ \sum_{xz,yt}m_{xz,yt}
+ &\left[d_1(x)\one\{x\ne z_1(y,t)\}
+ +d_2(z)\one\{z\ne z_2(y,t)\}\right]=0.298417866806 .
+\end{align*}
+The bit marginals of \(p\) are \(\mu_1,\mu_2\) for the probability
+of one. The two choices of \(r\) restore the full marginal \(P\)
+and make the average physical output fair. Each experiment has
+source entropy \(H(p)\) and output entropy \(H(Q')\). The latter
+is a joint entropy, unchanged by complementing both bits. Hence
+Proposition~\ref{prop:finite} gives the achievable price
+\begin{equation}\label{pairprice}
+ \Rb=H(P)-\log2+\tfrac12[H(Q')-H(p)] .
+\end{equation}
+It is positive since \(H(P)\ge\log4\) and \(H(p)<\log4\).
+The actual limiting loss is \(D_b\). The operational limsup includes
+this endpoint even though a finite implementation may incur excess
+loss. The same code works for every larger threshold. Its fixed-length
+message together with the observations allows the decoder to recover
+the layout with vanishing error probability.
+
+\subsection{Allowing all single-letter choices}
+The following numbers are proof parameters. They enter neither the
+channel nor the action costs.
+\[
+\begin{array}{c|rr|r}
+ i&u_i(0)&u_i(1)&k_i\\\hline
+ 1&-.720&-.675&-.7236\\
+ 2&-.102& .464&-.2095
+\end{array}
+\qquad \ell(i,x)=u_i(x)-k_i .
+\]
+Fix a tag \((i,r)\). With \(Y'=Y\oplus r\), a binary action table
+\(f\), and a decoder \(g\) of \(Y'\), put
+\begin{equation}\label{freerows}
+ w_x=w_i(x,f(x)),\qquad
+ r_x=u_i(x)-d_i(x)\sum_y b_y(w_x)\one\{g(y)\ne x\}.
+\end{equation}
+By Lemma~\ref{lem:ref} and the last two certificate columns,
+for every prior of \(X\),
+\begin{equation}\label{fixedtag}
+ H(X)-H(Y')+\E[u_i(X)-d_i(X)\one\{g(Y')\ne X\}]\le k_i .
+\end{equation}
+
+Now condition only on an arbitrary positive-mass auxiliary value in
+\eqref{single}, suppressing it in the notation. Within this conditional
+law we have
+\[
+ H(S)-H(Y)=H(X|T)-H(Y|T)+H(T|Y).
+\]
+For the first two terms fix the true tag in each cell. This restricts
+the chosen action to a table in \eqref{freerows}. Correct the estimated
+tag, keeping its output bit. This gives a valid binary decoder in
+that cell and saves at least \(100-3.405>96\) on a tag error.
+Let \(e\) be the original conditional error probability for the tag.
+Combining \eqref{fixedtag} with the entropy cost of a binary error
+flag and at most three alternative tags gives
+\[
+ H(S)-H(Y)+\E[\ell(I,X)-\rho]
+ \le h(e)+e\log3-96e
+ \le\log(1+3\exp(-96))<3\cdot2^{-96}.
+\]
+In particular a rare, deliberately wrong tag cannot escape the bound.
+Average over the auxiliary, use the actual overall distortion at most
+\(D\), and apply \(H(Y)\le\log2\). Since \(\E_P\ell=0.278636\),
+the signed bound is
+\begin{equation}\label{line}
+ J(D)\ge L(D)=H(P)-\log2+0.278636-D-3\cdot2^{-96}.
+\end{equation}
+This proof never enforces the loss bound separately inside the cells.
+
+\subsection{Where this comparison ends}
+The common source term cancels. With
+\[
+ D_\times=0.278636-\tfrac12[H(Q')-H(p)]-3\cdot2^{-96},
+ \qquad L(D)-\Rb=D_\times-D,
+\]
+the rational computation in Appendix~\ref{app} gives
+\begin{equation}\label{width}
+ 0.156750095352<D_\times<0.156750095353 .
+\end{equation}
+This proves Theorem~\ref{thm:free}, including the right endpoint.
+At the left endpoint the margin exceeds \(0.00754116\).
+The crossing \(D_\times\) belongs to this line and this one code.
+Neither the first distortion at which a gap occurs nor its last
+distortion is identified. In particular we make no inference of
+failure arbitrarily close to \(D_*\). The local length two in
+\(V_2\) also does not imply that a single auxiliary on two i.i.d.\
+source letters achieves the same price. The experiment mixture
+constrains only the average position marginal.
+
+\section{Noncausal state communication}\label{sec:state}
+\subsection{The benchmark and the direction of comparison}
+Let \(S^n\sim P^{\otimes n}\) be the channel state and let \(M\)
+now denote an independent uniform message. The encoder knows both
+before transmission and selects the entire input \(X_{\rm in}^n\).
+A memoryless channel generates outputs \(B^n\) from inputs and states.
+The receiver uses \(B^n\) to recover \(M\) and estimate \(S^n\).
+There is no noiseless link and no feedback. Require vanishing average
+message block error and limsup expected per-symbol loss at most \(D\).
+Write \(\Cnc(D)\) for the supremum of attainable message rates
+in nats per use, using the liminf of \(n^{-1}\log|\M_n|\).
+There is no prescribed state-input empirical marginal.
+
+The precise single-letter expression under consideration is
+\begin{equation}\label{statevalue}
+ C_1(D)=\sup_{p(w|s),\,p(x_{\rm in}|s,w),\,g}
+       \{I(W;B)-I(W;S)\},\qquad \E\rho(S,g(W,B))\le D ,
+\end{equation}
+with finite auxiliary \(W\) and the physical output law.
+Choudhuri's dissertation \cite[Ch.~4, pp.~74--77, Thm.~13, (4.1)]{Diss}
+states the achievable bound for randomized inputs. Its
+Sec.~8.2, pp.~195--196, eq.~(8.1), restates the bound with deterministic
+inputs and records the expectation of general tightness on p.~196.
+The dissertation's \((S,U,X,Y,\widehat S)\) correspond here to
+\((S,W,X_{\rm in},B,g(W,B))\). In the parallel example its \(Y\)
+is the entire output pair. Multiply rates in bits there by \(\log2\)
+to use our convention. To reduce to
+deterministic inputs, append to \(W\) a random input table drawn
+independently of \(S\) conditional on \(W\), as in Section~1.
+This leaves the loss and state information unchanged and can only
+increase the output information. Thus both optimizations agree.
+The comparison below concerns the proposed equality
+\(\Cnc(D)=C_1(D)\). It preserves the achievable lower bound and
+does not test the distinct upper bound of Theorem~14 in \cite{Diss}.
+
+\subsection{An exact relation for a parallel channel}
+Start from any free-action source model of Section~1 with observation
+\(Y\). Use the same law for the state and the same reproduction loss.
+Add an ordinary discrete memoryless channel \(K(t|l)\) of capacity
+\(c=\max_{p(l)} I(L;T)\), with no dependence on state. Write the
+combined input and output as \((a,l)\) and \(B=(Y,T)\), respectively.
+The conditional law is \(W_0(y|s,a)K(t|l)\), where \(W_0\) denotes
+the original observation channel. In this section \(T\) denotes
+the second channel output, distinct from a source tag.
+
+\begin{theorem}\label{thm:bridge}
+For the parallel model and \(D\ge D_*\),
+\[
+ C_1(D)=c-J(D).
+\]
+Whenever \(0<\Ro(D)<c\), the operational quantities satisfy
+\[
+ \Cnc(D)=c-\Ro(D),\qquad
+ \Cnc(D)-C_1(D)=V_1(D)-\Ro(D).
+\]
+\end{theorem}
+\begin{proof}
+\textit{One use.}
+Take any benchmark design with deterministic inputs. Draw the second
+output \(T\) from its conditional law given \(S,W\) and form an
+auxiliary \(U=(W,T)\) for the source problem. Use the original first
+action and decoder. The conditional independence of the channel
+components preserves the joint law of \(S,W,T,Y\), so the loss is
+unchanged. This is a construction of a test distribution. It requires
+no knowledge of actual future noise. The identity
+\begin{align*}
+ I(W;Y,T)-I(W;S)+I(S;U)-I(Y;U)
+ &=H(T|Y)-H(T|S,W)\\
+ &\le I(L;T)\le c
+\end{align*}
+uses \(L=f_2(S,W)\). Thus \(C_1(D)\le c-J(D)\).
+For the reverse take any source auxiliary \(U\), add an independent
+capacity-achieving input \(L\), and use \(W=(U,L)\). Ignore the
+second output at reconstruction. The objective becomes
+\(c+I(U;Y)-I(U;S)\). Taking the supremum proves equality.
+
+\smallskip\noindent\textit{From source descriptions to independent messages.}
+Choose any rate \(r<c-\Ro(D)\) with \(r\ge0\), and take a source
+code with rate limsup below \(c-r\). Shared randomness can be removed
+under the single expected loss constraint by choosing a deterministic
+realization with no greater loss. The first input is the source
+action sequence. On \(K\), send the pair consisting of the entire
+source description and an independent message of rate \(r\).
+Both inputs are known before either channel operates.
+
+For completeness, at any rate strictly below \(c\) one can use
+channel codes of vanishing maximal error. Choose a slightly larger
+rate still below \(c\) and draw independent codewords with the
+capacity-achieving product distribution. Test each word by comparing
+its output likelihood divided by the product output law with
+\(e^{n\beta}\), where \(\beta\) lies strictly between the larger
+rate and \(c\). The true log ratio per use tends to \(c\) by the law
+of large numbers. Each independent competing ratio has mean one
+given the output. The union bound therefore gives vanishing expected
+average error. Fix a good book and retain the half of the words with
+smallest error. This gives the required size and maximal error.
+The description need not be uniformly distributed. A wrong channel
+decision adds at most the maximum loss times its probability to
+the expected per-letter loss. Hence \(\Cnc(D)\ge c-\Ro(D)\).
+
+\smallskip\noindent\textit{From independent messages back to source descriptions.}
+Take any sequence of communication codes attaining rate \(r\).
+For a fixed block abbreviate the vectors \(S^n,Y^n,T^n,L^n\)
+by \(S,Y,T,L\). Include any pre-sampled random maps in an independent
+seed \(G\), which we may reveal for the converse. The input vectors
+are functions of \(S,M,G\). By Fano's inequality
+\[
+ H(M|Y,T,G)\le\log2+P_{\rm err}\log|\M_n|=o(n),
+\]
+where \((1-P_{\rm err})\log|\M_n|\le n\log|\mathcal B|+\log2\)
+by independence of \(M,G\) and the finite output alphabet
+\(\mathcal B\).
+
+Form the source auxiliary \(U=(G,M,T)\) by sampling the conditional
+law given \(S\). Within each value of \(U\), use the block prior
+\(P_{S|U}\), the original first input map with fixed \(G,M\), and
+the original state estimator with fixed \(G,T\). Values of the
+maps outside the conditional support can be arbitrary. The fresh
+first observation has the correct conditional law, since the
+second noise is independent given \(S,M,G\). The mixture restores
+the product source prior and has exactly the old expected loss.
+Let \(\bar Q\) be its average single-position first-output law.
+Its signed price times \(n\) is
+\begin{align*}
+ H(S)-H(S|U)-nH(\bar Q)+H(Y|U)
+ &\le I(S;U)-I(Y;U)\\
+ &\le I(S;M,T|G)-I(Y;M,T|G)\\
+ &= H(T|Y,G)+H(M|Y,T,G)\\
+ &\quad -H(M)-H(T|S,M,G)\\
+ &\le nc-\log|\M_n|+o(n).
+\end{align*}
+The first step uses \(H(Y)\le nH(\bar Q)\), and the second uses
+independence of the source and seed. For the last step,
+\(H(T|S,M,G)=H(T|L)\) and \(I(L;T)\le nc\) by the memoryless law.
+
+Apply Proposition~\ref{prop:finite} separately at each fixed \(n\).
+The mixtures are finite since all random maps on finite sets can
+be pre-sampled as finite tables. For increasing \(n\), choose
+increasing implementation lengths with additional rate and loss
+at most \(1/n\) above the corresponding mixture guarantees. To obtain
+all large lengths \(N\), repeat the longest such implementation
+of length at most \(\sqrt N\) and fill the remaining positions
+arbitrarily. This preserves the limiting constraints. Consequently
+\[
+ \Ro(D)\le[c-r]^+ .
+\]
+Strict positivity of \(\Ro(D)\) implies \(r\le c-\Ro(D)\).
+Finally \(V_1(D)\ge\Ro(D)>0\) implies \(J(D)=V_1(D)\).
+\end{proof}
+
+\subsection{A strictly positive channel with sixteen inputs and outputs}
+Use the binary channel and state law of Section~\ref{sec:free}.
+The second input and output each have eight symbols. Given \(l\),
+let \(T=l\) with probability \(0.999\), each other symbol having
+probability \(0.001/7\). The product channel is strictly positive.
+The second channel has capacity
+\[
+ c=\log8-h(0.001)-0.001\log7 ,
+\]
+since all rows have the same entropy and uniform input achieves
+uniform output.
+
+\begin{corollary}\label{cor:state}
+For every \(D_b\le D\le D_h\) the same independent message rate
+\(0.6619592\) is achievable, while
+\[
+ 0<C_1(D)<0.6619092,\qquad
+ \Cnc(D)-C_1(D)>0.00005009535 .
+\]
+At \(D_m\) the latter gap exceeds \(0.00704116\).
+\end{corollary}
+\begin{proof}
+The single-letter choice revealing the source and using an independent
+uniform second input gives \(C_1(D)\ge c-H(P)>0.09\).
+Also \(\Ro(D)\le\Rb<c\). To see that \(\Ro(D)>0\), note that every
+erroneous letter costs at least \(1.157\). Its average error probability
+is eventually below \(0.14\). The entropy of the source given its
+reconstruction is at most \(n[h(0.14)+0.14\log7]\) by specifying
+the error mask and the alternatives. The first observation carries
+at most \(n\log2\) nats, even conditional on the shared seed. Thus
+\[
+ \Ro(D)\ge H(P)-\log2-h(0.14)-0.14\log7>0 .
+\]
+Theorem~\ref{thm:bridge} transfers the two margins exactly.
+For the common achievable rate, the inequalities
+\[
+ c-\Rb>0.6619592,\qquad c-L(D_h)<0.6619092
+\]
+follow from the rational bounds below. The first slack is small,
+so using rounded capacities before subtraction would be insufficient.
+The construction uses the same source code at the left endpoint
+for the whole interval and sends both indices through the noisy
+second channel.
+\end{proof}
+
+\section{Scope}
+A pairing can carry a message even when neither list alone reveals
+one bit about its index. In the binary example it also arranges
+the local source statistics on which cross actions operate. The
+single-letter bounds allow fresh posterior and table choices for
+every auxiliary value. They do not allow a decoder to exploit a
+partner's observation within the local experiment. The results
+separate these specified optimizations from operational performance.
+They determine neither the optimal pair mixture nor the block
+lengths needed for exact optimality. A further question is which
+additional hypotheses make the single-letter expressions tight at
+positive excess distortion.
+
+\appendix
+\section{Rational certificates for the two examples}\label{app}
+The following data specify all checks independently of a numerical
+optimizer. In the signed example encode signs by bits as in
+\eqref{signrows}. In both examples read a row index as the four bits
+\(f(0),f(1),g(0),g(1)\) in that order. Each integer \(m\) in the table
+defines \(t=m/2^{26}\) and \(\nu=(1-t,t)\) in Lemma~\ref{lem:ref}.
+The first two columns use \eqref{signrows} and the last two use
+\eqref{freerows}. The points are merely witnesses. One way to find
+them is to vary \(t\) until \(B_0\) and \(B_1\) in \eqref{dual} are
+nearly equal. The proof only evaluates the displayed points.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{c|rr|rr}
+ &\multicolumn{2}{c|}{Signed example}&\multicolumn{2}{c}{Free actions}\\
+ Tables & Type 1 & Type 2 & Tag \(i=1\)&Tag \(i=2\)\\\hline
+% BEGIN POINTS
+0000 & 19958613 & 25872494 & 4169117 & 13806278 \\
+0001 & 33554433 & 33554432 & 5576669 & 31457688 \\
+0010 & 33554432 & 33554432 & 43985593 & 63873093 \\
+0011 & 47150252 & 41236371 & 48456809 & 65867627 \\
+0100 & 20053887 & 26827049 & 131738 & 13806278 \\
+0101 & 36419318 & 36281032 & 23953835 & 31457688 \\
+0110 & 30704262 & 30834435 & 634002 & 63873093 \\
+0111 & 47068359 & 40288262 & 65911127 & 65867627 \\
+1000 & 20040506 & 26820603 & 5550204 & 14261560 \\
+1001 & 30689547 & 30827833 & 14211775 & 63811833 \\
+1010 & 36404603 & 36274430 & 44363083 & 31585484 \\
+1011 & 47054978 & 40281816 & 58459838 & 65836896 \\
+1100 & 19185174 & 25329858 & 7389474 & 14261560 \\
+1101 & 33554432 & 33554432 & 54468136 & 63811833 \\
+1110 & 33554432 & 33554432 & 12230572 & 31585484 \\
+1111 & 47923691 & 41779007 & 60123172 & 65836896 \\
+% END POINTS
+\end{tabular}
+\end{center}
+
+For any positive rational \(r=2^j t\) with \(1\le t<2\), set
+\[
+ z=(t-1)/(t+1),\quad
+ A(t)=2\sum_{a=0}^{17}\frac{z^{2a+1}}{2a+1},\qquad
+ E=\frac{2(1/3)^{37}}{37(1-1/9)} .
+\]
+The geometric tail of the logarithm series gives
+\(A(t)\le\log t\le A(t)+E\), also at \(t=2\).
+Use lower and upper endpoints
+\[
+ l(r)=A(t)+jA(2)+\min(j,0)E,\qquad
+ u(r)=A(t)+jA(2)+(1+\max(j,0))E .
+\]
+All numbers required inside logarithms are rational. For each column,
+loop over its sixteen rows and both values of \(x\), compute
+\(q=(1-t)w_0+tw_1\) using the table's \(t=m/2^{26}\), and maximize
+\[
+ r_x-l(\nu_x)+w_x u(q)+(1-w_x)u(1-q).
+\]
+The four resulting maxima are strictly below, in order,
+\[
+ 0.10808039,\quad 0.10280183,\quad -0.72365161,\quad -0.20954123.
+\]
+These bounds imply the rounded constants used in the proofs.
+For the hidden-sign penalty, \(\sum_{j=0}^{29}20^j/j!>10^8\)
+suffices. The powers of two in the tag bound use \(\exp(1)>2\).
+
+For each entropy use \(-\sum p_i u(p_i)\) and
+\(-\sum p_i l(p_i)\) on its positive support, propagating signs
+outwards in linear combinations. With
+\(H(P)=\log4+[h(0.708)+h(0.732)]/2\) in the free-action model,
+the resulting rational intervals lie strictly inside
+\begin{align*}
+ 1.407629176392&<\Rb<1.407629176393,\\
+ 1.564379271745&<L(0)<1.564379271746,\\
+ 2.069588376418&<c<2.069588376419 .
+\end{align*}
+Subtracting the unrounded rational interval endpoints gives
+\eqref{width} and \(c-\Rb>0.661959200025\). The displayed decimals alone yield only
+\(D_\times<0.156750095354\). The optional accompanying
+program \texttt{verify.py} evaluates the two rows of each inequality,
+recomputes the mixture from the physical channel, checks the interval
+endpoints and compares the printed integers with its inputs.
+
+\clearpage
+{\small\noindent\textbf{Companion paper.} \emph{Encoder Actions and Access to Side Information in Lossy Source Coding}. \href{https://doi.org/10.5281/zenodo.25870124}{10.5281/zenodo.25870124}.\par}
+\medskip
+{\small\noindent\textbf{Disclosure.} The author directed the research, designed the methodology, corrected the course of some exploratory work, and carried out checks. Generative AI assisted with the mathematical research and preparation of the manuscript. The author takes responsibility for the results.\par}
+\medskip
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{PW}
+H.~H. Permuter and T.~Weissman,
+``Source coding with a side information `vending machine',''
+\emph{IEEE Trans. Inf. Theory}, vol.~57, no.~7, pp.~4530--4544,
+2011. Numbering follows
+\href{https://arxiv.org/abs/0904.2311v2}{arXiv:0904.2311v2}.
+
+\bibitem{CS}
+P.~Cuff and C.~Schieler,
+``Hybrid codes needed for coordination over the point-to-point channel,''
+\href{https://arxiv.org/abs/1110.0425}{arXiv:1110.0425}, 2011.
+
+\bibitem{LT}
+M.~Le Treust,
+``Empirical coordination with two-sided state information and correlated
+source and state,''
+\href{https://arxiv.org/abs/1506.04812}{arXiv:1506.04812}, 2015.
+
+\bibitem{CMK}
+D.~Cullina, P.~Mittal and N.~Kiyavash,
+``Fundamental limits of database alignment,''
+\href{https://arxiv.org/abs/1805.03829}{arXiv:1805.03829}, 2018.
+
+\bibitem{CKM}
+C.~Choudhuri, Y.-H. Kim and U.~Mitra,
+``Causal state communication,''
+\href{https://arxiv.org/abs/1203.6027v1}{arXiv:1203.6027v1}, 2012.
+
+\bibitem{AWS}
+M.~Ahmadipour, M.~Wigger and S.~Shamai,
+``Integrated communication and receiver sensing with security
+constraints on message and state,''
+\href{https://arxiv.org/abs/2303.06637v1}{arXiv:2303.06637v1}, 2023.
+
+\bibitem{CM}
+C.~Choudhuri and U.~Mitra,
+``On non-causal side information at the encoder,''
+in \emph{Proc. 50th Annual Allerton Conference on Communication,
+Control, and Computing}, 2012, pp.~648--655.
+\href{https://doi.org/10.1109/ALLERTON.2012.6483279}{DOI 10.1109/ALLERTON.2012.6483279}.
+
+\bibitem{Diss}
+C.~Choudhuri, \emph{Joint Communication and Sensing over State
+Dependent Channels}, Ph.D. dissertation, University of Southern
+California, Los Angeles, 2013.
+\href{https://doi.org/10.25549/usctheses-c3-220838}{DOI 10.25549/usctheses-c3-220838}.
+\end{thebibliography}
+\end{document}

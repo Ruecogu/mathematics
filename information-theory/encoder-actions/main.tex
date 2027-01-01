@@ -1,0 +1,1326 @@
+\documentclass[11pt,a4paper]{article}
+\setlength{\textwidth}{156mm}
+\setlength{\textheight}{240mm}
+\setlength{\oddsidemargin}{1.6mm}
+\setlength{\evensidemargin}{1.6mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{13pt}
+\setlength{\topmargin}{-7mm}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,63,89}
+\definecolor{link}{RGB}{0,92,105}
+\ifdefined\pdfstartlink
+ \pdfinfo{/Title (Encoder Actions and Access to Side Information in Lossy Source Coding) /Author (\pdfescapestring{Zhaoqing Wang (Rueco)}) /Subject (Mathematics preprint) /Keywords (lossy source coding, encoder actions, side information)}
+ \newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}%
+  user{/Subtype /Link /A << /S /URI /URI (#1) >>}\textcolor{link}{#2}\pdfendlink}
+\else
+ \newcommand{\href}[2]{#2}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\oo}{\mathrm{o}}
+\newcommand{\cc}{\mathrm{c}}
+\newcommand{\Ro}{R_{\oo}}
+\newcommand{\Rc}{R_{\cc}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dist}{\rho}
+\newcommand{\pos}[1]{\left[#1\right]^+}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{}{\small\itshape Encoder actions and access to side information}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\large\bfseries\color{ink} Encoder Actions and Access to Side Information\\[3pt]
+in Lossy Source Coding\par}
+\vspace{6pt}
+{\normalsize Zhaoqing Wang (Rueco)\par}
+{\small Independent Researcher\par
+\texttt{ruecogu@gmail.com} \quad ORCID 0009-0002-2079-666X\par
+1 January 2027\par}
+\end{center}
+\begin{abstract}
+An encoder selects an entire action sequence from an independent and identically
+distributed source block. A memoryless channel then produces side information
+for the decoder. How much does it help to let the encoder see the same
+observation before sending its message?
+For the closed switch we give an exact regularized formula, including at
+the minimum cost and distortion boundaries. It permits arbitrary local
+source laws subject to a single average marginal constraint. For the open
+switch, full support of the channel gives a single-letter formula at minimum
+distortion, even when the sets of acceptable reconstructions overlap.
+What conditions on the channel and distortion measure ensure
+single-letter optimality above this minimum?
+At any distortion, a message carrying sublinear conditional information
+about the observation given the source and the seed can be replaced by an
+open-switch message with vanishing per-symbol overhead. On one full-support
+channel the two operational rates differ by more than \(0.40684942729\)
+nats per symbol, and even the closed-switch optimization over local blocks
+of length at most fifteen misses an achievable rate by more than \(0.00121\).
+Both strict inequalities persist, with slightly smaller margins, in one
+ordinary Hamming problem at positive distortion.
+\end{abstract}
+
+\section{The switch and the operational problem}\label{sec:model}
+A sensor can use a whole source block to decide how to take measurements.
+Once those decisions have been made, the sender may or may not see the
+measurements. Permuter and Weissman posed this question for encoder
+actions in their side-information vending machine model
+\cite[Fig.~2 and Secs.~III--IV]{PW}. Apart from the shared seed, the
+decoder sees only the measurement sequence and a single message.
+It receives no separate action sequence.
+
+\subsection{Timing, constraints and notation}
+All alphabets are finite. Write \(X^n\sim P^n\), with \(P\) supported on
+\(\X\), and let \(G\) be an independent shared seed. We may restrict
+\(\X\) to the positive support. The encoder selects
+\(A^n=a_n(X^n,G)\) before any measurement is taken. The physical law is
+\begin{equation}\label{physical}
+ P(y^n\mid x^n,g)=\prod_{i=1}^n W(y_i\mid x_i,a_{n,i}(x^n,g)).
+\end{equation}
+With the switch \emph{open}, \(M\) is generated from \((X^n,G)\).
+With it \emph{closed}, \(M\) may also use \(Y^n\).
+In both cases the entire message is delivered once, after the channel
+produces \(Y^n\). The decoder returns \(Z^n\) from \((M,Y^n,G)\).
+Randomized message and decoding kernels may use independent private coins.
+An independently randomized action table is included in \(G\) when we
+measure information conditional on the seed. This convention matters in
+Section~\ref{sec:tau}. No action uses feedback. Pre-sampling random maps
+on the finite input sets suffices for fixed blocklength. For rate
+characterizations private randomness can also be revealed and ignored.
+Independent shared randomness does not lower the asymptotic rates under
+the expected constraints below. Indeed, one can repeat a fixed code on
+independent blocks, scheduling its deterministic realizations in
+proportions approximating their probabilities, with both expected
+constraints approximated simultaneously and the same message size per block.
+
+Let \(\rho(x,z)\) and \(\Lambda(a)\) be bounded nonnegative distortion
+and cost functions. For \(t\in\{\oo,\cc\}\) let \(R_t(D,C)\) be the
+infimum of rates \(R\) for which a sequence of codes has
+\[
+ \limsup_n n^{-1}\log\card{\M_n}\le R,\quad
+ \limsup_n n^{-1}\sum_i\E\rho(X_i,Z_i)\le D,\quad
+ \limsup_n n^{-1}\sum_i\E\Lambda(A_i)\le C .
+\]
+All rates are in nats per source symbol. A fixed budget of \(b\) bits
+costs \(b\log 2\) nats. We charge the logarithm of the message alphabet
+size even for highly nonuniform messages. Throughout, \(h\) is binary
+entropy in nats and \([r]^+=\max(r,0)\).
+Write
+\[
+ D_*=\sum_xP(x)\min_z\rho(x,z),\qquad
+ \Z_x=\arg\min_z\rho(x,z),\qquad C_*^{\min}=\min_a\Lambda(a).
+\]
+At \(D_*\) we require only vanishing expected excess distortion. The
+probability of a disallowed reconstruction at a uniformly sampled position
+then tends to zero by finiteness. We do not impose exact recovery on every
+source string. A code sequence along any unbounded subsequence of lengths
+suffices for upper bounds. At length \(N\) repeat the largest available
+length at most \(\sqrt N\), filling the remaining positions arbitrarily.
+The repeated length tends to infinity and the tail has vanishing fraction.
+
+\subsection{What changes when the switch closes?}
+Section~\ref{sec:regular} gives a finite-dimensional optimization at
+each local length and identifies its infimum for the closed switch. A
+permutation describes how the encoder groups the source. Its index is
+binned against the observation. The price of this description is paid
+once across the whole mixture. A second description can use the observation.
+Section~\ref{sec:open} shows that at \(D_*\) an open encoder facing a
+strictly positive channel can select a legal reconstruction in advance
+with negligible remaining uncertainty at a slightly better receiver.
+Section~\ref{sec:tau} gives an operational test for when the switch can be
+dispensed with, even away from \(D_*\).
+Section~\ref{sec:example} separates both the switches and the local
+lengths on the same channel. Section~\ref{sec:orders} explains the meaning
+and limitations of the length comparison.
+
+\paragraph{Relation to earlier results.}
+The distinction between side information at the decoder and at both
+terminals already occurs for a fixed joint law in Wyner--Ziv coding
+\cite{WZ,PW}. In the encoder-action model, Permuter and Weissman
+\cite[Sec.~III]{PW} treat, among other cases, near-lossless recovery
+and channels depending on the action alone. They give bounds in the general
+case. Here the encoder may freely choose a different action for every
+source block, subject to the expected cost. The encoder-action special
+case of Ahmadi et al.\ \cite[Sec.~III]{Ahmadi} includes an additional
+receiver and a deterministic observation of the action.
+
+Choudhuri and Mitra \cite{CM} studied noncausal state communication.
+Their abstract also reports an improved lower bound for the
+encoder-action vending machine. Ahmadipour, Wigger and Shamai
+\cite[Cor.~4]{AWS} attribute a related achievable information difference
+for state communication to Theorem~1 of \cite{CM}. We have not verified
+the full text of \cite{CM} and leave the precise overlap with its
+vending-machine bound and special cases undetermined.
+
+For fixed side information without actions, acceptable reconstruction
+sets lead to hypergraph formulations
+\cite[Thm.~3]{Yuan,Basu}. In that setting \(U-X-Y\) and
+\(I(X;U)-I(Y;U)=I(X;U\mid Y)\). With actions, merging two descriptions
+that allow the same reconstruction may change the observation channel.
+Hybrid coding and empirical coordination already provide related
+information differences in achievable regions \cite{Cuff,LeTreust}.
+Our open-switch converse has to obtain a description from an arbitrary
+sequence of physical codes without assuming a common reconstruction.
+The analytic ingredient is a product-space reverse hypercontractive
+inequality of the kind studied by Mossel, Oleszkiewicz and Sen \cite{MOS}.
+We prove the version we need. The closed-switch message conversion uses
+a product-measure coupling in the spirit of Marton \cite{Marton}.
+
+\section{A regularized formula with arbitrary local source laws}\label{sec:regular}
+\subsection{Local experiments}
+An experiment of length \(\ell\) consists of a distribution \(q\) on
+\(\X^\ell\), a deterministic map \(a:\X^\ell\to\A^\ell\), and the
+physical channel \(\prod_i W(y_i|x_i,a_i(x^\ell))\). Its reconstruction
+is a function of \(Y^\ell\) for the open switch and an arbitrary kernel
+\(p(z^\ell|x^\ell,y^\ell)\) for the closed switch. All entropies in the
+following record are computed inside the experiment.
+\begin{align*}
+ P_q&=\ell^{-1}\sum_i P_{X_i}, &Q_q&=\ell^{-1}\sum_i P_{Y_i},\\
+ d_q&=\ell^{-1}\sum_i \E\rho(X_i,Z_i),&
+ c_q&=\ell^{-1}\sum_i \E\Lambda(A_i),\\
+ b_q&=\ell^{-1}\{H(Y^\ell)-H(X^\ell)\},&
+ e_q&=\ell^{-1}I(X^\ell;Z^\ell\mid Y^\ell).
+\end{align*}
+Here and below a subscript \(q\) can stand for the entire experiment.
+For a finite mixture use overbars for averages with weights \(\lambda_j\)
+representing \emph{fractions of positions}. The length of component \(j\)
+is \(\ell_j\). Define
+\begin{equation}\label{value}
+ V_{J,t}(D,C)=\min
+ \left\{\pos{H(P)-H(\bar Q)+\bar b}+\bar e:
+ \bar P=P,\ \bar d\le D,\ \bar c\le C,\ 1\le\ell_j\le J\right\}.
+\end{equation}
+The minimum of an empty set is infinity. Fixed \(J\) gives a compact
+convex set of records before imposing the constraints. For each length the
+simplexes of priors and kernels are compact, there are finitely many maps,
+and entropy is continuous. Carath\'eodory's theorem gives at most
+\(\card{\X}+\card{\Y}+3\) records, using the two probability
+normalizations. Only the average position marginal is prescribed.
+
+\begin{theorem}[Closed-switch formula]\label{thm:regular}
+For either switch every feasible finite mixture in \eqref{value} is
+operationally achievable at its displayed price. For every finite
+memoryless channel and all thresholds,
+\begin{equation}\label{regular}
+ \Rc(D,C)=\inf_{J\ge1}V_{J,\cc}(D,C).
+\end{equation}
+The constraints in each finite optimization are exact, including when
+both thresholds are minimal.
+\end{theorem}
+
+\subsection{Proof of finite-mixture achievability}\label{sec:cover}
+Fix a mixture, dropping zero weights, and put
+\[
+ a_X=\sum_j\lambda_j H_j(X^{\ell_j})/\ell_j,\qquad
+ a_Y=\sum_j\lambda_j H_j(Y^{\ell_j})/\ell_j,\qquad
+ A=H(P)-a_X,\quad B=H(\bar Q)-a_Y .
+\]
+Both \(A,B\) are nonnegative by subadditivity and concavity.
+The desired rate is \([A-B]^++\bar e\). All alphabets and component
+lengths are fixed while \(n\) tends to infinity. We give the counting
+details since the local priors can be correlated and incompatible with
+the source law when considered separately.
+
+\paragraph{A set of source strings with prescribed groups.}
+Reserve an \(O(\log n)\)-nat field for the source type. This field
+is sent after measurement along with all other fields in the single
+message. No preliminary communication is available. Outside the types
+whose counts differ from \(nP(x)\) by at most \(n^{2/3}\) for every
+letter, use a default message and arbitrary legal actions. Their total
+probability vanishes by Chebyshev's inequality. For each remaining type
+reserve \(r=\lceil n^{3/4}\rceil\) positions, and assign
+\(k_j=\lfloor(n-r)\lambda_j/\ell_j\rfloor\) groups of length \(\ell_j\)
+to component \(j\). Rounding adds only a bounded number of reserved positions.
+In these \(k_j\) groups prescribe a type on the superalphabet
+\(\X^{\ell_j}\) obtained by rounding \(k_j q_j\) to integer counts within
+one on its support, with sum \(k_j\). The total count of each source
+letter in the groups is \((n-r)P(x)+O(1)\).
+Each deficit is \(rP(x)+O(n^{2/3})\ge0\) for large \(n\). Use one
+fixed string of the missing letters on the reserved positions.
+
+Write \(\mathcal B\) for the resulting set of strings in this fixed
+coordinate layout, and \(\mathcal T\) for the type class of the whole
+source. For a type \(v\) of length \(k\) on \(s\) letters its multinomial
+coefficient is between \((k+1)^{-s}\exp(kH(v))\) and
+\(\exp(kH(v))\) \cite{CK}. Multiplication over groups of the same kind
+gives, uniformly in the allowed source types,
+\[
+ |\mathcal B|=\exp(n(a_X+o(1))),\qquad
+ |\mathcal T|=\exp(n(H(P)+o(1))).
+\]
+The first count concerns sequences of superletters, with no permutations
+inside a superletter.
+
+\paragraph{Covering and taking the measurements.}
+First assume \(A>0\). Fix \(\gamma>0\).
+Choose \(L=\lceil\exp(n(A+\gamma))\rceil\) independent uniform
+permutations \(\pi_j\) of the positions for this type, with independent
+uniform bin indices in a set of size
+\(K=\lceil\exp(n([A-B]^++3\gamma))\rceil\).
+Given \(x^n\), take the first index \(j\) with
+\(\pi_j^{-1}x^n\in\mathcal B\), without consulting the bins.
+Each trial succeeds with probability
+\(p_n=|\mathcal B|/|\mathcal T|=\exp(n(-A+o(1)))\), so failure has
+probability at most \(\exp(-Lp_n)=o(1)\).
+Use the group action maps in this layout and a fixed action on the
+reserved positions, then apply \(\pi_j\) to the actions. On failure use
+the default. This is a legal action map on the entire source.
+
+In the selected layout the observation has the specified product law.
+With probability tending to one, for each component the joint type of
+input and output superletters differs from its prescribed law by \(o(1)\)
+and puts no mass outside the support. Indeed, for each input superletter,
+the output counts are sums of independent indicators with the prescribed
+means. Deviations of more than \(k_j^{2/3}\) have probability
+\(O(k_j^{-1/3})\) for each count, uniformly in the input order.
+The reserved positions are ignored in this test.
+Thus the true output in this layout belongs to a set \(\mathcal D\)
+defined by the corresponding output marginal type tests. There are only
+polynomially many types, hence
+\[
+ |\mathcal D|\le\exp(n(a_Y+o(1))).
+\]
+Free choices at the reserved positions contribute only \(\exp(o(n))\).
+Every such output has overall type tending to \(\bar Q\). Its orbit
+under permutations therefore has size \(\exp(n(H(\bar Q)+o(1)))\).
+
+\paragraph{Recovering the permutation.}
+Reserve a field for the bin index. At decoding, look for a unique index in that bin
+whose inverse permutation of the observation belongs to \(\mathcal D\).
+Condition on the source, the successful index and its permutation, and
+the channel output. Earlier permutations have only been conditioned to
+miss \(\mathcal B\), so their densities relative to uniform are bounded
+by \(1/(1-p_n)\le2\) for all large \(n\). Later ones remain uniform.
+Indeed, after fixing the selected permutation the channel uses no
+information about its competitors. The bin assignments remain independent.
+For a true output passing the joint test, each competitor thus has
+probability at most \(2\exp(n(-B+o(1)))/K\) of both passing and sharing
+the bin. The union bound over \(L-1\) competitors tends to zero because
+\(A+\gamma-B-[A-B]^+-3\gamma\le-2\gamma\).
+The type and bin index are available to the open encoder before measurement.
+
+\paragraph{Zero covering exponent.}
+If \(A=0\), equality in subadditivity forces independence inside every
+positive-weight prior and equality in entropy concavity forces every
+position marginal to be \(P\). Thus \(q_j=P^{\ell_j}\).
+Use the fixed layout directly without conditioning on type, permutation
+or bin. For each component, the joint group type converges to the
+prescribed law by independence, with the same vanishing tolerances
+(up to fixed factors). This achieves zero initial rate, as required.
+
+\paragraph{Reconstruction and the second description.}
+On the open switch the group functions now suffice. For the closed switch
+consider a fixed observed layout. Independently generate
+\(\lceil\exp(n(\bar e+\gamma))\rceil\) candidate reconstruction strings.
+For each group with output superletter \(y\), draw its reconstruction
+according to the specified marginal \(P_j(z|y)\), independently between
+groups. Zero-mass conditioning rows may be completed arbitrarily.
+For a source and observation passing the joint test, round the prescribed
+kernel \(P_j(z|x,y)\) within each cell of the actual joint counts, keeping
+its support. This gives a joint triple type \(v_j\) tending to the target,
+with all its positive entries supported by \(P_j(z|y)\). By the multinomial
+bounds, the probability of this type for one candidate, in component \(j\),
+has logarithm at least
+\[
+ k_j H_{v_j}(Z|X,Y)+k_j\sum_{y,z}v_j(y,z)\log P_j(z|y)
+       -O(\log(k_j+1))
+ =-k_j I_j(X^{\ell_j};Z^{\ell_j}|Y^{\ell_j})-o(n).
+\]
+Here \(X,Y,Z\) inside the type expression are superletters. The estimates
+are uniform since the positive transition probabilities in the fixed
+mixture form a finite set. Multiplying over components gives success
+probability at least \(\exp(-n(\bar e+o(1)))\), and consequently vanishing
+probability of no match. Choose the first match and send its index together
+with the type and bin in one message. These books can be fixed in advance
+for every layout and observation. They never affect the action selection.
+
+Undo the layout at reconstruction and use default symbols in the reserved
+positions. On the good event the cost and distortion differ from their
+mixture values by \(o(1)\), by the type tests and boundedness. This also
+holds for the open rule by appending its deterministic outputs to the
+joint type. There is one deterministic collection of books with total bad
+probability tending to zero, by averaging that probability over the random
+construction. Bounded losses then give both expected constraints.
+Allocate a default flag and pad all successful messages to the largest
+size over the allowed types. The rate is at most
+\([A-B]^++\bar e+4\gamma+o(1)\). Taking a diagonal sequence as
+\(\gamma\downarrow0\) proves the first assertion of Theorem~\ref{thm:regular}.
+
+\paragraph{Location of the positive part.}
+For comparison, equation (80) in \cite{PW} displays the sum
+\(I(X;Z|A,Y)+I(X;A)-I(Y;A)\).
+Choosing the action itself as the initial description in our construction
+gives \(\pos{I(X;A)-I(Y;A)}+I(X;Z|A,Y)\).
+A surplus in identifying a preselected description need not carry bits
+chosen after the observation. Our proof uses neither achievability of the
+displayed sum in (80) nor a positive part applied to that entire sum.
+Even when the two descriptions are sent together, the timing of their
+selection is essential.
+
+\subsection{Converse at the exact thresholds}\label{sec:repair}
+Take any sequence of closed-switch codes satisfying the two asymptotic
+constraints. For one block, abbreviate the vectors by \(X,A,Y,Z\).
+The original law satisfies
+\[
+ I(X;Z|Y,G)\le H(M)\le\log|\M_n|.
+\]
+We turn it into an exactly feasible finite mixture. Thresholds below
+\(D_*\) or \(C_*^{\min}\) make both sides of \eqref{regular} infinite,
+so assume feasibility.
+
+If \(C=C_*^{\min}\), replace each action of larger cost by a fixed
+minimizer. The expected fraction \(u\) changed is \(o(1)\), by dividing
+the excess cost by the least strictly positive gap to minimum cost.
+If there is no such gap, or the threshold is larger than the minimum,
+make no change. Couple an observation \(V\) for the new action with \(Y\)
+by retaining all unchanged coordinates and independently drawing the
+changed coordinates from their new rows, given \(X,G\). The changed set
+is fixed given \(X,G\), so \(V\) has exactly the new product law.
+Keep the original reconstruction in this joint distribution.
+
+If \(D=D_*\), replace each disallowed reconstruction by a fixed minimizer
+for the actual source letter. The expected fraction \(v\) changed is
+\(o(1)\) by the least strictly positive gap to a \emph{row} minimum.
+Again set \(v=0\) when no repair is needed. Call the result \(Z'\).
+The closed experiment uses the induced kernel \(P_{Z'|X,V,G}\). It
+does not need the original observation to be available after the change.
+By two applications of the chain rule,
+\begin{align*}
+ I(X;Z'|V,G)
+ &\le H(Z'|Z)+H(Y|V)+ I(X;Z|Y,V,G)\\
+ &\le H(Z'|Z)+H(Y|V)+H(V|Y)+I(X;Z|Y,G).
+\end{align*}
+Describing the change mask and the replacement symbols bounds the
+added terms divided by \(n\) by
+\(h(v)+v\log|\Z|+2h(u)+2u\log|\Y|=o(1)\).
+Rerunning the old decoder on \(V\) would offer no such guarantee.
+
+Write \(d',c'\) for the repaired expected averages. Mix with a block
+of the same length using a minimum-cost action and a pointwise optimal
+reconstruction. For the mixing probability use the maximum of zero and
+\((r-L)/(r-r_*)\) over the triples
+\((r,L,r_*)=(d',D,D_*),(c',C,C_*^{\min})\) with \(r>L\).
+Only thresholds strictly above their minima can appear in this maximum.
+The denominators are bounded away from zero, so the probability tends
+to zero. Both constraints now hold exactly, and the extra per-symbol
+information is at most this probability times \(\log|\X|\).
+
+Each realization of the seed and mixing branch specifies an experiment
+with prior \(P^n\). Denote this independent index by \(U\) and the
+resulting observation again by \(V\). The signed initial rate is
+\(H(V|U)/n-H(\bar Q)\le0\) by subadditivity and concavity. Thus
+\(V_{n,\cc}(D,C)\le n^{-1}\log|\M_n|+o(1)\). Together with finite
+achievability this proves Theorem~\ref{thm:regular}. The kernel repair
+may use the source after the measurement, so this converse does not
+establish the same identity for the open switch.
+
+\section{Open switch at minimum distortion}\label{sec:open}
+\begin{theorem}\label{thm:open}
+Suppose \(W(y|x,a)>0\) for all \(x,a,y\). For all feasible costs,
+\[
+ \Ro(D_*,C)=V_{1,\oo}(D_*,C)=
+ \min_{p(u|x),\,a,\,z}\pos{I(X;U)-I(Y;U)} .
+\]
+Here \(X\sim P,\ A=a(X,U),\ Y\sim W(\cdot|X,A)\),
+\(\E\Lambda(A)\le C\), and
+\begin{equation}\label{legal}
+ z(u)\in\bigcap_{x:\,P(x,u)>0}\Z_x
+ \quad\text{for every used }u.
+\end{equation}
+It suffices to take \(\card{\mathcal U}\le|\X|+|\Y|+2\).
+\end{theorem}
+For one-letter experiments the component index is \(U\).
+The marginal constraint is precisely \(P_X=P\), and the objective reduces
+to the displayed difference with its positive part. Under full support
+any exact one-letter decoder at \(D_*\) can be evaluated at one fixed
+observation to give \eqref{legal}. Achievability follows from
+Theorem~\ref{thm:regular}. In a long code an exceptional observation
+can have exponentially small probability. The following bound lets us
+use two events of appreciable probability instead of conditioning on
+one prescribed output string.
+
+\subsection{A product inequality}
+\begin{lemma}\label{lem:reverse}
+Let \((V_i,Y_i)\) be independent pairs with joint laws dominating
+\(\kappa\mu_i\otimes\nu_i\), where \(\mu_i,\nu_i\) are their marginals
+and \(0<\kappa\le1\). For \(q=\kappa/2\) and nonnegative functions,
+\[
+ \E f(V^n)g(Y^n)\ge(\E f(V^n)^q)^{1/q}(\E g(Y^n)^q)^{1/q}.
+\]
+In particular the probability of two events on the respective sides
+is at least the product of their probabilities raised to \(1/q\).
+\end{lemma}
+\begin{proof}
+For \(x\ge0\) write \(d(x)=(1-q)x+q\). We first show
+\begin{equation}\label{scalar}
+ (x^q-1)/q\le \log d(x)+q(x-1).
+\end{equation}
+There is equality at one. For \(x>0\), multiply both derivatives by
+\(x\). The left gives \(x^q\) and the right gives
+\(B(x)=qx+(1-q)x/d(x)\).
+For \(x\ge1\),
+\(B(x)=1+q(x-1)+q(1-q)(x-1)/d(x)\ge x^q\).
+For \(0<x\le1\), the logarithmic derivative \(xB'(x)/B(x)\) is a
+weighted average of \(1\) and \(q/d(x)\), hence at least \(q\).
+Consequently \(B(x)/x^q\) increases to one on this interval.
+This proves \eqref{scalar}, including zero by continuity.
+
+For \(f\) of mean one, \(\log \E f^q\le\E f^q-1\), so
+\eqref{scalar} and scaling give, for positive mean,
+\[
+ \exp\E\log((1-q)f+q\E f)\ge(\E f^q)^{1/q}.
+\]
+For a single pair of law \(P_0\) and marginals \(\mu,\nu\), the measure
+\[
+ P'_0=\frac{P_0-(2q-q^2)\mu\otimes\nu}{(1-q)^2}
+\]
+is a probability law with the same marginals. Draw from it, then
+independently refresh each side with probability \(q\) from its marginal.
+This produces \(P_0\). Thus the desired expectation is the expectation
+under \(P'_0\) of the product of two smoothed functions. Jensen's
+inequality bounds it below by the product of their geometric means,
+as required. Zero means are immediate. Fixing the other coordinates,
+apply this one-pair result to the last pair. The resulting functions
+are the respective \(q\)-means in that coordinate. Iteration nests
+means with the same exponent and proves the claim.
+\end{proof}
+
+\subsection{Selecting a common legal label before measurement}
+Take an open code and set \(F=(G,M)\). Write \(X,Y\) for its whole
+vectors. Fix \(\eta>0\) small enough that the stochastic matrix
+\[
+ W^-=(W-\eta U_{\Y})/(1-\eta)
+\]
+is strictly positive, with \(U_{\Y}\) the uniform row. Generate \(V\)
+using \(W^-\) and the original actions, then independently refresh each
+letter of \(V\) to uniform with probability \(\eta\) to obtain \(Y\).
+Given \(X,F\) the pairs are independent and satisfy Lemma~\ref{lem:reverse}
+with \(\kappa=\eta/|\Y|\). Also, conditional on \(V,F\), the refresh
+kernel is independent of \(X\). We can take the original decoder to be
+deterministic by pre-sampling its coins in \(G\).
+
+\begin{lemma}\label{lem:label}
+If the original code sequence attains \(D_*\), then for each fixed
+\(\eta\) there exist strings \(L=L(X,F)\) with \(L_i\in\Z_{X_i}\)
+everywhere on the support and \(H(L|V,F)=o(n)\).
+\end{lemma}
+\begin{proof}
+Write \(g_i(Y,F)\) for the original output at position \(i\), and let
+\(d_n\) be the average probability of a disallowed output. For a letter
+\(z\in\Z\), consider the two probabilities
+\[
+ r_{iz}=\Prob(g_i=z|X,F),\qquad b_{iz}=\Prob(g_i=z|V,F).
+\]
+They satisfy \(\E[b_{iz}|X,F]=r_{iz}\).
+Fix \(0<\delta<1/4\), an integer \(k\ge1\), and
+\(0<t_0<1/|\Z|\). Choose strictly decreasing positive thresholds through
+\(t_{2k}\) such that
+\(t_{j+1}\le\delta t_j\) and \(t_{j+1}^q\le\delta t_j\),
+where \(q\) is as in Lemma~\ref{lem:reverse}. Their smallness is
+independent of blocklength.
+
+For each \(z\) choose an even \(j=j(z)<2k\) with
+\(\Prob(t_{j+2}<r_{Iz}\le t_j)\le1/k\), where \(I\) is an independent
+uniform position. Such a choice exists because the \(k\) intervals
+are disjoint. Form the encoder's list by including \(z\) when
+\(r_{iz}>t_j\), and the observer's list by including \(z\) when
+\(b_{iz}>t_{j+1}\). For fixed \(x,F=f,i,z\), if \(r_{iz}\le t_{j+2}\),
+the probability of inclusion at the observer is at most \(\delta\)
+by Markov's inequality. If \(r_{iz}>t_j\), apply the product inequality
+conditionally to
+\[
+ \mathcal B=\{v:b_{iz}(v,f)\le t_{j+1}\},\qquad
+ \mathcal E=\{y:g_i(y,f)=z\}.
+\]
+Their intersection has probability at most \(t_{j+1}\), since the
+refresh law given \(v,f,x\) depends only on \(v\). Thus
+\(\Prob(\mathcal B|x,f)\le t_{j+1}^q/t_j\le\delta\).
+Averaging and taking a union bound, the two lists disagree with
+probability at most \(|\Z|(1/k+\delta)\) at a random position.
+
+The encoder list is nonempty. Use a common order to choose the first
+letter on each list, with any default for an empty observer list.
+Replace an illegal encoder choice by any legal one. Whenever this
+replacement occurs the original conditional probability of an illegal
+output exceeds \(t_{2k}\). Hence the mean mismatch of the resulting
+strings \(L\) and \(\widehat L(V,F)\) is at most
+\[
+ |\Z|(1/k+\delta)+d_n/t_{2k}.
+\]
+First send \(n\) to infinity with the thresholds fixed. Then take \(k\)
+large and \(\delta\) small. Choosing a diagonal sequence yields vanishing
+average mismatch. Specifying the error mask and the correct symbols
+gives \(H(L|V,F)=o(n)\).
+\end{proof}
+
+\subsection{From a string to a single letter}
+Put \(B=(F,L)\) and \(U_i=(B,X_{<i},V_{>i})\). We have
+\begin{align*}
+ \log|\M_n|
+ &\ge I(X;F)-I(V;F)\\
+ &\ge I(X;B)-I(V;B)-H(L|V,F)\\
+ &=nH(P)-H(V)+\sum_i\{H(V_i|U_i)-H(X_i|U_i)\}-o(n).
+\end{align*}
+For the last identity, start with \(H(V|B)\) and successively replace
+\(V_i\) by \(X_i\) from left to right. The conditioning variables
+in each entropy difference are exactly \(U_i\).
+For uniform independent \(I\), put \(U=(I,U_I)\).
+Since \(H(V)\le nH(V_I)\), the rate is at least
+\(I(X_I;U)-I(V_I;U)-o(1)\).
+The local noise at \(I\) was never used to select \(L\) or the actions.
+Thus \(V_I\) given \(X_I,A_I,U\) still has row \(W^-\).
+Moreover \(U\) specifies the legal letter \(L_I\).
+
+If the local action is randomized given \(X_I,U\), draw a table for
+each \(u\) independently of \(X_I\) conditional on \(u\), with each
+row distributed as the corresponding conditional action. Append the
+table to \(U\) and use its row at \(X_I\). This preserves the old
+marginals and cost, leaves the source information unchanged and can
+only increase the observation information. Replace \(W^-\) by \(W\)
+in this single-letter scheme. Coupling by refresh, the change in the
+observation information is at most
+\(2(h(\eta)+\eta\log|\Y|)\), by describing the change mask and new
+symbol in each of the marginal and conditional entropies.
+
+For each auxiliary value keep the source and actual output marginals,
+expected cost and the difference of conditional entropies. Preserving
+their barycenter needs at most \(|\X|+|\Y|+2\) values by Carath\'eodory's
+theorem. The compatibility condition \eqref{legal} is closed, since
+each choice of action map and legal output restricts the prior to a
+closed face and there are finitely many choices. Take a convergent
+subsequence at fixed \(\eta\), respecting the limiting cost bound even
+at minimum cost. Rate nonnegativity gives the positive part. Finally
+let \(\eta\downarrow0\). This proves Theorem~\ref{thm:open}.
+
+\section{How much of the observation must enter the message?}\label{sec:tau}
+This section makes no positivity assumption on \(W\). Rescale the
+distortion into \([0,1]\), and let \(\bar\rho\) denote per-symbol
+distortion. For an actual closed code define
+\begin{equation}\label{tau}
+ \tau_n=n^{-1}I(M;Y^n|X^n,G).
+\end{equation}
+This quantity is defined without designating bits of the message as
+initial or supplementary. As in \eqref{physical}, \(G\) includes any
+pre-sampled action table. Private randomness in generating \(M\) is
+allowed.
+
+\begin{theorem}[Removing observation dependence]\label{thm:tau}
+If \(\tau_n\to0\), the closed codes can be replaced by open codes with
+identical actions, at most \(\exp(o(n))\) times as many messages and an
+increase of at most \(o(1)\) in expected per-symbol distortion. In
+particular, at any feasible \(D,C\), every sequence of closed codes
+meeting the constraints with rate limsup strictly below \(\Ro(D,C)\)
+satisfies \(\liminf_n\tau_n>0\).
+\end{theorem}
+
+We first show how to remove a reconstruction kernel that conveys little
+conditional information. A useful point is that a short unordered
+description can control an arbitrary joint reconstruction law.
+
+\begin{lemma}[An advance description]\label{lem:tilt}
+Write \(X,V,Z\) for blocks of length \(n\), and \(F\) for information
+chosen before \(V\) and shared by both parties. Consider any joint law
+with a target kernel \(P_{Z|X,F,V}\) and write
+\(e=n^{-1}I(X;Z|F,V)\). For every \(\delta>0\), a description determined
+by \(X,F\), with the decoder also using \(F,V\), achieves expected
+distortion at most the target plus \(\delta+e/(2\delta^3)\). Its
+alphabet size is at most
+\[
+ 1+\binom{n|\X|+\lfloor n\delta\rfloor}{\lfloor n\delta\rfloor}.
+\]
+Without truncation the description is a count vector with expected
+sum at most \(ne/(2\delta^2)\), and the distortion increase is at
+most \(\delta\).
+\end{lemma}
+\begin{proof}
+Initialize a reference distribution \(Q^0_{f,v}=P_{Z|F=f,V=v}\).
+For fixed \(x,f\), let \(P_v=P_{Z|x,f,v}\) and write
+\[
+ \Phi(Q)=\E_{V|x,f}\KL(P_V\Vert Q_V),
+\]
+where the subscript \(V\) selects the corresponding reconstruction
+kernel. The initial potential averaged over \(X,F\) is \(ne\).
+Terms of zero conditional mass may be ignored. If the current reference
+has conditional mean distortion more than \(\delta\) above the target,
+there exists a coordinate \(i\) for which
+\[
+ \E_{V|x,f}\left(\E_{Q_V}\rho(x_i,Z_i)-\E_{P_V}\rho(x_i,Z_i)\right)
+ >\delta.
+\]
+Take the first such coordinate and record \((i,x_i)\). For every \(v\)
+update the whole reference distribution by
+\[
+ Q_v^+(z)=\frac{Q_v(z)\exp(-4\delta\rho(x_i,z_i))}
+                    {\sum_{z'}Q_v(z')\exp(-4\delta\rho(x_i,z'_i))}.
+\]
+Selection uses the average over \(V|x,f\), so no actual observation
+is used. The log moment generating function of a variable in \([0,1]\)
+has second derivative at most \(1/4\), its variance under an exponential
+tilt. It follows that \(\log\E e^{-tD}\le-t\E D+t^2/8\) for such \(D\).
+Substitution gives
+\[
+ \Phi(Q^+)-\Phi(Q)
+ \le 4\delta\,\E_{V|x,f}
+ \left(\E_{P_V}\rho(x_i,Z_i)-\E_{Q_V}\rho(x_i,Z_i)\right)+2\delta^2
+ \le -2\delta^2 .
+\]
+Thus the process terminates and the number \(T\) of records
+has expectation at most \(ne/(2\delta^2)\). At termination the decoder may draw from
+the updated law. For the given \(v\) all factors multiply commutatively,
+with intermediate normalizers canceling. The decoder can reconstruct
+that law from the multiplicities alone. Repeated coordinates are allowed.
+
+Use one default message if \(T>n\delta\). Its probability is at most
+\(e/(2\delta^3)\). The other messages are nonnegative integer vectors
+of dimension \(n|\X|\) with sum at most \(\lfloor n\delta\rfloor\).
+Counting them proves the bound. In both versions, minimizing posterior
+expected distortion at each decoder input can replace the randomized
+last step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tau}]
+For this proof abbreviate source, old observation and reconstruction
+vectors by \(X,Y,Z\). Draw \(J\) before measurement with the old law
+\(P_{M|X,G}\), retain the actions, and generate the actual observation
+\(V\) independently of \(J\) given \(X,G\). For each positive-mass
+\(x,g,j\), consider the two laws
+\[
+ P_0=P_{Y|x,g}=\prod_i P_i,\qquad Q=P_{Y|x,g,M=j}.
+\]
+Couple \(V\sim P_0\) to a virtual observation \(Y'\sim Q\) as follows.
+Given both pasts, maximally couple the rows \(P_i\) and
+\(Q_i(\cdot|Y'_{<i})\) by first matching their common mass. This gives
+the correct vector marginals. The probability of mismatch conditional
+on the pasts is their total variation distance. Pinsker's inequality,
+Cauchy--Schwarz and the divergence chain rule give
+\[
+ \E[d_H(V,Y')|x,g,j]\le\sqrt{n\KL(Q\Vert P_0)/2}.
+\]
+The conditional law \(Q\) is absolutely continuous with respect to
+\(P_0\) even when \(W\) has zeros. Averaging and using Jensen's
+inequality yields \(r=\E d_H(V,Y')/n\le\sqrt{\tau_n/2}\).
+
+Use the original decoder with \(J,G,Y'\) to define \(Z'\).
+The old joint law is restored on \(X,G,J,Y',Z'\), with \(J\)
+in the role of \(M\). The coupling can be disintegrated given
+\(X,G,J,V\). Consequently \(Z'\) is a target kernel for
+Lemma~\ref{lem:tilt} with \(F=(J,G)\), and
+\[
+ e=n^{-1}I(X;Z'|V,F)\le n^{-1}H(Y'|V)
+ \le h(r)+r\log|\Y|\ \longrightarrow\ 0.
+\]
+The decoder never needs to be given \(Y'\). Choose
+\(\delta=e^{1/4}+1/n\). The distortion overhead in the lemma is at
+most \(3\delta/2\). The logarithm of the description size divided by
+\(n\) is bounded by
+\[
+ (|\X|+\delta)h\left(\frac{\delta}{|\X|+\delta}\right)+\frac{\log 2}{n},
+\]
+which vanishes. Send \(J\) and the count vector together. Both are
+selected before observing \(V\), and \(J\) has the original message
+alphabet. If desired, after fixing the decoder, fix the coins for
+sampling \(J\) by averaging distortion, since the actions are unchanged.
+If the last claim failed, apply the construction along a subsequence
+where \(\tau_n\to0\) and repeat the resulting blocks as in
+Section~\ref{sec:model}. This contradicts the open operational rate.
+\end{proof}
+
+\begin{corollary}\label{cor:refine}
+Consider a sequence of finite closed mixtures with average source
+marginal \(P\), cost and distortion limsups at most \(C,D\), and
+\(\bar e\to0\). The maximum experiment length may grow arbitrarily.
+The liminf of their prices in \eqref{value} is at least \(\Ro(D,C)\).
+\end{corollary}
+\begin{proof}
+Apply the untruncated construction of Lemma~\ref{lem:tilt} separately
+to each experiment. Split its prior by the count vector \(T\), with
+the ensuing probabilities used as component weights within that
+experiment. Keep the actions, and use a deterministic posterior-optimal
+decoder in each subexperiment. The average output and source marginals
+and cost are unchanged. Since \(T\) is a function of the source block
+inside the experiment, the increase in the signed initial rate is
+\[
+ \ell^{-1}\big(I(X^\ell;T)-I(Y^\ell;T)\big)=H(T|Y^\ell)/\ell .
+\]
+If the mean sum of the counts is \(\ell a\), then
+\(H(T)/\ell\le (|\X|+a)h(a/(|\X|+a))\).
+Indeed, a nonnegative integer of mean \(u\) has entropy at most
+\((1+u)h(u/(1+u))\) by comparison with the geometric law of that mean.
+Use subadditivity and concavity over the \(\ell|\X|\) entries and
+then concavity over the mixture. The same bound holds with \(a\)
+replaced by its average, at most \(\bar e/(2\delta^2)\).
+The positive part applied after averaging is 1-Lipschitz.
+On mixture number \(k\) take \(\delta=\bar e^{1/4}+1/k\).
+Both overheads vanish. Along a subsequence attaining the liminf, use
+finite achievability with additional slack \(1/k\), choosing increasing
+blocklengths. Repetition gives the assertion.
+\end{proof}
+
+\section{One channel, two strict separations}\label{sec:example}
+Think of a source symbol as either a request for a label or a blank.
+A blank provides a channel input, whereas a request produces noise
+regardless of the action. In the closed case the sender can complete
+a polynomial after seeing that noise. This allows many request patterns
+to share the same instructions to the receiver.
+
+\subsection{The instance and the two claims}
+Let \(p=1/5,\ m=512,\ N=m^{15}\), and \(\eps=10^{-6}\).
+A blank \(*\) has probability \(1-p\), and each of \(N\) labels has
+probability \(p/N\). The decoder outputs a label. Distortion is one
+for a wrong label at a request and zero otherwise. The action and
+observation alphabets are the field of \(m\) elements. With \(U_m\)
+the uniform distribution and \(s\in[0,1]\), set
+\[
+ W_s(\cdot|x,a)=
+ \begin{cases}
+ (1-s)\delta_a+sU_m,&x=*,\\
+ U_m,&x\ne *.
+ \end{cases}
+ \qquad
+ \Lambda(a)=\one\{a\ne0\},\quad C_0=(1-p)(1-1/m).
+\]
+The channel of interest is \(W_\eps\). We use \(W_0\) for a
+comparison. Put
+\begin{align*}
+ w_s&=h(s(1-1/m))+s(1-1/m)\log(m-1),\\
+ K_s&=h(p)+p\log N-(1-p)(\log m-w_s),\\
+ g&=(4\log \binom{16}{3}+\log \binom{16}{4})/80 .
+\end{align*}
+Write \(f_s(p)\) for the conditional entropy of the request indicator
+given the observation when the blank action is fixed at zero.
+Computing the output entropy in two ways gives
+\begin{equation}\label{fs}
+ f_s(p)=h(p)+(1-p)w_s+p\log m-w_{p+(1-p)s}.
+\end{equation}
+
+\begin{theorem}\label{thm:two}
+At \((D,C)=(0,C_0)\) on the single channel \(W_\eps\),
+\begin{align*}
+ \Ro &=K_\eps-f_\eps(p),\\
+ \Rc &\le V_{16,\cc}\le K_\eps-g,\\
+ V_{15,\cc}&\ge K_0-0.409 .
+\end{align*}
+In particular,
+\[
+ \Ro-\Rc>0.40684942729,\qquad V_{15,\cc}-\Rc>0.00121
+\]
+in nats per source symbol. In fact the second inequality still holds
+with \(V_{16,\cc}\) in place of \(\Rc\).
+\end{theorem}
+
+\paragraph{Open rate.}
+By Theorem~\ref{thm:open}, for a fixed \(u\) at most one request label
+can have positive conditional probability. Thus given \(U\) the source
+is determined by the request indicator \(S\). Subtract the prescribed
+blank action \(a(*,U)\) from the observation, obtaining \(Y'\).
+The request row stays uniform and the blank row becomes the zero-action
+row. Hence
+\[
+ H(X|Y,U)=H(S|Y',U)\le H(S|Y')=f_\eps(p).
+\]
+In the information difference use \(H(Y)\le\log m\) and
+\(H(Y|X,U)=p\log m+(1-p)w_\eps\), giving the stated lower bound.
+For equality let \(U=(L,B)\), where \(L\) is the true label at a
+request and an independent uniform label at a blank, and \(B\) is
+an independent uniform field element. Use \(B\) on blanks, zero on
+requests and reconstruct \(L\). The cost is \(C_0\), the output is
+uniform, and \((S,Y')\) is independent of \(U\). The difference is
+positive and the bound is attained.
+
+\subsection{A closed experiment on sixteen positions}\label{sec:field}
+Choose sixteen distinct nonzero field elements \(t_i\).
+For \(k\in\{3,4\}\) first describe a joint distribution. Draw a
+uniform \(k\)-subset \(S\) of the positions, independently of sixteen
+independent uniform polynomials \(F_j\) of degree less than \(k\).
+Each polynomial has \(k\) independent uniform coefficients. Put
+\[
+ B_j=F_j(0),\qquad Z_i=(F_j(t_i):j\ne i),\qquad
+ X_i=\begin{cases}Z_i&i\in S,\\ *&i\notin S.\end{cases}
+\]
+The fifteen entries of a label are in increasing column order.
+In this joint distribution generate every \(Y_j\) from the blank
+row at \(B_j\), using independent noises. In particular \(S\) is
+independent of \((Y^{16},Z^{16})\).
+
+To implement the distribution, a blank column \(j\) has \(k\) supplied
+values at the request positions. Interpolation determines \(B_j\) from
+the source alone, so the encoder uses this action. In a request column
+there are only \(k-1\) supplied values. Appending the value at zero
+gives \(k\) evaluations at distinct points, an invertible linear
+transformation of the coefficients. Hence in this column \(B_j\)
+conditional on the source is uniform. Columns remain conditionally
+independent since their constraints factor. The induced physical
+observation law is precisely \eqref{physical} with action zero at
+requests. For a request column after observing \(y_j\), draw \(B_j=b\)
+with probability \(W_\eps(y_j|*,b)\), which sums to one over \(b\).
+Interpolate with the supplied values and fill in the missing evaluations.
+This specifies a valid closed kernel. No physical action in a request
+column used this posterior draw.
+
+All required labels are exact. Independence and the same evaluation
+count give
+\begin{align*}
+ H(X^{16}|Y^{16},Z^{16})&=\log\binom{16}{k},&
+ H(X^{16})&=\log\binom{16}{k}+15k\log m,\\
+ H(Y^{16})&=16\log m,&
+ H(Y^{16}|X^{16})&=k\log m+(16-k)w_\eps .
+\end{align*}
+Mix \(k=3,4\) with position weights \(4/5,1/5\). The request fraction
+is \(p\), each requested label is uniform, and the cost is \(C_0\).
+The signed initial rate is \(h(p)-g>0\), and the refinement is
+\((16p-1)\log m+(1-p)w_\eps\). Their sum is \(K_\eps-g\).
+
+\paragraph{A direct code for the same bound.}
+The following implementation explains what is sent instead of the
+request pattern. For a typical total of \(d=np+O(n^{2/3})\) requests,
+use \(b=\min(\lfloor d/16\rfloor,\lfloor(n-d)/64\rfloor)\) sets
+of eighty positions. Each set has four groups with three requests
+and one group with four, each group of size sixteen. Prescribe the
+request positions on the \(o(n)\) residual coordinates. For any fixed
+request set a uniform permutation meets these conditions with probability
+\[
+ P_d=\frac{(\binom{16}{3}^{4}\binom{16}{4})^b}{\binom{n}{d}} .
+\]
+With \(\lceil n^2/P_d\rceil\) random permutations the probability of
+missing any such set is at most \(2^n\exp(-n^2)\). Fix a covering list.
+Reserve fields for \(d\) and the first successful index at per-symbol
+cost \(h(p)-g+o(1)\). Use zero residual actions and include residual
+labels verbatim in the final message. Selection did not use the labels, so the interpolation
+actions at blanks have uniform marginals and the expected cost meets
+the budget.
+
+Let the encoder compute the noise \(Y_j-B_j\) at all \(64b\)
+grouped blanks. It must tell the decoder how to correct these entries
+without giving away their locations. Draw a book of length-\(80b\)
+noise strings with independent entries of law \(W_\eps(\cdot|*,0)\).
+Require a match only at blanks. A typical blank noise string has
+probability at least \(\exp(-64b(w_\eps+\gamma))\) on any prescribed
+set of blank coordinates, and the actual blank noises are conditionally
+independent with this law. With \(\lceil\exp(64b(w_\eps+2\gamma))\rceil\)
+trials the expected failure probability tends to zero. Fix a book
+by averaging and include the matching index in the message.
+
+Both terminals can now subtract the entire selected string from
+the observations. The resulting candidate constant terms are correct
+at blanks. At requests any constant term is admissible together with the
+\(k-1\) given values. Interpolate and record the \(k-1\) nonconstant
+coefficients of every column in order, costing \(176b\) field symbols.
+The decoder evaluates all polynomials, thus meeting every required
+label without knowing \(S\). The sender delivers all fields together
+after observing the channel output. Default flags for atypical counts or noise failures, padding
+over typical counts, and finally \(\gamma\downarrow0\) give rate
+\(h(p)-g+(1-p)w_\eps+(176/80)\log m\).
+Even without blank noise, the request-column coefficients in this code
+can depend on the observation.
+
+
+\subsection{Why fifteen positions do not suffice}
+We first work with \(W_0\). Suppress block superscripts inside an
+experiment of length \(\ell\), and let \(S\) be its set of requests.
+At zero distortion, \(X\) is determined by \(S,Z\), and \(S\) is
+determined by \(X\). Consequently
+\begin{equation}\label{chainprice}
+ \ell(b_q+e_q)=H(Y|X)-H(X|Y,Z)
+   =\E|S|\log m-H(S|Y,Z).
+\end{equation}
+There is no symmetry assumption on \(S\) or on the labels.
+
+\begin{lemma}\label{lem:chain}
+Every such experiment satisfies
+\[
+ H(S|Y,Z)\le \E\log\binom{\ell}{|S|}+b_m^{\rm geom},
+ \qquad b_m^{\rm geom}=\frac{h(1/m)}{1-1/m}.
+\]
+\end{lemma}
+\begin{proof}
+After drawing \(S\), order its members uniformly followed by an
+independent uniform ordering of its complement. Use fresh randomness
+and call the resulting maximal chain of prefixes \(L\). Then
+\[
+ I(S;L|Y,Z)\le \log(\ell!)-\E\log(|S|!(\ell-|S|)!)
+             =\E\log\binom{\ell}{|S|}.
+\]
+Call a prefix \(T\) feasible if the string \(x(T,Z)\) with labels
+\(Z_i\) on \(T\) and blanks elsewhere satisfies
+\(a_i(x(T,Z))=Y_i\) for all \(i\notin T\). Use the action map on its
+entire domain, extending it arbitrarily if necessary. The true prefix
+is feasible. Its index, counted from zero in the list of feasible
+prefixes in increasing order, determines \(S\) given \(L,Y,Z\).
+
+For an earlier prefix \(T\) of size \(|S|-d\), all labels used in
+this test are actual source labels, even though \(Z\) can depend on
+\(Y\). Conditional on \(X,L\), the test therefore includes \(d\)
+prescribed matches at independent uniform request outputs. Its success
+probability is at most \(m^{-d}\). The expected index is at most
+\(\sum_{d\ge1}m^{-d}=1/(m-1)\). Nonnegativity of relative entropy
+to the law \((1-1/m)m^{-j}\), \(j\ge0\), bounds its entropy by
+\(b_m^{\rm geom}\). This bounds \(H(S|Y,Z,L)\) and proves the lemma.
+\end{proof}
+
+For \(1\le\ell\le15,\ 0\le k\le\ell\), the following common affine
+upper bound suffices.
+\begin{equation}\label{affine}
+ \frac{\log\binom{\ell}{k}+b_m^{\rm geom}}{\ell}
+ \le 0.409+1.25(k/\ell-1/5).
+\end{equation}
+Here are reproducible rational bounds for the small numerical checks.
+For a positive rational \(r=2^j t\), \(1\le t<2\), evaluate
+\[
+ L(t)=2\sum_{i=0}^{25}\frac{v^{2i+1}}{2i+1},
+ \qquad v=(t-1)/(t+1),\qquad
+ E=\frac{2(1/3)^{53}}{1-1/9}.
+\]
+The logarithm series gives \(L(t)\le\log t\le L(t)+E\), also for
+\(t=2\). Add the interval for \(j\log 2\), reversing endpoints if
+\(j<0\). Denote the resulting lower and upper endpoints by
+\(l(r),u(r)\). Since \(b_m^{\rm geom}=\log(m/(m-1))+\log(m)/(m-1)\),
+the following loop certifies \eqref{affine} with rational arithmetic.
+\begin{quote}\small
+Set \(b=u(512/511)+u(512)/511\). For each \(\ell=1,\ldots,15\)
+start with \(c=1\). For \(k=0,\ldots,\ell\) record
+\(409/1000+(5k/\ell-1)/4-(u(c)+b)/\ell\), then replace \(c\)
+by \(c(\ell-k)/(k+1)\). Of the 135 records the smallest occurs at
+\((15,3)\) and exceeds \(35/10^6\).
+\end{quote}
+Every component of positive weight has zero distortion. Averaging
+\eqref{chainprice} and \eqref{affine} cancels the linear correction,
+since the mixture request fraction is \(p\). Using \([r]^+\ge r\)
+and \(H(\bar Q)\le\log m\) in \eqref{value} now gives
+\(V_{15,\cc}(W_0)\ge H(P)-\log m+p\log m-0.409=K_0-0.409\).
+
+\begin{lemma}[Degradation at fixed order]\label{lem:deg}
+If \(L\) is any memoryless postprocessing of the observation, then
+\(V_{J,\cc}(W)\le V_{J,\cc}(LW)\) at the same thresholds.
+\end{lemma}
+\begin{proof}
+For each experiment on \(LW\) retain its prior and action. Simulate
+\(X,Y,V,Z\) in order using \(W,L\) and the given kernel from \(X,V\).
+On \(W\) use the marginal conditional law of \(Z\) given \(X,Y\).
+Cost and distortion are unchanged. At block level,
+\[
+ I(X;Z|Y)\le I(X;V,Z|Y)=I(X;Z|Y,V)=I(X;Z|V)-I(Y;Z|V),
+\]
+by \(X-Y-V\) and \(Y-(X,V)-Z\). For the initial rate, take the
+\emph{same} single-letter mixture marginal \(\bar Q\) in every divergence below.
+\[
+ -H(\bar Q)+\sum_j\frac{\lambda_j}{\ell_j}H_j(Y^{\ell_j})
+ =-\sum_j\frac{\lambda_j}{\ell_j}
+ \KL(P_{Y^{\ell_j},j}\Vert\bar Q^{\otimes\ell_j}).
+\]
+Data processing increases the right side when each \(Y\) is replaced by
+\(V\) and \(\bar Q\) by \(L\bar Q\). Taking the positive part after
+adding the source terms preserves the comparison.
+\end{proof}
+
+Uniform redrawing with probability \(\eps\) turns \(W_0\) into
+\(W_\eps\). Applying Lemma~\ref{lem:deg} proves the required lower
+bound on the positive channel. For clarity, the same logarithm intervals
+as above, substituting in \eqref{fs} and the definitions of \(w_s,g\),
+give
+\begin{align*}
+ 0.410229236437 &< g < 0.410229236439,\\
+ 0.003379809144 &< f_\eps(p)<0.003379809146,\\
+ 0.00002101271 &< w_\eps <0.00002101272 .
+\end{align*}
+Thus \(g-f_\eps(p)>0.40684942729\) and
+\(g-0.409-(1-p)w_\eps>0.00121\). This completes the proof of
+Theorem~\ref{thm:two}. \hfill\(\square\)
+
+\paragraph{Why the action choice matters.}
+At \(D=0\) and zero cost both switches in this example require rate \(p\log N\).
+Indeed, given the request set \(S\), the vector of requested labels
+has entropy \(np\log N\). Under zero actions the observation \(Y^0\)
+and seed together are independent of those labels given \(S\). Couple
+the actual observations to \(Y^0\) using the same noises. A vanishing
+fraction of nonzero actions in expectation gives \(H(Y^n|Y^0)=o(n)\)
+by the mask bound, so \(Y^n,G\) carry only \(o(n)\) conditional
+information about the labels. Given \(S\), decoding them with vanishing
+per-position error leaves conditional entropy \(o(n)\), again by the
+mask bound. Hence the message needs at least \(np\log N-o(n)\) nats.
+The decoder can also receive the labels at this rate using a predetermined
+list of reconstructions. A uniform independent label string matches
+all requests with probability \(N^{-|S|}\). With
+\(\lceil N^{np+2n^{2/3}}\rceil\) trials, failure tends to zero by
+concentration of \(|S|\) and averaging. Thus both rates at \(C_0\)
+are strictly below their zero-cost values since \(K_\eps<p\log N\).
+
+A switch gap can already occur without any action choice. To
+see this from the fixed-law formulas \cite{WZ,Yuan,PW}, take uniform
+\(Y\) on \(m\) letters, an independent request indicator of probability
+\(p\), and a blank off requests. On requests the label has law
+\((1-s)\delta_Y+sU_m\) given \(Y\), with \(0<s<1\). Use the same
+request distortion at \(D=0\). The closed rate is \(pw_s\). Expanding \(I(X;Z|Y)\)
+by the request indicator gives this lower bound. To attain it, reproduce
+the true label on requests and, on blanks, draw a label from the same
+conditional law given \(Y\). Under full support an open auxiliary specifies a
+single acceptable label, so one may retain just this label by data
+processing. Its law on blanks is independent of \(Y\) and can be made
+uniform by averaging permutations and convexity of conditional mutual
+information in the test channel. The open price then exceeds \(pw_s\)
+by \(I(S;Z|Y)>0\), since the two conditional label laws differ.
+Here \(S\) denotes the single request indicator. Theorem~\ref{thm:two}
+instead optimizes over all block actions on a channel where the
+request row conveys no label information.
+
+\subsection{Ordinary Hamming distortion at a positive threshold}
+Return to the \(N\)-label instance of Theorem~\ref{thm:two} at \(W_\eps\).
+Replace the blank by \(B\) distinct symbols of equal probability
+\((1-p)/B\), each having the old blank channel row. Keep all labels,
+actions and costs. Take the full new alphabet for reconstruction and use
+\(\rho(x,z)=\one\{x\ne z\}\). Use a superscript \((B)\) for this
+problem, and put \(D_0=1-p\).
+
+\begin{corollary}\label{cor:hamming}
+There is a single finite \(B\) for which, at the same \(D_0,C_0\),
+\[
+ R_{\oo}^{(B)}-R_{\cc}^{(B)}>0.406,\qquad
+ V_{15,\cc}^{(B)}-R_{\cc}^{(B)}>0.0012 .
+\]
+Both bounds also hold at a common slightly larger distortion and
+slightly smaller cost for this \(B\).
+\end{corollary}
+\begin{proof}
+In either a code or a mixture let \(u\) be the probability of a
+correctly guessed blank symbol at a random position and \(v\) the
+probability of a wrongly guessed request. These are unconditional
+probabilities. Distortion is \(D_0-u+v\). Ignoring the blank index
+and always reproducing labels gives the closed upper bound
+\(K_\eps-g\) for every \(B\).
+
+\paragraph{The open operational rate.}
+In fact \(R_{\oo}^{(B)}(D_0,C_0)\to\Ro(0,C_0)\). Ignoring the extra
+index gives the upper bound. For the reverse, along any sequence of
+increasing \(B\) attaining the lower limit, choose open codes with
+\(n\to\infty\), bounded rates tending to that limit and constraint
+excesses \(o(1)\). Given the request set \(S\), the vector \(T\) of
+blank indices has conditional entropy \(nD_0\log B\). Given \(S,Z^n\),
+one binary flag per position and the actual indices at missed blanks
+recover \(T\). Thus
+\[
+ nu\log B\le I(T;Z^n|S)+n\log2
+ \le \log|\M_n|+n\log m+n\log2 ,
+\]
+where the seed is independent of \(T,S\) and the reconstruction uses
+only the decoder inputs and independent coins. Consequently
+\(v\le u+o(1)\to0\). On the original source, fill in independent
+uniform blank indices in advance and simulate these codes. Convert any
+reproduced blank to a fixed label. The actions incur the same expected
+cost, and the open timing is preserved. Request distortion tends to
+zero. Repetition gives the reverse inequality.
+
+\paragraph{Fixed local length.}
+For every fixed finite \(J\) we claim
+\begin{equation}\label{fixedlimit}
+ V_{J,\cc}^{(B)}(D_0,C_0)\longrightarrow V_{J,\cc}(0,C_0).
+\end{equation}
+Write \(X\) for a local source block with split blanks and \(T\) for
+the block with blank indices erased. Use \(\langle\cdot\rangle\) for
+division by each experiment's length followed by position averaging,
+and denote the two single-letter source marginals by \(P_X,P_T\).
+Filling blanks independently and uniformly in any original experiment
+increases both \(H(P_X)\) relative to \(H(P_T)\) and the averaged block
+entropy by \(D_0\log B\). Ignoring the indices keeps the refinement
+unchanged, giving the upper bound in \eqref{fixedlimit}.
+
+Take split mixtures with bounded prices \(r\) along the lower limit.
+The flag argument, now describing \(T\) as well, gives
+\[
+ \langle H(X|Y,Z)\rangle
+ \le H(P_T)+\log2+(D_0-u)\log B .
+\]
+Indeed \(\langle H(T)\rangle\le H(P_T)\) by subadditivity and
+concavity. Removing the positive part gives a lower bound
+\[
+ r\ge H(P_X)-H(\bar Q)+\langle H(Y|X)-H(X|Y,Z)\rangle .
+\]
+Thus \(v\le u\le(r+\log m+\log2)/\log B\) for \(B>1\).
+
+In each experiment pre-sample an independent random function \(F\)
+on erased blocks whose value at \(t\) has the old conditional action
+law given \(T=t\). Split the experiment according to \(F\), set
+\(A=F(T)\), observe the physical output, and use the old conditional
+law of \(Z\) given \(T,A,Y\). The joint law of these four variables
+is preserved because the channel ignores blank indices. Map every
+blank reconstruction to a fixed label to obtain \(Z'\). Request error
+cannot increase. On the new law and then on the old law we have
+\[
+ I(T;Z'|Y,F)\le I(T,F;Z|Y)=I(T,A;Z|Y)\le I(X;Z|Y).
+\]
+Here \(Z\) is independent of \(F\) given \(T,A,Y\) on the new law,
+and \(T,A\) are functions of \(X\) on the old law. Also
+\(H(Y|F)\le H(Y)\), \(H(T|F)=H(T)\), and
+\[
+ H(P_T)-\langle H(T)\rangle
+ = H(P_X)-\langle H(X)\rangle-D_0\log B+\langle H(X|T)\rangle
+ \le H(P_X)-\langle H(X)\rangle .
+\]
+Neither part of the price increases, and the average output law and
+cost are unchanged. The erased experiments are on fixed alphabets
+with lengths bounded by \(J\). Compactness of their record hull gives
+a limiting mixture with zero request distortion, proving
+\eqref{fixedlimit}. This argument does not take \(J\) to infinity
+with \(B\).
+
+\paragraph{Common thresholds.}
+The two limits and the uniform closed upper bound allow us to fix
+one finite \(B\) with slack in both claimed inequalities. Mix the
+closed code with a sufficiently small positive fraction of zero-action
+uncoded transmission of the full source. Its rate is finite for this
+fixed \(B\), so cost decreases while both strict margins survive.
+Decreasing the budget can only increase the two lower bounds.
+At the reduced cost, \(V_{15,\cc}^{(B)}\) is right continuous in
+distortion by compactness. The open operational rate is right continuous
+as well, since from a decreasing sequence of thresholds we can take one
+increasingly long code at each threshold with vanishing excesses and
+repeat these codes. A small common increase in distortion therefore
+preserves both margins.
+\end{proof}
+
+\clearpage
+\section{Two meanings of finite order and questions left open}\label{sec:orders}
+The length in \(V_{J,t}\) is the maximum size of a local experiment.
+The code used to realize it can be much longer. A different definition
+treats an i.i.d.\ block of length \(j\) as one source symbol. For
+precision, take \(X^j\sim P^j\), a finite auxiliary \(U\) drawn given
+\(X^j\), actions \(a(X^j,U)\), and the product observation channel.
+On the open switch let \(Z^j\) be a function of \(U,Y^j\), and on the
+closed switch allow a kernel given \(X^j,U,Y^j\). Under the same exact
+expected per-letter constraints set
+\[
+ T_{j,t}=\inf\frac{1}{j}\left(
+ \pos{I(X^j;U)-I(Y^j;U)}+I(X^j;Z^j|Y^j,U)\right).
+\]
+The last term vanishes on the open switch. For \(J\ge j\),
+\[
+ R_t\le V_{J,t}\le V_{j,t}\le T_{j,t},
+ \qquad V_{1,t}=T_{1,t}.
+\]
+Indeed conditioning on \(U\) gives length-\(j\) experiments. The
+initial signed price in \(V\) uses \(H(\bar Q)\) in place of
+\(H(Y^j)/j\), which can only lower it. At length one the two entropies
+coincide and any mixture with the correct average source marginal
+defines such a conditional auxiliary. For larger lengths, requiring
+the mixture to reproduce the entire product prior imposes more than
+an average single-letter constraint. In the closed case the repaired
+codes of Section~\ref{sec:repair} have an independent branch index
+\(U\), so they also give \(\inf_j T_{j,\cc}=\Rc\). This last observation
+does not identify either optimization at a fixed length.
+
+Theorem~\ref{thm:two} rules out every \(V_{J,\cc}\) with \(J\le15\)
+on one fixed channel. It also rules out the corresponding \(T_{j,\cc}\)
+for \(j\le15\). It makes no claim about the optimality of order sixteen.
+In particular an improvement over only the specified polynomial
+construction would still have to be compared with the best mixture
+of \emph{all} experiments of lengths up to sixteen.
+
+Three questions remain. What is the exact closed rate on this example?
+Does a fixed finite instance exist for which no finite rearrangement
+order attains the closed rate? This asks for one instance that works
+at every order, a stronger requirement than allowing a new instance
+at each order. Finally, since Theorem~5 of the companion manuscript
+\emph{Information in the Pairing} gives \(\Ro<V_{1,\oo}\) for one fixed
+source and channel throughout its interval \([D_b,D_h]\) above \(D_*\),
+what conditions suffice for \(V_{1,\oo}(D,C)=\Ro(D,C)\) when the channel
+has zeros or \(D>D_*\), and how tightly can we locate the transition
+between equality and a strict gap in the feasible \((D,C)\) region? With zeros the
+independent refresh used in Section~\ref{sec:open} may be impossible.
+Above the minima a frequent output need no longer be a good
+pointwise choice. The message conversion in Section~\ref{sec:tau}
+still applies in both cases, but gives a necessary condition for a
+rate advantage without determining its size.
+
+\clearpage
+{\small\noindent\textbf{Companion paper.} \emph{Information in the Pairing: Encoder Actions and Noncausal State Communication}. \href{https://doi.org/10.5281/zenodo.25870127}{10.5281/zenodo.25870127}.\par}
+\medskip
+{\small\noindent\textbf{Disclosure.} The author directed the research, designed the methodology, corrected the course of some exploratory work, and carried out checks. Generative AI assisted with the mathematical research and preparation of the manuscript. The author takes responsibility for the results.\par}
+\medskip
+\begin{thebibliography}{12}
+\bibitem{PW}
+H.~H. Permuter and T.~Weissman,
+``Source coding with a side information `vending machine',''
+\emph{IEEE Trans. Inf. Theory}, vol.~57, no.~7, pp.~4530--4544,
+2011. \href{https://doi.org/10.1109/TIT.2011.2145510}{DOI 10.1109/TIT.2011.2145510}.
+Equation numbers here refer to
+\href{https://arxiv.org/abs/0904.2311v2}{arXiv:0904.2311v2}.
+
+\bibitem{WZ}
+A.~D. Wyner and J.~Ziv,
+``The rate-distortion function for source coding with side information
+at the decoder,'' \emph{IEEE Trans. Inf. Theory}, vol.~22, no.~1,
+pp.~1--10, 1976.
+
+\bibitem{Ahmadi}
+B.~Ahmadi, H.~Asnani, O.~Simeone and H.~H. Permuter,
+``Information embedding on actions,''
+\href{https://arxiv.org/abs/1207.6084}{arXiv:1207.6084}, 2012.
+
+\bibitem{CM}
+C.~Choudhuri and U.~Mitra,
+``On non-causal side information at the encoder,''
+in \emph{Proc. 50th Annual Allerton Conference on Communication,
+Control, and Computing}, 2012, pp.~648--655.
+\href{https://doi.org/10.1109/ALLERTON.2012.6483279}{DOI 10.1109/ALLERTON.2012.6483279}.
+
+\bibitem{AWS}
+M.~Ahmadipour, M.~Wigger and S.~Shamai,
+``Integrated communication and receiver sensing with security
+constraints on message and state,''
+\href{https://arxiv.org/abs/2303.06637v1}{arXiv:2303.06637v1}, 2023.
+
+\bibitem{Yuan}
+D.~Yuan, T.~Guo, B.~Bai and W.~Han,
+``Lossy computing with side information via multi-hypergraphs,''
+\href{https://arxiv.org/abs/2205.08262v1}{arXiv:2205.08262v1}, 2022.
+
+\bibitem{Basu}
+S.~Basu, D.~Seo and L.~R. Varshney,
+``Hypergraph-based source codes for function computation under maximal
+distortion,''
+\href{https://arxiv.org/abs/2204.02586}{arXiv:2204.02586}, 2022.
+
+\bibitem{Cuff}
+P.~Cuff and C.~Schieler,
+``Hybrid codes needed for coordination over the point-to-point channel,''
+\href{https://arxiv.org/abs/1110.0425}{arXiv:1110.0425}, 2011.
+
+\bibitem{LeTreust}
+M.~Le Treust,
+``Empirical coordination with two-sided state information and correlated
+source and state,''
+\href{https://arxiv.org/abs/1506.04812}{arXiv:1506.04812}, 2015.
+
+\bibitem{MOS}
+E.~Mossel, K.~Oleszkiewicz and A.~Sen,
+``On reverse hypercontractivity,''
+\emph{Geom. Funct. Anal.}, vol.~23, pp.~1062--1097, 2013.
+\href{https://arxiv.org/abs/1108.1210}{arXiv:1108.1210}.
+
+\bibitem{Marton}
+K.~Marton,
+``Bounding \(\bar d\)-distance by informational divergence:
+A method to prove measure concentration,''
+\emph{Ann. Probab.}, vol.~24, no.~2, pp.~857--866, 1996.
+
+\bibitem{CK}
+I.~Csisz\'ar and J.~K\"orner,
+\emph{Information Theory: Coding Theorems for Discrete Memoryless
+Systems}, 2nd ed. Cambridge University Press, 2011.
+\end{thebibliography}
+\end{document}
